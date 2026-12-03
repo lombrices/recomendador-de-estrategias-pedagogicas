@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+
+import { nombreNivel, normalizar, plural, rutaArea, rutaFicha, rutaTecnica } from "./catalogo";
+
+describe("catálogo", () => {
+  it("arma las rutas", () => {
+    expect(rutaFicha({ tecnica: "T044", area: "construction", subarea: "software-construction-fundamentals" })).toBe(
+      "/fichas/construction/software-construction-fundamentals/T044",
+    );
+    expect(rutaTecnica("T001")).toBe("/tecnicas/T001");
+    expect(rutaArea("testing")).toBe("/areas/testing");
+  });
+
+  it("normaliza tildes y mayúsculas para buscar", () => {
+    expect(normalizar("Diseño ÁGIL")).toBe("diseno agil");
+  });
+
+  it("nombra niveles y pluraliza", () => {
+    expect(nombreNivel(1)).toBe("Recordar");
+    expect(nombreNivel(6)).toBe("Construir");
+    expect(plural(1, "ficha", "fichas")).toBe("ficha");
+    expect(plural(2, "ficha", "fichas")).toBe("fichas");
+  });
+});

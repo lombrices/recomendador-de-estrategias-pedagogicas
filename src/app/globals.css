@@ -1,0 +1,107 @@
+:root {
+  /* Superficies */
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-soft: #f3f6f4;
+
+  /* Texto */
+  --ink: #1b2a31;
+  --ink-strong: #14232a;
+  --text-body: #2f3f46;
+  --text-2: #3d4b52;
+  --muted: #5a6870;
+  --faint: #7a868c;
+  --disabled: #a3aeb2;
+
+  /* Líneas */
+  --line: #dfe3df;
+  --line-soft: #e8ebe8;
+  --line-softer: #eef0ee;
+  --line-input: #c9d0cb;
+  --line-control: #d5dbd8;
+
+  /* Marca */
+  --brand: #1f5e57;
+  --brand-hover: #134640;
+  --brand-strong: #174a44;
+  --brand-tint: #e3efeb;
+  --brand-tint-2: #a9d0c6;
+  --brand-mid: #5fa393;
+  --hover-row: #f0f3f0;
+
+  --focus: #2563eb;
+  --radius: 12px;
+
+  --font-body: var(--font-source-sans), "Segoe UI", Arial, sans-serif;
+  --font-heading: var(--font-lexend), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-hover);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  margin: 0;
+}
+
+p,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

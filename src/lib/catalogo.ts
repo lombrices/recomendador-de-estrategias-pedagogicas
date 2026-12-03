@@ -1,0 +1,67 @@
+import type { Completitud, FichaRef, LetraRaci, Nivel, RolIA } from "./types";
+
+export const NIVELES = ["Recordar", "Explicar", "Aplicar", "Analizar", "Sintetizar", "Construir"] as const;
+
+export function nombreNivel(nv: Nivel): string {
+  return NIVELES[nv - 1];
+}
+
+export const COMPLETITUD_ORDEN: readonly Completitud[] = ["completa", "parcial", "minima"];
+
+export const COMPLETITUD: Record<Completitud, { nombre: string; dot: string; bg: string; fg: string; desc: string }> = {
+  completa: { nombre: "Completa", dot: "#2E8B57", bg: "#E4F3E9", fg: "#1D5C38", desc: "la fuente describe la práctica con detalle." },
+  parcial: { nombre: "Parcial", dot: "#D4A20B", bg: "#FBF1CF", fg: "#664A00", desc: "faltan detalles para aplicarla tal cual." },
+  minima: { nombre: "Mínima", dot: "#C8432D", bg: "#FBE4DF", fg: "#8A2A1B", desc: "la fuente solo la menciona." },
+};
+
+export const ROL_ORDEN: readonly RolIA[] = [
+  "explicador",
+  "guia",
+  "colaborador",
+  "generador_insumos",
+  "productor",
+  "objeto_critica",
+  "evaluador",
+  "simulador",
+  "no_reportado",
+];
+
+export const ROLES: Record<RolIA, { nombre: string; fg: string; bg: string }> = {
+  explicador: { nombre: "Explicador", fg: "#2F4BA8", bg: "#E8ECF8" },
+  guia: { nombre: "Guía", fg: "#0B5C7A", bg: "#E2F0F5" },
+  colaborador: { nombre: "Colaborador", fg: "#0F6B55", bg: "#E2F2EC" },
+  generador_insumos: { nombre: "Generador de insumos", fg: "#6E5100", bg: "#F8F0D6" },
+  productor: { nombre: "Productor", fg: "#83440A", bg: "#F8EADB" },
+  objeto_critica: { nombre: "Objeto de crítica", fg: "#922F12", bg: "#F8E5E0" },
+  evaluador: { nombre: "Evaluador", fg: "#5B35A0", bg: "#EFE9F8" },
+  simulador: { nombre: "Simulador", fg: "#922058", bg: "#F8E6EF" },
+  no_reportado: { nombre: "No reportado", fg: "#4B5563", bg: "#EEF0F1" },
+};
+
+export const LETRAS_RACI: readonly { letra: Exclude<LetraRaci, "A/R">; desc: string }[] = [
+  { letra: "A", desc: "Responde por el resultado (siempre una persona)" },
+  { letra: "R", desc: "Lo realiza" },
+  { letra: "C", desc: "Se le consulta" },
+  { letra: "I", desc: "Se le informa" },
+];
+
+export function rutaFicha(f: FichaRef): string {
+  return `/fichas/${f.area}/${f.subarea}/${f.tecnica}`;
+}
+
+export function rutaTecnica(id: string): string {
+  return `/tecnicas/${id}`;
+}
+
+export function rutaArea(id: string): string {
+  return `/areas/${id}`;
+}
+
+/** Normaliza texto para búsquedas: sin tildes y en minúsculas. */
+export function normalizar(texto: string): string {
+  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+export function plural(n: number, singular: string, pluralForm: string): string {
+  return n === 1 ? singular : pluralForm;
+}

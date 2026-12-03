@@ -1,0 +1,62 @@
+.lista {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.paso {
+  display: flex;
+  gap: 16px;
+}
+
+.riel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+
+.num {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+}
+
+.relleno {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.contorno {
+  border: 1.5px solid var(--brand);
+  color: var(--brand);
+}
+
+.linea {
+  flex: 1;
+  width: 2px;
+  background: #cfe0da;
+  margin: 4px 0;
+}
+
+.cuerpo {
+  padding-bottom: 18px;
+  max-width: 66ch;
+}
+
+.nombre {
+  display: block;
+  line-height: 1.3;
+  padding-top: 3px;
+  color: var(--ink-strong);
+}
+
+.texto {
+  color: var(--text-2);
+}
