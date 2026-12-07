@@ -1,0 +1,14 @@
+{
+  "id": "T096__requirements__requirements-specification",
+  "tecnica": "T096",
+  "area": "requirements",
+  "subarea": "requirements-specification",
+  "practicas": [
+    "SB-262"
+  ],
+  "aprendizaje": "Que el estudiante reúna historias de usuario con su equipo y luego las refine y amplíe con la IAG, considerando funciones, casos de uso y partes interesadas que no había previsto. Nivel: Construir.",
+  "utilidad": "La especificación registra los requisitos para comunicarlos, y una especificación incompleta es un riesgo frecuente. Los proyectos colaborativos permiten comprender distintos enfoques para una meta común. Partir de una lluvia de ideas del equipo y luego ampliarla con la IAG combina ambas fuentes.",
+  "competencias": "La técnica favorece la especificación de requisitos, porque el equipo construye primero las historias y la IA colabora en refinarlas (PR-1). La práctica no indica cómo se valida lo que agrega la IA.",
+  "estado": "estructurada",
+  "pendientes": []
+}

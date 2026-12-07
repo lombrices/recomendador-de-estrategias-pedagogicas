@@ -1,0 +1,15 @@
+{
+  "id": "T058__construction__practical-considerations",
+  "tecnica": "T058",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-119",
+    "RV-030"
+  ],
+  "aprendizaje": "Que el estudiante lea, analice y depure código generado por la IAG para comprobar si cumple las especificaciones y encontrar sus errores e ineficiencias. Nivel: Analizar.",
+  "utilidad": "La calidad y las pruebas en la construcción exigen revisar el código antes de aceptarlo. El análisis de contenido fortalece el pensamiento crítico respecto de la información. Aplicado al código de la IAG, pone el foco en leer y criticar más que en escribir.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica y la verificación de las salidas de la IA y la lectura y comprensión de código: el estudiante analiza y edita el código generado (PR-1) o depura errores insertados a propósito (PR-2).",
+  "estado": "estructurada",
+  "pendientes": []
+}

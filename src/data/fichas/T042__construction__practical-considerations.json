@@ -1,0 +1,16 @@
+{
+  "id": "T042__construction__practical-considerations",
+  "tecnica": "T042",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "RV-194"
+  ],
+  "aprendizaje": "Que el estudiante resuelva sus dudas de programación en el foro del curso, con respuestas redactadas con apoyo de la IAG y revisadas por el equipo docente. Nivel: Aplicar.",
+  "utilidad": "Las dudas de codificación surgen en condiciones reales y piden respuesta oportuna. El foro permite intercambiar opiniones y experiencias de forma participativa y amplía el conocimiento del tema. Que la IAG redacte un borrador acelera la respuesta del equipo docente.",
+  "competencias": "El cruce no trabaja las competencias menos susceptibles a la IAG desde el estudiante: la IA redacta el borrador y la verificación la hace el docente o el ayudante (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 no participan los estudiantes en el foro como pares; la IA y el docente responden. La práctica no sigue la lógica del foro como espacio de diálogo entre pares."
+  ]
+}

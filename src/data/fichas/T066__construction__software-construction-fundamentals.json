@@ -1,0 +1,18 @@
+{
+  "id": "T066__construction__software-construction-fundamentals",
+  "tecnica": "T066",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-023",
+    "RV-241"
+  ],
+  "aprendizaje": "Que el estudiante resuelva problemas de programación basados en casos y escenarios auténticos del curso o del contexto local. Nivel: Analizar.",
+  "utilidad": "Los fundamentos de la construcción se aplican mejor en problemas reales. El estudio de casos favorece la comprensión de situaciones y fortalece la capacidad de analizar información. Plantear tareas con código propio del curso o insumos como diagramas UML las hace menos resolubles directamente con un LLM (PR-1).",
+  "competencias": "La técnica protege las competencias menos susceptibles a la IAG, porque usa tareas que la IA no resuelve bien y obliga al estudiante a analizar (PR-1). En ninguna de las dos prácticas participa la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 y PR-2 la IA no participa en ningún paso; son diseños de tareas pensados frente a la IA. Revisar si se mantienen como prácticas con IAG.",
+    "PR-2 tiene muy poca información (tutoriales basados en escenarios); revisar si basta para la ficha."
+  ]
+}

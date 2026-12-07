@@ -1,0 +1,23 @@
+{
+  "id": "T057__construction__construction-technologies",
+  "tecnica": "T057",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "SB-078",
+    "SB-138",
+    "SB-221",
+    "SB-222",
+    "RV-058",
+    "RV-141"
+  ],
+  "aprendizaje": "Que el estudiante programe y analice código en pareja o en grupo, con la IAG como apoyo, como compañero simulado o como autora de soluciones que el grupo evalúa. Nivel: Aplicar.",
+  "utilidad": "Las tecnologías de construcción se aprenden aplicándolas, y el trabajo de construcción suele hacerse en equipo. El trabajo cooperativo promueve el aprendizaje mediante el intercambio y contraste de ideas y la búsqueda conjunta de soluciones. La IAG puede entrar al grupo como objeto de análisis (PR-1), como apoyo de la pareja (PR-4) o como mediadora (PR-5).",
+  "competencias": "PR-1 trabaja directamente la evaluación crítica de las salidas de la IA y la lectura de código, porque el grupo evalúa la eficiencia, la complejidad y la legibilidad de lo que generó ChatGPT. En PR-3 y PR-4 la IA genera código (rol productor), lo que puede reemplazar parte del razonamiento si la pareja no lo revisa.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-2 y PR-6 citan a Bringula y describen la misma actividad grupal de agrupamiento en R generada con ChatGPT; pueden ser la misma práctica.",
+    "PR-3 describe trabajo individual con la IA como navegante; no es trabajo cooperativo entre estudiantes. La técnica podría estar mal asignada.",
+    "PR-2 es una práctica de preparación docente, sin actividad del estudiante con la IA."
+  ]
+}

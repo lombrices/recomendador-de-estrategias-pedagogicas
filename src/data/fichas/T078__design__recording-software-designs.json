@@ -1,0 +1,16 @@
+{
+  "id": "T078__design__recording-software-designs",
+  "tecnica": "T078",
+  "area": "design",
+  "subarea": "recording-software-designs",
+  "practicas": [
+    "RV-071"
+  ],
+  "aprendizaje": "Que el estudiante diseñe un diagrama de clases para un escenario y lo traduzca a esqueletos de clases en Java, con o sin ayuda de la IAG. Nivel: Sintetizar.",
+  "utilidad": "El registro del diseño documenta el conocimiento producido, por ejemplo con descripciones estructurales como los diagramas de clases. El diagrama de flujo permite visualizar con sencillez un procedimiento complejo. Pasar del diagrama a los esqueletos de clases conecta el registro del diseño con la construcción.",
+  "competencias": "La técnica favorece el diseño y la descomposición del problema, porque el estudiante diseña el diagrama (PR-1). No se informa qué rol cumple la IA, así que no se sabe si reemplaza parte del diseño.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 trata de diagramas de clases, no de diagramas de flujo; la técnica podría estar mal asignada."
+  ]
+}

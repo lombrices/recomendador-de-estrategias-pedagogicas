@@ -1,26 +1,125 @@
 import "server-only";
 
-import areasJson from "@/data/areas.json";
-import fichasJson from "@/data/fichas.json";
-import practicasJson from "@/data/practicas.json";
-import tecnicasJson from "@/data/tecnicas.json";
-
 import { COMPLETITUD_ORDEN } from "./catalogo";
+import {
+  FICHAS_FUENTE,
+  PRACTICAS_FUENTE,
+  SWEBOK,
+  TECNICAS_FUENTE,
+  type PracticaFuente,
+  type TecnicaFuente,
+} from "./fuente";
 import type { Area, ConteoCompletitud, Ficha, FichaRef, Nivel, Practica, Subarea, Tecnica } from "./types";
 
 /*
- * Capa de datos. Los JSON de src/data son la única fuente; todo lo demás
- * (conteos del mapa, fichas por tema o por técnica) se deriva aquí.
+ * Capa de datos. Los archivos originales de src/data (leídos en fuente.ts)
+ * son la única fuente; aquí se convierten a lo que muestra la herramienta y
+ * se deriva todo lo demás (conteos del mapa, fichas por tema o por técnica).
  *
  * Las subáreas se identifican por área + subárea: SWEBOK repite algunos
  * identificadores entre áreas (p. ej. "practical-considerations" está en
  * Construcción y en Economía).
  */
 
-const AREAS = areasJson as Area[];
-const TECNICAS = tecnicasJson as unknown as Tecnica[];
-const FICHAS = fichasJson as Ficha[];
-const PRACTICAS = practicasJson as unknown as Record<string, Practica>;
+/* ---------- Conversión desde los archivos originales ---------- */
+
+/** Etiqueta que se muestra para cada tipo de hallazgo de evidencia.tipo_hallazgo. */
+export const HALLAZGOS: Record<string, string> = {
+  percepcion: "Percepción",
+  "efecto-reportado": "Efecto medido",
+  "sin-evaluacion": "Sin evaluación",
+  "desempeno-herramienta": "Prueba de la herramienta",
+};
+
+/** Quita caracteres de control que traen algunos textos de la planilla (p. ej. "\b" al final de los nombres de SWEBOK). */
+function limpiar(texto: string): string {
+  return texto.replace(/[\u0000-\u001f\u007f]/g, "").trim();
+}
+
+/**
+ * Referencia corta de la fuente. Un estudio primario se cita por autores y año
+ * (lo que va antes de " — " en la referencia completa); una práctica tomada de
+ * una revisión, por el estudio que esa revisión cita y la revisión.
+ */
+export function referenciaCorta(o: PracticaFuente["origen"]): string {
+  if (o.tipo_fuente === "primario" && o.referencia) return o.referencia.split(" — ")[0];
+  return `${o.estudio_primario} (citado en ${o.paper_id})`;
+}
+
+/** El objetivo de aprendizaje de las fichas termina en "Nivel: X.", que la ficha ya muestra aparte. */
+export function sinNivel(aprendizaje: string): string {
+  return aprendizaje.replace(/\s*Nivel: [^.]+\.\s*$/, "");
+}
+
+function aTecnica(t: TecnicaFuente): Tecnica {
+  return {
+    id: t.id,
+    nombre: t.nombre,
+    nv: t.nivel_taxonomico.codigo,
+    fasc: t.fuente.fasciculo,
+    pag: t.fuente.paginas,
+    def: t.definicion.texto,
+    fort: t.fortalece?.texto ?? null,
+    car: t.caracteristicas.items,
+    est: t.estructura.items.map((e) => [e.nombre, e.texto]),
+    uti: t.utilidad.items,
+    pasos: t.pasos.items.map((p) => [p.nombre, p.texto]),
+    rec: t.recomendaciones.items,
+  };
+}
+
+function aPractica(p: PracticaFuente): Practica {
+  if (!p.nombre || !p.descripcion) throw new Error(`La práctica ${p.id} está en una ficha pero no tiene nombre o descripción`);
+  return {
+    nombre: p.nombre,
+    desc: p.descripcion,
+    hallazgos: p.evidencia.tipo_hallazgo.map((h) => HALLAZGOS[h] ?? h),
+    contra: p.contraejemplo,
+    advertencias: p.advertencias,
+    ref: referenciaCorta(p.origen),
+    comp: p.calidad.nivel_descripcion,
+    pasos: p.raci.map((s) => ({
+      accion: s.actividad,
+      estudiante: s.estudiante ?? "",
+      docente: s.docente ?? "",
+      herramienta: s.herramienta ?? "",
+      ia: s.ia.map(({ letra, rol }) => ({ letra, rol })),
+    })),
+  };
+}
+
+const AREAS: Area[] = SWEBOK.areas.map((a) => ({
+  id: a.id,
+  cap: a.capitulo,
+  nombre: a.nombre_es,
+  en: limpiar(a.nombre),
+  desc: a.descripcion,
+  subs: a.subareas.map((s) => ({
+    id: s.id,
+    cod: s.codigo,
+    nombre: s.nombre_es,
+    en: limpiar(s.nombre),
+    desc: s.descripcion,
+    temas: s.temas.map((t) => t.nombre_es),
+  })),
+}));
+
+const TECNICAS: Tecnica[] = TECNICAS_FUENTE.map(aTecnica);
+
+const FICHAS: Ficha[] = FICHAS_FUENTE.map((f) => ({
+  tecnica: f.tecnica,
+  area: f.area,
+  subarea: f.subarea,
+  apr: sinNivel(f.aprendizaje),
+  uti: f.utilidad,
+  comp: f.competencias,
+  practicas: f.practicas,
+}));
+
+/** Solo las prácticas que forman parte de una ficha; las demás no tienen técnica o subárea. */
+const PRACTICAS: Record<string, Practica> = Object.fromEntries(
+  PRACTICAS_FUENTE.filter((p) => p.ficha).map((p) => [p.id, aPractica(p)]),
+);
 
 const AREA_POR_ID = new Map(AREAS.map((a) => [a.id, a]));
 const TECNICA_POR_ID = new Map(TECNICAS.map((t) => [t.id, t]));

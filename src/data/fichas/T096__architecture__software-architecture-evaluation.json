@@ -1,0 +1,16 @@
+{
+  "id": "T096__architecture__software-architecture-evaluation",
+  "tecnica": "T096",
+  "area": "architecture",
+  "subarea": "software-architecture-evaluation",
+  "practicas": [
+    "SB-272"
+  ],
+  "aprendizaje": "Que el estudiante razone, junto con la IAG, sobre estrategias de implementación, la estructura del código y la pertinencia de un modelo arquitectónico en un proyecto. Nivel: Construir.",
+  "utilidad": "La evaluación de la arquitectura juzga su calidad mediante razonamiento y revisiones. Los proyectos colaborativos favorecen la transferencia de conocimientos y el desarrollo de competencias profesionales. Discutir con la IAG si un modelo arquitectónico es adecuado aporta otra perspectiva al razonamiento del equipo.",
+  "competencias": "La técnica favorece el diseño y la arquitectura, porque el estudiante discute alternativas con la IA como colaboradora y dirige el trabajo (PR-1). La práctica no pide verificar las propuestas de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 describe la discusión de un estudiante con la IA, no un trabajo en equipo; no muestra la colaboración propia de la técnica."
+  ]
+}

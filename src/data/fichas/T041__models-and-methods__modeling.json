@@ -1,0 +1,16 @@
+{
+  "id": "T041__models-and-methods__modeling",
+  "tecnica": "T041",
+  "area": "models-and-methods",
+  "subarea": "modeling",
+  "practicas": [
+    "RV-263"
+  ],
+  "aprendizaje": "Que el estudiante practique el modelado de bases de datos y consultas SQL con ejercicios generados por la IAG y revisados a mano. Nivel: Aplicar.",
+  "utilidad": "El modelado se apoya en principios y en la expresión correcta de los modelos, como la normalización de un esquema. El examen práctico permite entrenar las habilidades que luego se deben demostrar. La IAG facilita producir esquemas, tareas y datos de prueba en cantidad.",
+  "competencias": "El cruce no trabaja directamente las competencias menos susceptibles a la IAG desde el estudiante: la IA genera los ejercicios para el docente (PR-1). La revisión de la normalización la hace una persona, y la fuente advierte que fue inconsistente.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no describe qué hace el estudiante con los ejercicios; es sobre todo preparación de material."
+  ]
+}

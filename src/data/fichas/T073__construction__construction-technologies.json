@@ -1,0 +1,17 @@
+{
+  "id": "T073__construction__construction-technologies",
+  "tecnica": "T073",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "RV-164"
+  ],
+  "aprendizaje": "Que quien programa entienda APIs desconocidas a partir de APIs comparables y explicaciones extraídas de Stack Overflow por una herramienta de IAG. Nivel: Analizar.",
+  "utilidad": "El diseño y uso de APIs es una de las tecnologías de construcción. La sesión bibliográfica ayuda a seleccionar fuentes útiles y analizar los puntos clave de un tema. La herramienta reúne y filtra fuentes técnicas para reducir las búsquedas.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la herramienta selecciona y explica la información (PR-1), así que el análisis de fuentes lo hace la IA y no la persona.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no indica que participen estudiantes (habla de quien programa); revisar si es una práctica pedagógica.",
+    "En PR-1 la selección y el análisis de fuentes los hace la herramienta, no la persona; la técnica podría estar mal asignada."
+  ]
+}

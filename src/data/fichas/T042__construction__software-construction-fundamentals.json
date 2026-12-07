@@ -1,0 +1,16 @@
+{
+  "id": "T042__construction__software-construction-fundamentals",
+  "tecnica": "T042",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-252"
+  ],
+  "aprendizaje": "Que el estudiante resuelva sus dudas de programación en el foro del curso, con respuestas que la IAG redacta y los ayudantes revisan. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos de la construcción se aclaran mejor cuando las dudas se responden a tiempo. El foro permite una comunicación permanente y amplía el conocimiento del tema. Que la IAG use el contexto del curso y pautas pedagógicas ayuda a que las respuestas sean pertinentes.",
+  "competencias": "El cruce no trabaja las competencias menos susceptibles a la IAG desde el estudiante: la IA redacta (rol productor) y la evaluación crítica la hacen los ayudantes (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 el foro no funciona como diálogo entre pares; la técnica podría estar mal asignada."
+  ]
+}

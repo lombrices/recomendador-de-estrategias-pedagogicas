@@ -1,0 +1,14 @@
+{
+  "id": "T057__quality__software-quality-assurance-process",
+  "tecnica": "T057",
+  "area": "quality",
+  "subarea": "software-quality-assurance-process",
+  "practicas": [
+    "RV-064"
+  ],
+  "aprendizaje": "Que el estudiante mejore en grupo la calidad de un programa a partir de la retroalimentación de la IAG sobre corrección, legibilidad, eficiencia, mantenibilidad y cumplimiento. Nivel: Aplicar.",
+  "utilidad": "El aseguramiento del producto evalúa si el software cumple requisitos funcionales y de calidad. El trabajo cooperativo favorece la toma de decisiones conjunta. Una retroalimentación organizada en dimensiones de calidad da al grupo criterios concretos para mejorar.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA evalúa el programa (PR-1) y la práctica no pide que el grupo contraste esa evaluación.",
+  "estado": "estructurada",
+  "pendientes": []
+}

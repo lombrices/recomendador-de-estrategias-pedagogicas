@@ -1,0 +1,18 @@
+{
+  "id": "T007__construction__software-construction-fundamentals",
+  "tecnica": "T007",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-067"
+  ],
+  "aprendizaje": "Que el estudiante aprenda los elementos básicos de HTML avanzando en una secuencia con puntos, insignias y tablas de posiciones. Nivel: Recordar.",
+  "utilidad": "La técnica da un carácter lúdico a la participación mediante premios y reconocimientos, lo que promueve el interés al iniciar o continuar un tema. Los fundamentos de la construcción tratan de principios como minimizar la complejidad y aplicar estándares; la práctica se relaciona con ellos solo de forma indirecta, porque enseña elementos de un lenguaje.",
+  "competencias": "El cruce no se relaciona con las competencias menos susceptibles a la IAG: PR-1 trabaja el aprendizaje de etiquetas HTML y la IA no participa en ningún paso.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 la IA no participa en ningún paso. Revisar si es una práctica con IAG.",
+    "PR-1 usa gamificación (puntos, insignias, tablas de posiciones), pero no la pregunta como recurso didáctico; la técnica podría estar mal asignada.",
+    "La subárea es dudosa: aprender etiquetas HTML se acerca más a Lenguajes de construcción (Consideraciones prácticas) que a los principios de Fundamentos."
+  ]
+}

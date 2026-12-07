@@ -1,0 +1,17 @@
+{
+  "id": "T041__quality__software-quality-assurance-process",
+  "tecnica": "T041",
+  "area": "quality",
+  "subarea": "software-quality-assurance-process",
+  "practicas": [
+    "RV-109",
+    "RV-226"
+  ],
+  "aprendizaje": "Que el estudiante reciba una evaluación de sus tareas y cuestionarios de programación apoyada por la IAG. Nivel: Aplicar.",
+  "utilidad": "El aseguramiento de la calidad incluye verificar si un producto cumple lo especificado. El examen práctico sirve para comprobar competencias durante la formación. La IAG puede ahorrar tiempo al docente en la corrección.",
+  "competencias": "El cruce no trabaja las competencias menos susceptibles a la IAG desde el estudiante: en PR-1 y PR-2 la IA califica y el estudiante solo recibe el resultado.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 y PR-2 son prácticas de calificación docente, no de aseguramiento de la calidad del software; la subárea y la técnica podrían estar mal asignadas."
+  ]
+}

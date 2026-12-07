@@ -1,0 +1,16 @@
+{
+  "id": "T041__testing__test-related-measures",
+  "tecnica": "T041",
+  "area": "testing",
+  "subarea": "test-related-measures",
+  "practicas": [
+    "RV-138"
+  ],
+  "aprendizaje": "Que el estudiante use los resultados de un autocorrector y la retroalimentación de la IAG para valorar y mejorar sus tareas de programación. Nivel: Aplicar.",
+  "utilidad": "Las medidas de prueba evalúan si el sistema probado cumple sus objetivos. El examen práctico sirve para comprobar competencias durante la formación. Combinar un autocorrector con retroalimentación en lenguaje natural explica por qué una prueba falla.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA evalúa y el estudiante recibe el resultado (PR-1). Puede apoyar la lectura de código si el estudiante usa la retroalimentación para corregir.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: PR-1 trata de retroalimentación sobre tareas, no de medidas de prueba."
+  ]
+}

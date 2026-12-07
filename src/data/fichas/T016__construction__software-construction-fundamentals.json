@@ -1,0 +1,22 @@
+{
+  "id": "T016__construction__software-construction-fundamentals",
+  "tecnica": "T016",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-012",
+    "SB-081",
+    "RV-049",
+    "RV-063",
+    "RV-118",
+    "RV-159"
+  ],
+  "aprendizaje": "Que el estudiante explique con sus propias palabras qué hace un fragmento de código o un concepto de programación, y use la respuesta de la IAG para comprobar o mejorar su explicación. Nivel: Explicar.",
+  "utilidad": "Los fundamentos de la construcción piden código simple y legible, y construir para la verificación supone entender lo que hace el código. La autoexplicación integra la información nueva con lo que ya se sabe y aumenta la retención. En PR-1 y PR-6, el código que la IA genera a partir de la explicación sirve para comprobar si esta era precisa.",
+  "competencias": "La técnica favorece la lectura y comprensión de código cuando el estudiante explica (PR-1, PR-2, PR-3, PR-4 y PR-6), y PR-4 suma la evaluación crítica de explicaciones hechas por la IA. En PR-5 la IA entrega las explicaciones hechas y el estudiante no se explica nada, así que la técnica puede quedar reemplazada.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 y PR-6 parecen ser la misma práctica (explicar el propósito del código para que un LLM lo regenere, de Denny et al.) y no están marcadas como duplicadas.",
+    "En PR-5 el estudiante no se autoexplica: la IA genera las explicaciones del código. No sigue la lógica de la técnica."
+  ]
+}

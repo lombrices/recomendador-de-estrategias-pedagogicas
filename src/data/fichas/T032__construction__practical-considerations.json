@@ -1,0 +1,14 @@
+{
+  "id": "T032__construction__practical-considerations",
+  "tecnica": "T032",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "RV-008"
+  ],
+  "aprendizaje": "Que el estudiante distinga, en un cuestionario, qué sugerencias de código generadas por la IAG son correctas y cuáles no. Nivel: Aplicar.",
+  "utilidad": "La calidad y las pruebas son parte de las consideraciones prácticas de la construcción. El cuestionario rescata información de forma ordenada y sistemática, lo que permite comparar respuestas. Presentar varias sugerencias de la IAG para un mismo punto del programa convierte la revisión de código en una tarea acotada y evaluable.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica y la verificación de las salidas de la IA, y la lectura y comprensión de código, porque el estudiante debe juzgar cada sugerencia (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

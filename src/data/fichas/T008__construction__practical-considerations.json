@@ -1,0 +1,16 @@
+{
+  "id": "T008__construction__practical-considerations",
+  "tecnica": "T008",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-126"
+  ],
+  "aprendizaje": "Que el estudiante use resúmenes de las soluciones discutidas en foros de programación para encontrar con rapidez ayuda sobre un problema. Nivel: Recordar.",
+  "utilidad": "La codificación cotidiana obliga a buscar soluciones bajo restricciones reales, y la reutilización es uno de los temas de la subárea. El resumen sintetiza las ideas más importantes de un texto y recupera la información relevante. Resumir un hilo de StackOverflow acorta esa búsqueda.",
+  "competencias": "Tal como la usa PR-1, la técnica puede reemplazar la lectura y la síntesis que debería hacer el estudiante, porque es la IA la que resume. La práctica no pide verificar si el resumen es fiel al hilo original.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 el resumen lo escribe la IA y no el estudiante, que es quien debería sintetizar según la técnica. La técnica podría estar mal asignada."
+  ]
+}

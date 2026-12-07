@@ -1,0 +1,456 @@
+{
+  "taxonomia": {
+    "titulo": "Taxonomía del rol de la IA en prácticas pedagógicas de Ingeniería de Software",
+    "version": "3.2",
+    "proyecto": "FONDECYT 11260438",
+    "base": {
+      "titulo": "Designing Responsible Generative AI Use in Programming Education: A Design-Space Taxonomy",
+      "autores": "Boubaker, Fang y Psyché",
+      "tipo": "preprint"
+    },
+    "historial": [
+      {
+        "version": "3",
+        "cambios": "Versión base: tres dimensiones (rol, momento y actor), ocho roles en cuatro categorías y regla de clasificación."
+      },
+      {
+        "version": "3.1",
+        "cambios": "Se agrega a la regla de clasificación la nota que precisa el límite entre Colaborador y Evaluador. El atributo de alcance del Productor se define en la dimensión rol."
+      },
+      {
+        "version": "3.2",
+        "cambios": "Se agrega el valor 'No reportado' en rol, momento y actor, para las intervenciones en que la fuente no permite saberlo."
+      }
+    ]
+  },
+  "nota": "Catálogo de la taxonomía del rol de la IA. Las prácticas de practicas.json guardan en la celda de la IA de la matriz RACI solo los identificadores de rol, momento y actor; este archivo define su nombre, su descripción y su ícono. Los campos que_hace, funcion_de_lo_generado y que_lo_distingue copian el documento de la taxonomía; descripcion_docente es una versión breve para mostrar en la ficha. El valor 'no_reportado' se usa en rol, momento o actor cuando la fuente no permite clasificar la intervención; no es un rol de la taxonomía.",
+  "campos": {
+    "id": "Identificador en minúsculas, sin tildes y con guion bajo; es el valor que usan las prácticas.",
+    "nombre": "Nombre que se muestra en la herramienta.",
+    "pregunta": "Pregunta que responde la dimensión.",
+    "nota": "Aclaración de la taxonomía sobre cómo aplicar una dimensión.",
+    "atributo_adicional": "Atributo que solo aplica a un rol, con el rol al que aplica ('solo_para_rol') y sus valores posibles.",
+    "descripcion": "Descripción breve de una categoría, un momento o un actor.",
+    "categoria": "Identificador de la categoría padre del rol.",
+    "descripcion_docente": "Descripción breve y simple del rol para docentes, basada en la taxonomía.",
+    "que_hace": "Columna 'Qué hace la IA' de la taxonomía.",
+    "funcion_de_lo_generado": "Columna 'Función de lo que genera la IA' de la taxonomía.",
+    "que_lo_distingue": "Columna 'Qué lo distingue' de la taxonomía.",
+    "ejemplos": "Columna 'Ejemplos en distintas áreas' de la taxonomía; son ilustrativos.",
+    "origen": "Configuraciones de Boubaker et al. de las que viene el rol; 'propio' es true si el rol no está en Boubaker.",
+    "icono": "Ícono del rol: librería y nombre del ícono en esa librería.",
+    "pasos": "Preguntas de la regla de clasificación, en el orden en que se aplican.",
+    "resultado": "Categoría y rol al que lleva una respuesta afirmativa. Si el rol depende de otro criterio, 'opciones' lista cada condición con su rol.",
+    "desde_version": "Versión de la taxonomía en que se agregó la nota."
+  },
+  "unidad_clasificacion": {
+    "texto": "Se clasifica cada intervención de la IA dentro de una práctica, no la práctica completa. Una práctica puede tener varias intervenciones, y cada una lleva sus propias etiquetas. Cada paso de la matriz RACI de la ficha donde la IAG aparece como R o C corresponde a una intervención.",
+    "ejemplo": "El docente usa la IA para generar un caso de estudio (generador de insumos, antes, docente) y luego los estudiantes la usan para entender el caso (explicador, durante, estudiante)."
+  },
+  "dimensiones": [
+    {
+      "id": "rol",
+      "nombre": "Rol de la IA",
+      "pregunta": "¿Qué papel cumple la IA en esta intervención?",
+      "nota": "El rol tiene dos niveles: categoría padre y rol.",
+      "atributo_adicional": {
+        "id": "alcance",
+        "nombre": "Alcance",
+        "solo_para_rol": "productor",
+        "pregunta": "¿La IA genera el artefacto completo o parcial?",
+        "valores": [
+          {
+            "id": "completo",
+            "nombre": "Completo"
+          },
+          {
+            "id": "parcial",
+            "nombre": "Parcial"
+          }
+        ]
+      }
+    },
+    {
+      "id": "momento",
+      "nombre": "Momento",
+      "pregunta": "¿Cuándo entra la IA?",
+      "nota": "El momento siempre se mide respecto del trabajo propio del estudiante sobre el artefacto de la práctica (requisitos, diseño, pruebas, código, estimación, etc.), también cuando el actor es el docente."
+    },
+    {
+      "id": "actor",
+      "nombre": "Actor",
+      "pregunta": "¿Quién interactúa con la IA?",
+      "nota": "\"Ambos\" se usa solo cuando docente y estudiantes usan la IA juntos en la misma intervención."
+    }
+  ],
+  "categorias": [
+    {
+      "id": "generar",
+      "nombre": "Generar",
+      "descripcion": "Crea un artefacto"
+    },
+    {
+      "id": "acompanar",
+      "nombre": "Acompañar",
+      "descripcion": "Apoya el proceso"
+    },
+    {
+      "id": "evaluar",
+      "nombre": "Evaluar",
+      "descripcion": "Juzga lo ya producido"
+    },
+    {
+      "id": "simular",
+      "nombre": "Simular",
+      "descripcion": "Interpreta un papel"
+    }
+  ],
+  "roles": [
+    {
+      "id": "productor",
+      "nombre": "Productor",
+      "categoria": "generar",
+      "descripcion_docente": "La IA genera el artefacto que pide la tarea, completo o una parte, y quien la usa lo recibe hecho.",
+      "que_hace": "Genera el artefacto que la tarea pide producir",
+      "funcion_de_lo_generado": "Es lo que se entrega",
+      "que_lo_distingue": "A diferencia del Colaborador, la IA genera el artefacto, completo o una parte delimitada, y quien la usa lo recibe, sin construirlo en idas y vueltas",
+      "ejemplos": [
+        "Historias de usuario",
+        "Diagrama de clases",
+        "Suite de pruebas"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [
+          1,
+          2
+        ],
+        "propio": false
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "package-check"
+      }
+    },
+    {
+      "id": "generador_insumos",
+      "nombre": "Generador de insumos",
+      "categoria": "generar",
+      "descripcion_docente": "La IA genera material de partida o de apoyo. Quien lo usa lo da por válido y trabaja a partir de él.",
+      "que_hace": "Genera material de partida o de apoyo",
+      "funcion_de_lo_generado": "Sirve para preparar, hacer o corregir la tarea",
+      "que_lo_distingue": "A diferencia del Objeto de crítica, quien usa el material lo da por válido y trabaja a partir de él; es un medio para otro trabajo y no resuelve la tarea",
+      "ejemplos": [
+        "Caso de estudio para levantar requisitos",
+        "Dilema de práctica profesional para analizar y discutir",
+        "Ejercicios de práctica",
+        "Datos de prueba",
+        "Rúbrica",
+        "Solución modelo"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [],
+        "propio": true
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "file-stack"
+      }
+    },
+    {
+      "id": "objeto_critica",
+      "nombre": "Objeto de crítica",
+      "categoria": "generar",
+      "descripcion_docente": "La IA genera un artefacto para que el estudiante lo revise, encuentre sus problemas y lo corrija.",
+      "que_hace": "Genera un artefacto para que el estudiante lo audite",
+      "funcion_de_lo_generado": "Es lo que se evalúa y corrige",
+      "que_lo_distingue": "A diferencia del Generador de insumos, el estudiante cuestiona el material generado por la IA y lo corrige; a diferencia del Evaluador, quien juzga es el estudiante, no la IA",
+      "ejemplos": [
+        "Arquitectura con debilidades",
+        "Estimación de costos para validar",
+        "Código inseguro",
+        "Caso de estudio para detectar inconsistencias"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [
+          10
+        ],
+        "propio": false
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "file-search"
+      }
+    },
+    {
+      "id": "colaborador",
+      "nombre": "Colaborador",
+      "categoria": "acompanar",
+      "descripcion_docente": "La IA construye el artefacto junto a quien la usa, en idas y vueltas. Quien la usa dirige el trabajo.",
+      "que_hace": "Construye junto a quien la usa, que dirige el trabajo",
+      "funcion_de_lo_generado": "Es parte de la solución y se construye en conjunto",
+      "que_lo_distingue": "A diferencia del Productor, ambos aportan contenido al artefacto en idas y vueltas",
+      "ejemplos": [
+        "Co-redactar una especificación",
+        "Discutir alternativas de arquitectura"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [
+          5
+        ],
+        "propio": false
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "handshake"
+      }
+    },
+    {
+      "id": "guia",
+      "nombre": "Guía",
+      "categoria": "acompanar",
+      "descripcion_docente": "La IA orienta con preguntas o pistas y deja que el estudiante llegue a la respuesta.",
+      "que_hace": "Orienta con preguntas o pistas",
+      "funcion_de_lo_generado": "Orienta el proceso, sin formar parte de la solución",
+      "que_lo_distingue": "A diferencia del Explicador, deja que el estudiante llegue a la respuesta; a diferencia del Evaluador, orienta el siguiente paso sin emitir un juicio",
+      "ejemplos": [
+        "Preguntas sobre requisitos ambiguos",
+        "Guiar el diagnóstico de una falla o de un problema de diseño"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [
+          3,
+          4,
+          7
+        ],
+        "propio": false
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "compass"
+      }
+    },
+    {
+      "id": "explicador",
+      "nombre": "Explicador",
+      "categoria": "acompanar",
+      "descripcion_docente": "La IA explica un concepto o un artefacto y entrega la respuesta.",
+      "que_hace": "Aclara conceptos o artefactos",
+      "funcion_de_lo_generado": "Aporta comprensión, sin hacer avanzar directamente la solución",
+      "que_lo_distingue": "A diferencia del Guía, entrega la respuesta conceptual",
+      "ejemplos": [
+        "Explicar un patrón de diseño, un modelo de proceso o una métrica de calidad"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [
+          8
+        ],
+        "propio": false
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "lightbulb"
+      }
+    },
+    {
+      "id": "evaluador",
+      "nombre": "Evaluador",
+      "categoria": "evaluar",
+      "descripcion_docente": "La IA revisa un artefacto ya hecho, lo juzga contra criterios y comenta cómo mejorarlo.",
+      "que_hace": "Revisa y comenta un artefacto ya producido",
+      "funcion_de_lo_generado": "Es el juicio o comentario que sirve para mejorar lo producido",
+      "que_lo_distingue": "A diferencia del Guía, juzga el artefacto contra criterios; a diferencia del Objeto de crítica, quien juzga es la IA",
+      "ejemplos": [
+        "Revisar un SRS contra criterios de calidad",
+        "Revisar un plan de pruebas o una estimación"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [
+          6,
+          9
+        ],
+        "propio": false
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "clipboard-check"
+      }
+    },
+    {
+      "id": "simulador",
+      "nombre": "Simulador",
+      "categoria": "simular",
+      "descripcion_docente": "La IA interpreta a un personaje, como un cliente, e interactúa con el estudiante en ese papel.",
+      "que_hace": "Interpreta a un actor del contexto",
+      "funcion_de_lo_generado": "Es la intervención del personaje, que crea la situación de práctica",
+      "que_lo_distingue": "A diferencia de un caso de estudio, la IA interpreta un papel e interactúa con el estudiante",
+      "ejemplos": [
+        "Cliente en una entrevista de elicitación",
+        "Stakeholder",
+        "Miembro del equipo"
+      ],
+      "origen": {
+        "configuraciones_boubaker": [],
+        "propio": true
+      },
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "drama"
+      }
+    },
+    {
+      "id": "no_reportado",
+      "nombre": "No reportado",
+      "categoria": null,
+      "descripcion_docente": "La fuente no permite saber qué papel cumple la IA en este paso.",
+      "que_hace": null,
+      "funcion_de_lo_generado": null,
+      "que_lo_distingue": "No es un rol de la taxonomía: indica que la fuente no informa lo suficiente para clasificar la intervención.",
+      "ejemplos": [],
+      "origen": {
+        "configuraciones_boubaker": [],
+        "propio": true
+      },
+      "atributos": [],
+      "icono": {
+        "libreria": "lucide",
+        "nombre": "circle-help"
+      }
+    }
+  ],
+  "momentos": [
+    {
+      "id": "antes",
+      "nombre": "Antes",
+      "descripcion": "La IA entra antes del trabajo propio del estudiante."
+    },
+    {
+      "id": "durante",
+      "nombre": "Durante",
+      "descripcion": "La IA entra durante el trabajo propio del estudiante."
+    },
+    {
+      "id": "despues",
+      "nombre": "Después",
+      "descripcion": "La IA entra después del trabajo propio del estudiante."
+    },
+    {
+      "id": "no_reportado",
+      "nombre": "No reportado",
+      "descripcion": "La fuente no indica en qué momento entra la IA."
+    }
+  ],
+  "actores": [
+    {
+      "id": "docente",
+      "nombre": "Docente",
+      "descripcion": "El docente interactúa con la IA."
+    },
+    {
+      "id": "estudiante",
+      "nombre": "Estudiante",
+      "descripcion": "El estudiante interactúa con la IA."
+    },
+    {
+      "id": "ambos",
+      "nombre": "Ambos",
+      "descripcion": "Docente y estudiantes usan la IA juntos en la misma intervención."
+    },
+    {
+      "id": "no_reportado",
+      "nombre": "No reportado",
+      "descripcion": "La fuente no indica quién interactúa con la IA."
+    }
+  ],
+  "regla_clasificacion": {
+    "modo": "Para clasificar una intervención, las preguntas se aplican en este orden y se detiene en la primera respuesta afirmativa.",
+    "pasos": [
+      {
+        "n": 1,
+        "pregunta": "¿La IA interpreta un papel?",
+        "resultado": {
+          "categoria": "simular",
+          "rol": "simulador"
+        }
+      },
+      {
+        "n": 2,
+        "pregunta": "¿La IA juzga un artefacto que ya existe?",
+        "resultado": {
+          "categoria": "evaluar",
+          "rol": "evaluador"
+        }
+      },
+      {
+        "n": 3,
+        "pregunta": "¿La IA y quien la usa construyen el artefacto en idas y vueltas?",
+        "resultado": {
+          "categoria": "acompanar",
+          "rol": "colaborador"
+        }
+      },
+      {
+        "n": 4,
+        "pregunta": "¿La IA crea un artefacto por sí sola?",
+        "resultado": {
+          "categoria": "generar",
+          "criterio": "El rol depende del uso del artefacto.",
+          "opciones": [
+            {
+              "condicion": "Se entrega",
+              "rol": "productor"
+            },
+            {
+              "condicion": "Sirve para preparar, hacer o corregir la tarea",
+              "rol": "generador_insumos"
+            },
+            {
+              "condicion": "El estudiante lo evalúa y corrige",
+              "rol": "objeto_critica"
+            }
+          ]
+        }
+      },
+      {
+        "n": 5,
+        "pregunta": null,
+        "condicion": "Si ninguna de las preguntas anteriores tiene respuesta afirmativa.",
+        "resultado": {
+          "categoria": "acompanar",
+          "criterio": "El rol depende de lo que aporta la IA.",
+          "opciones": [
+            {
+              "condicion": "Orienta con preguntas o pistas",
+              "rol": "guia"
+            },
+            {
+              "condicion": "Entrega la respuesta conceptual",
+              "rol": "explicador"
+            }
+          ]
+        }
+      }
+    ],
+    "notas": [
+      {
+        "id": "no_son_artefacto",
+        "texto": "Las pistas, las preguntas y las explicaciones no cuentan como artefacto para efectos de esta regla.",
+        "desde_version": "3"
+      },
+      {
+        "id": "orden_resuelve_ambiguos",
+        "texto": "El orden resuelve los casos ambiguos. Por ejemplo, si la IA revisa un diagrama y además propone una versión corregida, se clasifica como evaluador porque la pregunta 2 va antes que la 4.",
+        "desde_version": "3"
+      },
+      {
+        "id": "limite_colaborador_evaluador",
+        "texto": "Es Evaluador si la IA juzga lo que ya existe, aunque haya varias rondas; es Colaborador si el artefacto todavía se está construyendo y la IA le agrega contenido nuevo.",
+        "desde_version": "3.1"
+      },
+      {
+        "id": "no_reportado",
+        "texto": "Si la fuente no permite responder las preguntas de la regla, la intervención se marca como 'No reportado'. Lo mismo vale para el momento y el actor.",
+        "desde_version": "3.2"
+      }
+    ]
+  }
+}

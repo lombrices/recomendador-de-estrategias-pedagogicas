@@ -1,0 +1,17 @@
+{
+  "id": "T074__maintenance__software-maintenance-techniques",
+  "tecnica": "T074",
+  "area": "maintenance",
+  "subarea": "software-maintenance-techniques",
+  "practicas": [
+    "RV-081",
+    "RV-211"
+  ],
+  "aprendizaje": "Que el estudiante refactorice código con y sin la IAG y valore de forma fundamentada si las sugerencias de la IA mejoran su legibilidad y mantenibilidad. Nivel: Analizar.",
+  "utilidad": "La reingeniería es una técnica de mantenimiento que reestructura el software para mejorarlo. La valoración de decisiones permite comprender el impacto de las alternativas y elegir con criterios. Comparar la refactorización propia con la de la IAG (PR-1), o pedirle que justifique cada cambio (PR-2), da elementos para decidir.",
+  "competencias": "PR-1 trabaja directamente la evaluación crítica de las salidas de la IA y la lectura de código, porque el estudiante compara y evalúa las sugerencias. En PR-2 la IA refactoriza y justifica los cambios; favorece la comprensión si el estudiante valora esas justificaciones, pero la práctica no lo pide.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-2 quien valora y justifica los cambios es la IA, no el estudiante; la técnica podría estar mal asignada."
+  ]
+}

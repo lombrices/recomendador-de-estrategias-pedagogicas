@@ -1,0 +1,14 @@
+{
+  "id": "T074__construction__software-construction-fundamentals",
+  "tecnica": "T074",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-039"
+  ],
+  "aprendizaje": "Que el estudiante compare varias soluciones de código generadas por la IAG para un mismo problema y valore sus ventajas y desventajas de eficiencia. Nivel: Analizar.",
+  "utilidad": "Los fundamentos de la construcción incluyen minimizar la complejidad y elegir soluciones adecuadas. La valoración de decisiones evalúa la pertinencia de una elección con criterios explícitos y ayuda a optar por la alternativa más beneficiosa. Pedir tres variantes a la IAG da alternativas concretas para comparar.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica de las salidas de la IA, la lectura y comprensión de código y el razonamiento algorítmico, porque el estudiante compara las variantes (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

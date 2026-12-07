@@ -1,0 +1,14 @@
+{
+  "id": "T026__design__software-design-fundamentals",
+  "tecnica": "T026",
+  "area": "design",
+  "subarea": "software-design-fundamentals",
+  "practicas": [
+    "RV-228"
+  ],
+  "aprendizaje": "Que el estudiante genere y discuta ideas para diseños conceptuales de experiencia de usuario y desarrollo web en una lluvia de ideas guiada por el docente con apoyo de la IAG. Nivel: Explicar.",
+  "utilidad": "Los fundamentos del diseño incluyen el pensamiento de diseño y los problemas clave que un diseño debe resolver. La lluvia de ideas dirigida genera muchas ideas para un problema específico y permite debatirlas hasta llegar a una solución viable. La IAG amplía el conjunto de ideas de partida.",
+  "competencias": "La técnica puede favorecer el razonamiento de diseño, porque el estudiante idea y discute diseños con la IA como colaboradora (PR-1). La práctica no indica cómo se seleccionan ni se evalúan las ideas que aporta la IA.",
+  "estado": "estructurada",
+  "pendientes": []
+}

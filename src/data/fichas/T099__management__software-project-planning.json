@@ -1,0 +1,14 @@
+{
+  "id": "T099__management__software-project-planning",
+  "tecnica": "T099",
+  "area": "management",
+  "subarea": "software-project-planning",
+  "practicas": [
+    "RV-087"
+  ],
+  "aprendizaje": "Que el estudiante practique la estimación de esfuerzo en sesiones simuladas de planning poker apoyadas por la IAG. Nivel: Construir.",
+  "utilidad": "La planificación del proyecto incluye estimar esfuerzo, plazo y costo. La simulación permite practicar la toma de decisiones en situaciones de incertidumbre. El planning poker es una técnica de estimación del trabajo ágil que puede ensayarse en sesiones simuladas.",
+  "competencias": "No es posible saber si el cruce favorece las competencias menos susceptibles a la IAG: PR-1 no informa el rol de la IA en la sesión.",
+  "estado": "estructurada",
+  "pendientes": []
+}

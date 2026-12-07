@@ -1,0 +1,16 @@
+{
+  "id": "T037__construction__software-construction-fundamentals",
+  "tecnica": "T037",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-119"
+  ],
+  "aprendizaje": "Que el estudiante resuelva dudas de programación en una conversación con la IAG, como si consultara a un tutor. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos de la construcción requieren conceptos que el estudiante debe aclarar mientras programa. Los diálogos simultáneos incentivan que todos participen y den su punto de vista en poco tiempo. La IAG permite que cada estudiante tenga su propio diálogo a la vez.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA explica y entrega la respuesta (PR-1). Puede apoyar el prompting, porque el estudiante formula sus preguntas.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no sigue la lógica de los diálogos simultáneos, que se dan entre los miembros de un grupo; aquí cada estudiante conversa con la IA. La técnica podría estar mal asignada."
+  ]
+}

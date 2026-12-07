@@ -1,0 +1,14 @@
+{
+  "id": "T056__requirements__requirements-specification",
+  "tecnica": "T056",
+  "area": "requirements",
+  "subarea": "requirements-specification",
+  "practicas": [
+    "RV-028"
+  ],
+  "aprendizaje": "Que el estudiante redacte historias de usuario con apoyo de la IAG y que estas se evalúen según criterios de calidad. Nivel: Aplicar.",
+  "utilidad": "La especificación registra los requisitos para comunicarlos, por ejemplo como historias de usuario. El taller permite aprender haciendo. Evaluar la estructura, independencia, valor y verificabilidad de las historias da criterios concretos de calidad.",
+  "competencias": "La técnica favorece la especificación de requisitos, porque el estudiante redacta las historias (PR-1). No se informa qué rol cumple la IA, así que no se sabe si la IA las genera por el estudiante.",
+  "estado": "estructurada",
+  "pendientes": []
+}

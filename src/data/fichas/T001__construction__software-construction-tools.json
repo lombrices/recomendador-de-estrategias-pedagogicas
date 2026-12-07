@@ -1,0 +1,14 @@
+{
+  "id": "T001__construction__software-construction-tools",
+  "tecnica": "T001",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "RV-037"
+  ],
+  "aprendizaje": "Que el estudiante pruebe herramientas de IAG para programar y registre por escrito sus fortalezas y limitaciones. Nivel: Recordar.",
+  "utilidad": "Las herramientas de construcción incluyen los entornos de desarrollo y las herramientas que apoyan la codificación y las pruebas. El diario de aprendizaje ayuda a organizar las ideas y a identificar áreas de mejora. Registrar lo que una herramienta de IAG hace bien y mal deja una base para decidir cuándo usarla.",
+  "competencias": "La técnica favorece la evaluación crítica de las salidas de la IA, porque el estudiante prueba y critica la herramienta antes de registrar sus límites (PR-1). La práctica no indica qué tareas se prueban ni con qué criterios se critica.",
+  "estado": "estructurada",
+  "pendientes": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "T051__construction__software-construction-tools",
+  "tecnica": "T051",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "RV-137",
+    "RV-196",
+    "RV-242",
+    "RV-245"
+  ],
+  "aprendizaje": "Que el estudiante practique fuera de clase con herramientas de programación que integran la IAG, como asistentes en Jupyter o extensiones de completado de código. Nivel: Aplicar.",
+  "utilidad": "Los entornos de desarrollo son las herramientas donde ocurre la construcción. La práctica distribuida ayuda a mantener una rutina de estudio constante. Integrar la IAG en la herramienta permite practicar de forma autónoma con apoyo inmediato (PR-1).",
+  "competencias": "Cuando la IA da pistas (PR-1) o propone alternativas que el estudiante revisa (PR-2), se favorece la lectura de código. Cuando la IA completa el código (rol productor en PR-2 y PR-4) o lo corrige (PR-1), puede reemplazar el trabajo propio. PR-3 es una práctica de preparación docente.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 (KOGI, Kuramitsu et al.) repite una herramienta de la ficha T044 × Herramientas de construcción; revisar si es la misma práctica.",
+    "Ninguna práctica muestra repetición espaciada en el tiempo; la técnica podría estar mal asignada."
+  ]
+}

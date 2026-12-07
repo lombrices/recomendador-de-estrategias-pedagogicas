@@ -1,0 +1,14 @@
+{
+  "id": "T096__professional-practice__communication-skills",
+  "tecnica": "T096",
+  "area": "professional-practice",
+  "subarea": "communication-skills",
+  "practicas": [
+    "SB-261"
+  ],
+  "aprendizaje": "Que el estudiante mejore la claridad y la calidad de sus informes semanales de avance de un proyecto capstone con sugerencias de la IAG. Nivel: Construir.",
+  "utilidad": "Las habilidades de comunicación incluyen la escritura y la comunicación en equipos. Los proyectos colaborativos desarrollan competencias profesionales y conectan el aprendizaje con el ámbito laboral. Revisar los informes antes de enviarlos fortalece la comunicación escrita del equipo.",
+  "competencias": "La técnica puede favorecer la evaluación crítica de las salidas de la IA, porque el estudiante decide qué sugerencias incorpora; el informe lo escribe él y la IA lo evalúa (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

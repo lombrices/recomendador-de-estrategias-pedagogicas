@@ -1,0 +1,15 @@
+{
+  "id": "T095__construction__practical-considerations",
+  "tecnica": "T095",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "RV-166",
+    "RV-167"
+  ],
+  "aprendizaje": "Que el estudiante resuelva ejercicios de programación avanzando con pistas progresivas de la IAG, en lugar de recibir la solución completa. Nivel: Construir.",
+  "utilidad": "La codificación exige resolver problemas paso a paso bajo condiciones reales. Las preguntas dirigidas llevan al estudiante a reflexionar y proponer una solución en vez de recibirla. Las pistas incrementales aplican esa lógica.",
+  "competencias": "La técnica favorece el razonamiento algorítmico y la descomposición de problemas, porque la IA actúa como guía y el estudiante analiza el problema por su cuenta (PR-1 y PR-2).",
+  "estado": "estructurada",
+  "pendientes": []
+}

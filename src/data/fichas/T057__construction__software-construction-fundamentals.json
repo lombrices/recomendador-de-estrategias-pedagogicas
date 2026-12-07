@@ -1,0 +1,15 @@
+{
+  "id": "T057__construction__software-construction-fundamentals",
+  "tecnica": "T057",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-033",
+    "RV-281"
+  ],
+  "aprendizaje": "Que el estudiante construya código junto con su curso o su grupo apoyándose en la IAG, y critique en conjunto lo que la IA genera. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos de la construcción se consolidan programando y revisando código. El trabajo cooperativo favorece la retención y la transferencia del conocimiento mediante el intercambio de ideas. Desarrollar una función en vivo con el curso (PR-1) permite detenerse a criticar lo generado y refinar los prompts.",
+  "competencias": "PR-1 favorece la evaluación crítica de las salidas de la IA y el prompting, porque el curso critica lo que genera ChatGPT y refina los prompts. En PR-2 no se informa el rol de la IA en el trabajo de los estudiantes.",
+  "estado": "estructurada",
+  "pendientes": []
+}

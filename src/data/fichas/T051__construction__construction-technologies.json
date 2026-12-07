@@ -1,0 +1,23 @@
+{
+  "id": "T051__construction__construction-technologies",
+  "tecnica": "T051",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "RV-127",
+    "RV-130",
+    "RV-134",
+    "RV-229",
+    "RV-265",
+    "RV-276"
+  ],
+  "aprendizaje": "Que el estudiante practique de forma repetida tareas de programación con apoyo de la IAG, incluida la redacción de prompts para que la IA genere código que cumpla lo pedido. Nivel: Aplicar.",
+  "utilidad": "Las tecnologías de construcción se dominan practicando, y el ciclo de retroalimentación de la construcción se apoya en intentos sucesivos. La práctica distribuida organiza el estudio en sesiones repetidas y espaciadas, lo que consolida lo aprendido. En PR-2 las tareas aumentan de dificultad y alternan el uso de la IAG.",
+  "competencias": "PR-4 y PR-5 trabajan el prompting y la especificación del problema, porque el estudiante debe describir con precisión lo que el código tiene que hacer; PR-5 lo verifica con pruebas ocultas. En PR-1 y PR-6 la IA genera el código (rol productor), lo que puede reemplazar el razonamiento propio. En PR-2 y PR-3 no se informa el rol de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La mayoría de las prácticas no muestra repetición espaciada en el tiempo, que es lo propio de la práctica distribuida; solo PR-2 y PR-4 sugieren práctica repetida. La técnica podría estar mal asignada.",
+    "PR-4 y PR-5 citan a Denny et al. y describen la misma actividad (redactar prompts para que la IA resuelva el problema); revisar si son la misma práctica.",
+    "La subárea es dudosa: las prácticas no tratan de una tecnología de construcción concreta."
+  ]
+}

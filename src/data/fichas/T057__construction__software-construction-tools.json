@@ -1,0 +1,16 @@
+{
+  "id": "T057__construction__software-construction-tools",
+  "tecnica": "T057",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "RV-195"
+  ],
+  "aprendizaje": "Que el estudiante programe con un asistente de IAG integrado en el entorno de desarrollo como compañero de programación y reflexione después sobre el código escrito. Nivel: Aplicar.",
+  "utilidad": "Los entornos de desarrollo son las herramientas donde ocurre la construcción. El trabajo cooperativo entrena el trabajo en equipo como competencia profesional. La revisión reflexiva posterior ayuda a que lo que sugiere el asistente no se acepte sin análisis.",
+  "competencias": "La IA genera código (rol productor), lo que puede reemplazar el razonamiento propio; la revisión reflexiva posterior puede favorecer la lectura y la evaluación del código escrito (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 el compañero es la IA, no otros estudiantes; la práctica no sigue la lógica del trabajo cooperativo. La técnica podría estar mal asignada."
+  ]
+}

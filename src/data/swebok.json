@@ -1,0 +1,3808 @@
+{
+  "guia": {
+    "titulo": "Guide to the Software Engineering Body of Knowledge (SWEBOK Guide), Version 4.0a",
+    "editor": "Hironori Washizaki",
+    "editorial": "IEEE Computer Society",
+    "anio": 2025,
+    "url": "https://computer.org/swebok"
+  },
+  "nota": "Traducción resumida de SWEBOK v4.0a, capítulos 1 a 15. No reproduce el texto original.",
+  "areas": [
+    {
+      "id": "requirements",
+      "capitulo": 1,
+      "nombre": "Software Requirements\b",
+      "nombre_es": "Requisitos de software",
+      "nombre_planilla": "REQUIREMENTS",
+      "descripcion": "Estudia los requisitos desde dos perspectivas: como expresión de las necesidades y restricciones de un producto o proyecto, y como las actividades para desarrollarlos y mantenerlos. Determinarlos mal genera costos, retrasos, cancelaciones y defectos.",
+      "pagina": "1-1",
+      "subareas": [
+        {
+          "id": "software-requirements-fundamentals",
+          "codigo": "1.1",
+          "nombre": "Software Requirements Fundamentals",
+          "nombre_es": "Fundamentos de los requisitos de software",
+          "nombre_planilla": "Software Requirements Fundamentals",
+          "descripcion": "Conceptos de base: qué es un requisito, sus categorías (de producto y de proyecto, funcionales y no funcionales, restricciones), la relación con los requisitos de sistema y las actividades del proceso de requisitos.",
+          "paginas": "1-2 a 1-6",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Definition of a Software Requirement",
+              "nombre_es": "Definición de requisito de software",
+              "resumen": "Condición o capacidad que necesita un usuario para resolver un problema o lograr un objetivo, o que un sistema debe cumplir para satisfacer un contrato, estándar o especificación.",
+              "pagina": "1-2"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Categories of Software Requirements",
+              "nombre_es": "Categorías de requisitos de software",
+              "resumen": "Presenta las categorías de requisitos que usa el área y cómo se relacionan entre sí.",
+              "pagina": "1-3"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Software Product Requirements and Software Project Requirements",
+              "nombre_es": "Requisitos del producto y del proyecto",
+              "resumen": "Los requisitos del producto definen la forma y función esperadas del software; los del proyecto restringen cómo se construye, por ejemplo en costo, plazo o personal.",
+              "pagina": "1-3"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Functional Requirements",
+              "nombre_es": "Requisitos funcionales",
+              "resumen": "Especifican los comportamientos observables que el software debe ofrecer: políticas que hacer cumplir y procesos que ejecutar.",
+              "pagina": "1-4"
+            },
+            {
+              "codigo": "1.5",
+              "nombre": "Nonfunctional Requirements",
+              "nombre_es": "Requisitos no funcionales",
+              "resumen": "Restringen las tecnologías de implementación: plataforma, motor de base de datos, precisión, rapidez o volumen de datos, entre otros.",
+              "pagina": "1-4"
+            },
+            {
+              "codigo": "1.6",
+              "nombre": "Technology Constraints",
+              "nombre_es": "Restricciones tecnológicas",
+              "resumen": "Exigen o prohíben el uso de tecnologías específicas, como plataformas, lenguajes, navegadores o motores de bases de datos.",
+              "pagina": "1-4"
+            },
+            {
+              "codigo": "1.7",
+              "nombre": "Quality of Service Constraints",
+              "nombre_es": "Restricciones de calidad de servicio",
+              "resumen": "Fijan niveles aceptables de desempeño, como tiempo de respuesta, rendimiento, precisión, confiabilidad y escalabilidad, sin imponer tecnologías.",
+              "pagina": "1-4"
+            },
+            {
+              "codigo": "1.8",
+              "nombre": "Why Categorize Requirements This Way?",
+              "nombre_es": "Por qué categorizar así los requisitos",
+              "resumen": "Cada categoría tiene fuentes, técnicas de elicitación, análisis, especificación y validación distintas, y afecta al software de manera diferente.",
+              "pagina": "1-5"
+            },
+            {
+              "codigo": "1.9",
+              "nombre": "System Requirements and Software Requirements",
+              "nombre_es": "Requisitos de sistema y de software",
+              "resumen": "Distingue los requisitos del sistema completo (hardware, personas, procesos) de los que corresponden solo al software.",
+              "pagina": "1-5"
+            },
+            {
+              "codigo": "1.10",
+              "nombre": "Derived Requirements",
+              "nombre_es": "Requisitos derivados",
+              "resumen": "Los requisitos dependen de la perspectiva: una decisión de diseño de un nivel puede convertirse en requisito para el nivel siguiente.",
+              "pagina": "1-6"
+            },
+            {
+              "codigo": "1.11",
+              "nombre": "Software Requirements Activities",
+              "nombre_es": "Actividades de requisitos",
+              "resumen": "El desarrollo de requisitos consiste en llegar a un acuerdo sobre qué construir, y su gestión, en mantener ese acuerdo en el tiempo.",
+              "pagina": "1-6"
+            }
+          ]
+        },
+        {
+          "id": "requirements-elicitation",
+          "codigo": "1.2",
+          "nombre": "Requirements Elicitation",
+          "nombre_es": "Elicitación de requisitos",
+          "nombre_planilla": "Requirements Elicitation",
+          "descripcion": "Busca hacer surgir los requisitos candidatos a partir de las partes interesadas y otras fuentes. Una elicitación deficiente es una causa frecuente de requisitos incompletos.",
+          "paginas": "1-6 a 1-8",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Requirements Sources",
+              "nombre_es": "Fuentes de requisitos",
+              "resumen": "Los requisitos provienen de muchas fuentes, en especial de las partes interesadas, que deben identificarse y evaluarse.",
+              "pagina": "1-6"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Common Requirements Elicitation Techniques",
+              "nombre_es": "Técnicas comunes de elicitación",
+              "resumen": "Entrevistas, reuniones y lluvia de ideas, talleres como JAD, observación, prototipos y otras técnicas, cada una más adecuada para ciertos tipos de partes interesadas.",
+              "pagina": "1-7"
+            }
+          ]
+        },
+        {
+          "id": "requirements-analysis",
+          "codigo": "1.3",
+          "nombre": "Requirements Analysis",
+          "nombre_es": "Análisis de requisitos",
+          "nombre_planilla": "Requirements Analysis",
+          "descripcion": "Ayuda a entender el significado y las implicancias de los requisitos candidatos, por separado y en conjunto, para revelar los requisitos reales detrás de lo elicitado.",
+          "paginas": "1-8 a 1-10",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Basic Requirements Analysis",
+              "nombre_es": "Análisis básico de requisitos",
+              "resumen": "Revisa que cada requisito tenga propiedades deseables: que sea inequívoco, verificable, vinculante, atómico y que represente una necesidad real.",
+              "pagina": "1-8"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Economics of Quality of Service Constraints",
+              "nombre_es": "Economía de las restricciones de calidad de servicio",
+              "resumen": "Analiza estas restricciones desde una perspectiva económica, comparando el valor que aporta cada nivel de desempeño con su costo.",
+              "pagina": "1-8"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Formal Analysis",
+              "nombre_es": "Análisis formal",
+              "resumen": "Expresa los requisitos en lenguajes con semántica formal, lo que los hace precisos y permite razonar sobre ellos; es útil en sistemas de alta integridad.",
+              "pagina": "1-9"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Addressing Conflict in Requirements",
+              "nombre_es": "Manejo de conflictos entre requisitos",
+              "resumen": "Identifica y gestiona los conflictos que surgen entre requisitos cuando hay muchas partes interesadas con intereses distintos.",
+              "pagina": "1-10"
+            }
+          ]
+        },
+        {
+          "id": "requirements-specification",
+          "codigo": "1.4",
+          "nombre": "Requirements Specification",
+          "nombre_es": "Especificación de requisitos",
+          "nombre_planilla": "Requirements Specification",
+          "descripcion": "Registro de los requisitos para que puedan recordarse y comunicarse, ya sea en lenguaje natural, con criterios de aceptación o con modelos.",
+          "paginas": "1-10 a 1-15",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Unstructured Natural Language Requirements Specification",
+              "nombre_es": "Especificación en lenguaje natural no estructurado",
+              "resumen": "Requisitos escritos como enunciados en lenguaje común, por ejemplo \"El sistema deberá...\".",
+              "pagina": "1-11"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Structured Natural Language Requirements Specification",
+              "nombre_es": "Especificación en lenguaje natural estructurado",
+              "resumen": "Impone una forma fija a los enunciados, como el formato actor-acción o las historias de usuario, para ganar precisión.",
+              "pagina": "1-12"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Acceptance Criteria-Based Requirements Specification",
+              "nombre_es": "Especificación basada en criterios de aceptación",
+              "resumen": "Expresa los requisitos como pruebas de aceptación, como en ATDD y BDD, que se escriben antes de construir el código.",
+              "pagina": "1-12"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Model-Based Requirements Specification",
+              "nombre_es": "Especificación basada en modelos",
+              "resumen": "Usa lenguajes de modelado como UML o SysML para especificar requisitos con precisión y sin ambigüedad.",
+              "pagina": "1-14"
+            },
+            {
+              "codigo": "4.5",
+              "nombre": "Additional Attributes of Requirement",
+              "nombre_es": "Atributos adicionales de los requisitos",
+              "resumen": "Información complementaria de cada requisito, como identificador, descripción, prioridad, fuente o estado, que ayuda a interpretarlo y gestionarlo.",
+              "pagina": "1-14"
+            },
+            {
+              "codigo": "4.6",
+              "nombre": "Incremental and Comprehensive Requirements Specification",
+              "nombre_es": "Especificación incremental y completa",
+              "resumen": "Compara especificar solo los cambios respecto de la versión anterior con mantener un documento completo y actualizado.",
+              "pagina": "1-15"
+            }
+          ]
+        },
+        {
+          "id": "requirements-validation",
+          "codigo": "1.5",
+          "nombre": "Requirements Validation",
+          "nombre_es": "Validación de requisitos",
+          "nombre_planilla": "Requirements Validation",
+          "descripcion": "Busca confianza en que los requisitos representan las necesidades reales de las partes interesadas, mediante revisiones, simulación o prototipos.",
+          "paginas": "1-15 a 1-16",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Requirements Reviews",
+              "nombre_es": "Revisiones de requisitos",
+              "resumen": "Revisión o inspección de los documentos de requisitos para encontrar errores, omisiones, supuestos inválidos y falta de claridad, idealmente desde varias perspectivas.",
+              "pagina": "1-15"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Simulation and Execution",
+              "nombre_es": "Simulación y ejecución",
+              "resumen": "Simular o ejecutar especificaciones formales o basadas en modelos para validarlas, en lugar de revisarlas en detalle o además de hacerlo.",
+              "pagina": "1-16"
+            },
+            {
+              "codigo": "5.3",
+              "nombre": "Prototyping",
+              "nombre_es": "Prototipos",
+              "resumen": "Construir un prototipo que muestre cómo se interpretaron los requisitos para exponer supuestos y obtener retroalimentación.",
+              "pagina": "1-16"
+            }
+          ]
+        },
+        {
+          "id": "requirements-management-activities",
+          "codigo": "1.6",
+          "nombre": "Requirements Management Activities",
+          "nombre_es": "Gestión de requisitos",
+          "nombre_planilla": "Requirements Management Activities",
+          "descripcion": "Mantiene en el tiempo el acuerdo sobre qué software se construirá: depurar el conjunto de requisitos, controlar sus cambios y ajustar el alcance a los recursos.",
+          "paginas": "1-16 a 1-17",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Requirements Scrubbing",
+              "nombre_es": "Depuración de requisitos",
+              "resumen": "Buscar el conjunto más pequeño y simple de requisitos que satisfaga las necesidades, eliminando los que están fuera de alcance o no aportan suficiente valor.",
+              "pagina": "1-16"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Requirements Change Control",
+              "nombre_es": "Control de cambios de requisitos",
+              "resumen": "Proceso para solicitar, analizar y aprobar o rechazar cambios en requisitos ya acordados; se relaciona con la gestión de configuración.",
+              "pagina": "1-17"
+            },
+            {
+              "codigo": "6.3",
+              "nombre": "Scope Matching",
+              "nombre_es": "Ajuste del alcance",
+              "resumen": "Asegurar que el alcance de los requisitos no supere las restricciones de costo, plazo y personal del proyecto.",
+              "pagina": "1-17"
+            }
+          ]
+        },
+        {
+          "id": "practical-considerations",
+          "codigo": "1.7",
+          "nombre": "Practical Considerations",
+          "nombre_es": "Consideraciones prácticas",
+          "nombre_planilla": "Practical Considerations",
+          "descripcion": "Aspectos del trabajo cotidiano con requisitos: su carácter iterativo, priorización, trazabilidad, estabilidad, medición y mejora del proceso.",
+          "paginas": "1-17 a 1-20",
+          "temas": [
+            {
+              "codigo": "7.1",
+              "nombre": "Iterative Nature of the Requirements Process",
+              "nombre_es": "Naturaleza iterativa del proceso",
+              "resumen": "Las actividades de requisitos suelen repetirse para profundizar y ampliar el conocimiento de los requisitos a lo largo del proyecto.",
+              "pagina": "1-17"
+            },
+            {
+              "codigo": "7.2",
+              "nombre": "Requirements Prioritization",
+              "nombre_es": "Priorización de requisitos",
+              "resumen": "Ordenar los requisitos según su valor para entregar primero lo más valioso y apoyar decisiones de alcance y resolución de conflictos.",
+              "pagina": "1-17"
+            },
+            {
+              "codigo": "7.3",
+              "nombre": "Requirements Tracing",
+              "nombre_es": "Trazabilidad de requisitos",
+              "resumen": "Vincular cada requisito con los productos de trabajo relacionados, como diseño, código y pruebas, para verificar consistencia y analizar impactos.",
+              "pagina": "1-18"
+            },
+            {
+              "codigo": "7.4",
+              "nombre": "Requirements Stability and Volatility",
+              "nombre_es": "Estabilidad y volatilidad de los requisitos",
+              "resumen": "Algunos requisitos casi no cambian y otros cambian con frecuencia; reconocerlo ayuda a diseñar para el cambio.",
+              "pagina": "1-19"
+            },
+            {
+              "codigo": "7.5",
+              "nombre": "Measuring Requirements",
+              "nombre_es": "Medición de requisitos",
+              "resumen": "Estimar el volumen de los requisitos, por ejemplo con medidas de tamaño funcional, para dimensionar proyectos y cambios y estimar costos.",
+              "pagina": "1-19"
+            },
+            {
+              "codigo": "7.6",
+              "nombre": "Requirements Process Quality and Improvement",
+              "nombre_es": "Calidad y mejora del proceso de requisitos",
+              "resumen": "Evaluar y mejorar el proceso de requisitos por su efecto en el costo, los plazos y la satisfacción del cliente.",
+              "pagina": "1-19"
+            }
+          ]
+        },
+        {
+          "id": "software-requirements-tools",
+          "codigo": "1.8",
+          "nombre": "Software Requirements Tools",
+          "nombre_es": "Herramientas de requisitos",
+          "nombre_planilla": "Software Requirements Tools",
+          "descripcion": "Herramientas de gestión de requisitos, de modelado y de generación de casos de prueba funcionales.",
+          "paginas": "1-20",
+          "temas": [
+            {
+              "codigo": "8.1",
+              "nombre": "Requirements Management Tools",
+              "nombre_es": "Herramientas de gestión de requisitos",
+              "resumen": "Apoyan el registro de atributos, la trazabilidad, la generación de documentos y el control de cambios.",
+              "pagina": "1-20"
+            },
+            {
+              "codigo": "8.2",
+              "nombre": "Requirements Modeling Tools",
+              "nombre_es": "Herramientas de modelado de requisitos",
+              "resumen": "Permiten crear, modificar y publicar especificaciones basadas en modelos, y en algunos casos analizarlas.",
+              "pagina": "1-20"
+            },
+            {
+              "codigo": "8.3",
+              "nombre": "Functional Test Case Generation Tools",
+              "nombre_es": "Herramientas de generación de casos de prueba funcionales",
+              "resumen": "Derivan casos de prueba de especificaciones formales, por ejemplo de escenarios BDD o modelos de estado.",
+              "pagina": "1-20"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "architecture",
+      "capitulo": 2,
+      "nombre": "Software Architecture\b",
+      "nombre_es": "Arquitectura de software",
+      "nombre_planilla": "ARCHITECTURE",
+      "descripcion": "Estudia la arquitectura de software desde sus conceptos, su representación, su proceso y métodos, y su análisis y evaluación. En esta versión es un área separada del diseño.",
+      "pagina": "2-1",
+      "subareas": [
+        {
+          "id": "software-architecture-fundamentals",
+          "codigo": "2.1",
+          "nombre": "Software Architecture Fundamentals",
+          "nombre_es": "Fundamentos de la arquitectura de software",
+          "nombre_planilla": "Software Architecture Fundamentals",
+          "descripcion": "Conceptos de base: los distintos sentidos de \"arquitectura\", las partes interesadas y sus preocupaciones, y los usos de una arquitectura.",
+          "paginas": "2-1 a 2-4",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "The Senses of “Architecture”",
+              "nombre_es": "Sentidos de \"arquitectura\"",
+              "resumen": "\"Arquitectura\" puede referirse a una disciplina, a los procesos para definir la estructura de un sistema o al resultado de esos procesos.",
+              "pagina": "2-1"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Stakeholders and Concerns",
+              "nombre_es": "Partes interesadas y preocupaciones",
+              "resumen": "Cada parte interesada tiene intereses distintos sobre el sistema, llamados preocupaciones, que la arquitectura debe atender.",
+              "pagina": "2-3"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Uses of Architecture",
+              "nombre_es": "Usos de la arquitectura",
+              "resumen": "Da una comprensión compartida del sistema para guiar su diseño y construcción, permite analizar alternativas y apoya la ingeniería inversa.",
+              "pagina": "2-4"
+            }
+          ]
+        },
+        {
+          "id": "software-architecture-description",
+          "codigo": "2.2",
+          "nombre": "Software Architecture Description",
+          "nombre_es": "Descripción de la arquitectura de software",
+          "nombre_planilla": "Software Architecture Description",
+          "descripcion": "Cómo representar una arquitectura según las preocupaciones de cada parte interesada: vistas, patrones y estilos, lenguajes, marcos y decisiones.",
+          "paginas": "2-4 a 2-8",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Architecture Views and Viewpoints",
+              "nombre_es": "Vistas y puntos de vista",
+              "resumen": "Una vista representa aspectos de la arquitectura para atender ciertas preocupaciones, por ejemplo una vista lógica, de procesos o física.",
+              "pagina": "2-5"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Architecture Patterns, Styles and Reference Architectures",
+              "nombre_es": "Patrones, estilos y arquitecturas de referencia",
+              "resumen": "Un estilo expresa la organización a gran escala de un sistema y un patrón, una solución común a un problema recurrente.",
+              "pagina": "2-6"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Architecture Description Languages and Architecture Frameworks",
+              "nombre_es": "Lenguajes de descripción y marcos de arquitectura",
+              "resumen": "Los ADL son lenguajes para expresar arquitecturas, y los marcos establecen convenciones para describirlas en un dominio.",
+              "pagina": "2-7"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Architecture as Significant Decisions",
+              "nombre_es": "La arquitectura como conjunto de decisiones",
+              "resumen": "Las decisiones arquitectónicas afectan profundamente al sistema y al desarrollo, por lo que conviene registrarlas junto con su justificación.",
+              "pagina": "2-7"
+            }
+          ]
+        },
+        {
+          "id": "software-architecture-process",
+          "codigo": "2.3",
+          "nombre": "Software Architecture Process",
+          "nombre_es": "Proceso de arquitectura de software",
+          "nombre_planilla": "Software Architecture Process",
+          "descripcion": "Modelo general del diseño arquitectónico y su lugar dentro de los procesos de ingeniería de software.",
+          "paginas": "2-8 a 2-10",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Architecture in Context",
+              "nombre_es": "La arquitectura en contexto",
+              "resumen": "La arquitectura ocurre en distintos contextos del ciclo de vida, guiada por los requisitos que actúan como impulsores arquitectónicos.",
+              "pagina": "2-8"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Architectural Design",
+              "nombre_es": "Diseño arquitectónico",
+              "resumen": "Aplicación de principios y métodos para identificar los componentes principales de un sistema, sus responsabilidades e interacciones.",
+              "pagina": "2-9"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Architecture Practices, Methods, and Tactics",
+              "nombre_es": "Prácticas, métodos y tácticas de arquitectura",
+              "resumen": "Existen diversos métodos documentados para realizar el diseño arquitectónico.",
+              "pagina": "2-10"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Architecting in the Large",
+              "nombre_es": "Arquitectura a gran escala",
+              "resumen": "La arquitectura de una aplicación debe convivir con otras, como la arquitectura empresarial o los sistemas de sistemas.",
+              "pagina": "2-10"
+            }
+          ]
+        },
+        {
+          "id": "software-architecture-evaluation",
+          "codigo": "2.4",
+          "nombre": "Software Architecture Evaluation",
+          "nombre_es": "Evaluación de la arquitectura de software",
+          "nombre_planilla": "Software Architecture Evaluation",
+          "descripcion": "Cómo juzgar la calidad de una arquitectura mediante razonamiento, revisiones y métricas.",
+          "paginas": "2-10 a 2-11",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Goodness in Architecture",
+              "nombre_es": "Qué hace buena a una arquitectura",
+              "resumen": "Por su naturaleza multidisciplinaria, la calidad de una arquitectura depende de muchos aspectos, que se evalúan en hitos definidos.",
+              "pagina": "2-10"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Reasoning about Architectures",
+              "nombre_es": "Razonar sobre arquitecturas",
+              "resumen": "Cada preocupación se evalúa de forma distinta, idealmente a partir de descripciones explícitas de la arquitectura.",
+              "pagina": "2-11"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Architecture Reviews",
+              "nombre_es": "Revisiones de arquitectura",
+              "resumen": "Evalúan el estado y la calidad de la arquitectura e identifican riesgos, de forma informal o estructurada.",
+              "pagina": "2-11"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Architecture Metrics",
+              "nombre_es": "Métricas de arquitectura",
+              "resumen": "Medidas cuantitativas de la arquitectura, como dependencias entre componentes, acoplamiento, cohesión y complejidad.",
+              "pagina": "2-11"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "design",
+      "capitulo": 3,
+      "nombre": "Software Design\b",
+      "nombre_es": "Diseño de software",
+      "nombre_planilla": "DESIGN",
+      "descripcion": "Estudia el diseño de software: sus conceptos básicos, contexto y procesos, cualidades y estrategias, y cómo registrar y evaluar diseños. El resultado se documenta en una descripción del diseño de software (SDD).",
+      "pagina": "3-1",
+      "subareas": [
+        {
+          "id": "software-design-fundamentals",
+          "codigo": "3.1",
+          "nombre": "Software Design Fundamentals",
+          "nombre_es": "Fundamentos del diseño de software",
+          "nombre_planilla": "Software Design Fundamentals",
+          "descripcion": "Conceptos, nociones y terminología que permiten entender el papel y el alcance del diseño de software.",
+          "paginas": "3-2 a 3-5",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Design Thinking",
+              "nombre_es": "Pensamiento de diseño",
+              "resumen": "El diseño como forma de resolver problemas, incluidos los problemas sin solución definitiva, llamados \"perversos\".",
+              "pagina": "3-2"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Context of Software Design",
+              "nombre_es": "Contexto del diseño de software",
+              "resumen": "El lugar del diseño en el ciclo de vida y su relación con requisitos, construcción, pruebas y mantenimiento.",
+              "pagina": "3-2"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Key Issues in Software Design",
+              "nombre_es": "Problemas clave del diseño de software",
+              "resumen": "Asuntos que todo diseño debe abordar, como la calidad (rendimiento, seguridad, mantenibilidad) y la organización de los componentes.",
+              "pagina": "3-3"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Software Design Principles",
+              "nombre_es": "Principios de diseño de software",
+              "resumen": "Principios que orientan las decisiones de diseño, como abstracción, encapsulamiento, separación de preocupaciones, acoplamiento y cohesión.",
+              "pagina": "3-3"
+            }
+          ]
+        },
+        {
+          "id": "software-design-processes",
+          "codigo": "3.2",
+          "nombre": "Software Design Processes",
+          "nombre_es": "Procesos de diseño de software",
+          "nombre_planilla": "Software Design Processes",
+          "descripcion": "El diseño como proceso en etapas: arquitectónica, de alto nivel y detallada.",
+          "paginas": "3-5 a 3-6",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "High-Level Design",
+              "nombre_es": "Diseño de alto nivel",
+              "resumen": "Especifica cómo interactúan los componentes principales entre sí y con el entorno: eventos, mensajes, formatos de datos y protocolos.",
+              "pagina": "3-6"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Detailed Design",
+              "nombre_es": "Diseño detallado",
+              "resumen": "Especifica las características internas de los componentes: módulos, interfaces, algoritmos, estructuras de datos y reglas de acceso.",
+              "pagina": "3-6"
+            }
+          ]
+        },
+        {
+          "id": "software-design-qualities",
+          "codigo": "3.3",
+          "nombre": "Software Design Qualities",
+          "nombre_es": "Cualidades del diseño de software",
+          "nombre_planilla": "Software Design Qualities",
+          "descripcion": "Características que los requisitos y la arquitectura buscan dar al software, como concurrencia, persistencia, distribución, seguridad o variabilidad.",
+          "paginas": "3-6 a 3-7",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Concurrency",
+              "nombre_es": "Concurrencia",
+              "resumen": "Cómo dividir el software en unidades concurrentes, como procesos e hilos, y sus efectos en eficiencia, sincronización y planificación.",
+              "pagina": "3-6"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Control and Event Handling",
+              "nombre_es": "Control y manejo de eventos",
+              "resumen": "Cómo organizar el flujo de control y responder a eventos mediante sincronización, invocación implícita y callbacks.",
+              "pagina": "3-6"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Data Persistence",
+              "nombre_es": "Persistencia de datos",
+              "resumen": "Almacenamiento y gestión de los datos en todo el sistema.",
+              "pagina": "3-7"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Distribution of Components",
+              "nombre_es": "Distribución de componentes",
+              "resumen": "Cómo distribuir los componentes en el hardware y comunicarlos cumpliendo expectativas de rendimiento, confiabilidad y disponibilidad.",
+              "pagina": "3-7"
+            },
+            {
+              "codigo": "3.5",
+              "nombre": "Errors and Exception Handling, Fault Tolerance",
+              "nombre_es": "Manejo de errores y excepciones, y tolerancia a fallos",
+              "resumen": "Cómo prevenir, mitigar, tolerar y procesar errores y condiciones excepcionales.",
+              "pagina": "3-7"
+            },
+            {
+              "codigo": "3.6",
+              "nombre": "Integration and Interoperability",
+              "nombre_es": "Integración e interoperabilidad",
+              "resumen": "Cómo hacer que sistemas o componentes heterogéneos intercambien datos y servicios.",
+              "pagina": "3-7"
+            },
+            {
+              "codigo": "3.7",
+              "nombre": "Assurance, Security, and Safety",
+              "nombre_es": "Aseguramiento, seguridad y protección",
+              "resumen": "Cómo lograr que el software se comporte como se espera en situaciones críticas, incluida la protección frente a accesos no autorizados.",
+              "pagina": "3-7"
+            },
+            {
+              "codigo": "3.8",
+              "nombre": "Variability",
+              "nombre_es": "Variabilidad",
+              "resumen": "Capacidad de crear variantes del sistema para distintos mercados o contextos, como en las líneas de productos.",
+              "pagina": "3-7"
+            }
+          ]
+        },
+        {
+          "id": "recording-software-designs",
+          "codigo": "3.4",
+          "nombre": "Recording Software Designs",
+          "nombre_es": "Registro del diseño de software",
+          "nombre_planilla": "Recording Software Design",
+          "descripcion": "Cómo documentar el conocimiento producido en el diseño: modelos, descripciones estructurales y de comportamiento, patrones y justificación de decisiones.",
+          "paginas": "3-7 a 3-11",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Model-Based Design",
+              "nombre_es": "Diseño basado en modelos",
+              "resumen": "Registro del diseño mediante modelos en lugar de documentos, apoyado por herramientas automatizadas.",
+              "pagina": "3-8"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Structural Design Descriptions",
+              "nombre_es": "Descripciones estructurales del diseño",
+              "resumen": "Notaciones, como diagramas de clases y componentes, que describen los componentes principales y sus conexiones.",
+              "pagina": "3-9"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Behavioral Design Descriptions",
+              "nombre_es": "Descripciones de comportamiento del diseño",
+              "resumen": "Notaciones, como diagramas de actividad, secuencia y estados, que describen el comportamiento dinámico del sistema.",
+              "pagina": "3-9"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Design Patterns and Styles",
+              "nombre_es": "Patrones y estilos de diseño",
+              "resumen": "Soluciones comunes a problemas comunes en un contexto, como los patrones creacionales, estructurales y de comportamiento.",
+              "pagina": "3-10"
+            },
+            {
+              "codigo": "4.5",
+              "nombre": "Specialized and Domain-Specific Languages",
+              "nombre_es": "Lenguajes especializados y de dominio específico",
+              "resumen": "Representaciones propias de ciertas preocupaciones o dominios, como la interfaz de usuario o la seguridad.",
+              "pagina": "3-10"
+            },
+            {
+              "codigo": "4.6",
+              "nombre": "Design Rationale",
+              "nombre_es": "Justificación del diseño",
+              "resumen": "Documentar por qué se tomó cada decisión: supuestos, alternativas consideradas y criterios usados.",
+              "pagina": "3-11"
+            }
+          ]
+        },
+        {
+          "id": "software-design-strategies-and-methods",
+          "codigo": "3.5",
+          "nombre": "Software Design Strategies and Methods",
+          "nombre_es": "Estrategias y métodos de diseño de software",
+          "nombre_planilla": "Software Design Strategies and Methods",
+          "descripcion": "Estrategias y métodos para estructurar y guiar el proceso de diseño, muchos derivados de estilos o paradigmas de programación.",
+          "paginas": "3-11 a 3-13",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "General Strategies",
+              "nombre_es": "Estrategias generales",
+              "resumen": "Divide y vencerás, refinamiento paso a paso, enfoques descendente y ascendente, heurísticas, patrones y enfoques iterativos.",
+              "pagina": "3-11"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Function-Oriented (or Structured) Design",
+              "nombre_es": "Diseño orientado a funciones (estructurado)",
+              "resumen": "Descompone el sistema en funciones de forma descendente, a menudo a partir de diagramas de flujo de datos.",
+              "pagina": "3-11"
+            },
+            {
+              "codigo": "5.3",
+              "nombre": "Data-Centered Design",
+              "nombre_es": "Diseño centrado en datos",
+              "resumen": "Parte de las estructuras de datos de entrada y salida y desarrolla las unidades que transforman unas en otras.",
+              "pagina": "3-11"
+            },
+            {
+              "codigo": "5.4",
+              "nombre": "Object-Oriented Design",
+              "nombre_es": "Diseño orientado a objetos",
+              "resumen": "Métodos basados en objetos, con herencia y polimorfismo, que evolucionaron hacia el diseño basado en componentes.",
+              "pagina": "3-11"
+            },
+            {
+              "codigo": "5.5",
+              "nombre": "User-Centered Design",
+              "nombre_es": "Diseño centrado en el usuario",
+              "resumen": "Enfoque multidisciplinario basado en entender a los usuarios: requisitos, flujos de tareas, prototipos y evaluación.",
+              "pagina": "3-12"
+            },
+            {
+              "codigo": "5.6",
+              "nombre": "Component-Based Design (CBD)",
+              "nombre_es": "Diseño basado en componentes",
+              "resumen": "Descompone el sistema en componentes independientes que se comunican solo mediante interfaces bien definidas.",
+              "pagina": "3-12"
+            },
+            {
+              "codigo": "5.7",
+              "nombre": "Event-Driven Design",
+              "nombre_es": "Diseño orientado a eventos",
+              "resumen": "El sistema ejecuta sus operaciones en reacción a eventos, por ejemplo con mensajería de publicación y suscripción.",
+              "pagina": "3-12"
+            },
+            {
+              "codigo": "5.8",
+              "nombre": "Aspect-Oriented Design (AOD)",
+              "nombre_es": "Diseño orientado a aspectos",
+              "resumen": "Usa aspectos para implementar preocupaciones transversales, como el registro o la seguridad.",
+              "pagina": "3-12"
+            },
+            {
+              "codigo": "5.9",
+              "nombre": "Constraint-Based Design",
+              "nombre_es": "Diseño basado en restricciones",
+              "resumen": "Usa restricciones para acotar el espacio de diseño y excluir alternativas inviables.",
+              "pagina": "3-12"
+            },
+            {
+              "codigo": "5.10",
+              "nombre": "Domain-Driven Design",
+              "nombre_es": "Diseño guiado por el dominio",
+              "resumen": "Usa un lenguaje del dominio compartido con analistas y partes interesadas para describir el sistema.",
+              "pagina": "3-13"
+            },
+            {
+              "codigo": "5.11",
+              "nombre": "Other Methods",
+              "nombre_es": "Otros métodos",
+              "resumen": "Otros enfoques, como los métodos iterativos y adaptativos o los orientados a servicios.",
+              "pagina": "3-13"
+            }
+          ]
+        },
+        {
+          "id": "software-design-quality-analysis-and-evaluation",
+          "codigo": "3.6",
+          "nombre": "Software Design Quality Analysis and Evaluation",
+          "nombre_es": "Análisis y evaluación de la calidad del diseño",
+          "nombre_planilla": "Software Design Analysis and Evaluations",
+          "descripcion": "Revisiones, atributos de calidad, técnicas, métricas y verificación para analizar y evaluar la calidad de un diseño.",
+          "paginas": "3-13 a 3-14",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Design Reviews and Audits",
+              "nombre_es": "Revisiones y auditorías de diseño",
+              "resumen": "Examinan el diseño para evaluar su avance, la cobertura de requisitos y los problemas pendientes o potenciales.",
+              "pagina": "3-13"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Quality Attributes",
+              "nombre_es": "Atributos de calidad",
+              "resumen": "Atributos que aportan a la calidad del diseño, como modularidad, mantenibilidad, portabilidad, corrección y robustez.",
+              "pagina": "3-13"
+            },
+            {
+              "codigo": "6.3",
+              "nombre": "Quality Analysis and Evaluation Techniques",
+              "nombre_es": "Técnicas de análisis y evaluación de calidad",
+              "resumen": "Revisiones, análisis estático, simulación y prototipos para evaluar la calidad del diseño.",
+              "pagina": "3-13"
+            },
+            {
+              "codigo": "6.4",
+              "nombre": "Measures and Metrics",
+              "nombre_es": "Medidas y métricas",
+              "resumen": "Medidas de tamaño, estructura o calidad del diseño, orientadas a funciones o a objetos.",
+              "pagina": "3-14"
+            },
+            {
+              "codigo": "6.5",
+              "nombre": "Verification, Validation, and Certification",
+              "nombre_es": "Verificación, validación y certificación",
+              "resumen": "Confirmar que el diseño cumple los requisitos, que satisface a las partes interesadas y que es conforme según un tercero.",
+              "pagina": "3-14"
+            }
+          ]
+        }
+      ],
+      "observaciones": [
+        "En la planilla la subárea 3.4 aparece como \"Recording Software Design\".",
+        "En la planilla la subárea 3.6 aparece como \"Software Design Analysis and Evaluations\"."
+      ]
+    },
+    {
+      "id": "construction",
+      "capitulo": 4,
+      "nombre": "Software Construction\b",
+      "nombre_es": "Construcción de software",
+      "nombre_planilla": "CONSTRUCTION",
+      "descripcion": "Creación detallada y mantenimiento del software mediante codificación, verificación, pruebas unitarias y de integración, y depuración. Se relaciona sobre todo con el diseño y las pruebas, porque durante la construcción se diseña y se prueba buena parte del software.",
+      "pagina": "4-1",
+      "subareas": [
+        {
+          "id": "software-construction-fundamentals",
+          "codigo": "4.1",
+          "nombre": "Software Construction Fundamentals",
+          "nombre_es": "Fundamentos de la construcción de software",
+          "nombre_planilla": "Software Construction Fundamentals",
+          "descripcion": "Principios que orientan la construcción de software: minimizar la complejidad, anticipar y aceptar el cambio, construir para la verificación, reutilizar activos y aplicar estándares. Los cuatro primeros también se aplican al diseño.",
+          "paginas": "4-2 a 4-4",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Minimizing Complexity",
+              "nombre_es": "Minimizar la complejidad",
+              "resumen": "Como las personas retienen poca información compleja a la vez, se busca escribir código simple y legible en lugar de ingenioso, con apoyo de estándares, diseño modular y herramientas que miden o gestionan la complejidad.",
+              "pagina": "4-2"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Anticipating and Embracing Change",
+              "nombre_es": "Anticipar y aceptar el cambio",
+              "resumen": "El software cambia con el tiempo, por lo que se construye de forma extensible y flexible. Los equipos aceptan el cambio con prácticas ágiles, DevOps y entrega y despliegue continuos.",
+              "pagina": "4-2"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Constructing for Verification",
+              "nombre_es": "Construir para la verificación",
+              "resumen": "Construir el software de modo que los defectos se encuentren con facilidad: seguir estándares de codificación que apoyen revisiones y pruebas unitarias, organizar el código para pruebas automatizadas, evitar estructuras difíciles de entender y registrar el comportamiento en logs.",
+              "pagina": "4-4"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Reusing Assets",
+              "nombre_es": "Reutilizar activos",
+              "resumen": "Usar activos existentes (frameworks, bibliotecas, módulos, componentes, código) para resolver problemas nuevos. Incluye construir para la reutilización y construir con reutilización.",
+              "pagina": "4-4"
+            },
+            {
+              "codigo": "1.5",
+              "nombre": "Applying Standards in Construction",
+              "nombre_es": "Aplicar estándares en la construcción",
+              "resumen": "Aplicar estándares externos (IEEE, ISO, OMG) e internos de la organización sobre lenguajes, convenciones de código, manejo de excepciones, plataformas, herramientas y documentación, para mejorar eficiencia, calidad, costo y seguridad.",
+              "pagina": "4-4"
+            }
+          ]
+        },
+        {
+          "id": "managing-construction",
+          "codigo": "4.2",
+          "nombre": "Managing Construction",
+          "nombre_es": "Gestión de la construcción",
+          "nombre_planilla": "Managing Construction",
+          "descripcion": "Cómo organizar y controlar la construcción: su lugar en los modelos de ciclo de vida, su planificación, su medición y la gestión de dependencias.",
+          "paginas": "4-4 a 4-6",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Construction in Life Cycle Models",
+              "nombre_es": "La construcción en los modelos de ciclo de vida",
+              "resumen": "Algunos modelos tratan la construcción como una etapa posterior al diseño, como el de cascada, y otros la intercalan con el diseño y las pruebas, como los iterativos y ágiles.",
+              "pagina": "4-4"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Construction Planning",
+              "nombre_es": "Planificación de la construcción",
+              "resumen": "Elegir el método de construcción y definir el orden de los componentes, la integración, el control de calidad y la asignación de tareas.",
+              "pagina": "4-5"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Construction Measurement",
+              "nombre_es": "Medición de la construcción",
+              "resumen": "Medir el código desarrollado, modificado o reutilizado, su complejidad, las inspecciones, las tasas de detección y corrección de fallas, el esfuerzo y los plazos.",
+              "pagina": "4-5"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Managing Dependencies",
+              "nombre_es": "Gestión de dependencias",
+              "resumen": "Gestionar las dependencias internas y externas (comerciales o de código abierto), por ejemplo con gestores de paquetes, y controlar sus riesgos.",
+              "pagina": "4-5"
+            }
+          ]
+        },
+        {
+          "id": "practical-considerations",
+          "codigo": "4.3",
+          "nombre": "Practical Considerations",
+          "nombre_es": "Consideraciones prácticas",
+          "nombre_planilla": "Practical Considerations",
+          "descripcion": "Aspectos concretos de la construcción, que suele estar condicionada por restricciones reales, cambiantes y a veces contradictorias: diseño, lenguajes, codificación, pruebas, reutilización, calidad, integración y desarrollo multiplataforma.",
+          "paginas": "4-6 a 4-10",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Construction Design",
+              "nombre_es": "Diseño en la construcción",
+              "resumen": "Parte del diseño detallado ocurre durante la construcción, condicionado por las restricciones del problema real.",
+              "pagina": "4-6"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Construction Languages",
+              "nombre_es": "Lenguajes de construcción",
+              "resumen": "Todas las formas en que una persona especifica una solución ejecutable: lenguajes de configuración, de herramientas, de scripts y de programación. Afectan atributos como rendimiento, confiabilidad y portabilidad.",
+              "pagina": "4-6"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Coding",
+              "nombre_es": "Codificación",
+              "resumen": "Técnicas para escribir código comprensible: convenciones de nombres y formato, uso de clases y tipos, estructuras de control, manejo de errores, seguridad, documentación y ajuste del código.",
+              "pagina": "4-7"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Construction Testing",
+              "nombre_es": "Pruebas en la construcción",
+              "resumen": "Pruebas unitarias y de integración que suele hacer quien escribió el código, para detectar las fallas lo antes posible.",
+              "pagina": "4-7"
+            },
+            {
+              "codigo": "3.5",
+              "nombre": "Reuse in Construction",
+              "nombre_es": "Reutilización en la construcción",
+              "resumen": "Construir para que el software pueda reutilizarse en el futuro y construir aprovechando activos existentes.",
+              "pagina": "4-8"
+            },
+            {
+              "codigo": "3.6",
+              "nombre": "Construction Quality",
+              "nombre_es": "Calidad en la construcción",
+              "resumen": "Técnicas para asegurar la calidad del código, como pruebas, revisiones, inspecciones, análisis estático y depuración, considerando también la seguridad.",
+              "pagina": "4-8"
+            },
+            {
+              "codigo": "3.7",
+              "nombre": "Integration",
+              "nombre_es": "Integración",
+              "resumen": "Combinar rutinas, clases, componentes y subsistemas construidos por separado en un solo sistema, y planificar el orden y la forma de hacerlo.",
+              "pagina": "4-9"
+            },
+            {
+              "codigo": "3.8",
+              "nombre": "Cross-Platform Development and Migration",
+              "nombre_es": "Desarrollo multiplataforma y migración",
+              "resumen": "Desarrollar aplicaciones que funcionen en varias plataformas, como iOS y Android, y migrar software entre ellas.",
+              "pagina": "4-9"
+            }
+          ]
+        },
+        {
+          "id": "construction-technologies",
+          "codigo": "4.4",
+          "nombre": "Construction Technologies",
+          "nombre_es": "Tecnologías de construcción",
+          "nombre_planilla": "Construction Technologies",
+          "descripcion": "Técnicas y mecanismos específicos que se usan al construir software, desde el diseño de APIs y el manejo de errores hasta la concurrencia, el software distribuido y la programación guiada por pruebas.",
+          "paginas": "4-10 a 4-14",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "API Design and Use",
+              "nombre_es": "Diseño y uso de APIs",
+              "resumen": "Una API es el conjunto de firmas que una biblioteca o framework ofrece a sus usuarios, junto con su comportamiento. Debe ser fácil de aprender, usar y mantener.",
+              "pagina": "4-10"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Object-Oriented Runtime Issues",
+              "nombre_es": "Aspectos de tiempo de ejecución en orientación a objetos",
+              "resumen": "Mecanismos como el polimorfismo y la reflexión, que dan flexibilidad y adaptabilidad a los programas orientados a objetos.",
+              "pagina": "4-10"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Parameterization, Templates, and Generics",
+              "nombre_es": "Parametrización, plantillas y genéricos",
+              "resumen": "Tipos parametrizados que permiten definir una clase sin especificar todos los tipos que usa, que se entregan al momento de usarla.",
+              "pagina": "4-10"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Assertions, Design by Contract, and Defensive Programming",
+              "nombre_es": "Aserciones, diseño por contrato y programación defensiva",
+              "resumen": "Técnicas para verificar en tiempo de ejecución que el programa cumple sus supuestos, precondiciones y poscondiciones, y para protegerlo de entradas inválidas.",
+              "pagina": "4-10"
+            },
+            {
+              "codigo": "4.5",
+              "nombre": "Error Handling, Exception Handling, and Fault Tolerance",
+              "nombre_es": "Manejo de errores, excepciones y tolerancia a fallos",
+              "resumen": "Cómo manejar errores y excepciones para cumplir requisitos de corrección y robustez, y cómo hacer que el software siga funcionando ante fallas.",
+              "pagina": "4-11"
+            },
+            {
+              "codigo": "4.6",
+              "nombre": "Executable Models",
+              "nombre_es": "Modelos ejecutables",
+              "resumen": "Modelos, como xUML, que se abstraen del lenguaje de programación y pueden ejecutarse o transformarse en código.",
+              "pagina": "4-11"
+            },
+            {
+              "codigo": "4.7",
+              "nombre": "State-Based and Table-Driven Construction Techniques",
+              "nombre_es": "Técnicas basadas en estados y en tablas",
+              "resumen": "Programación con máquinas de estados finitos y uso de tablas para buscar información en lugar de escribir lógica condicional compleja.",
+              "pagina": "4-11"
+            },
+            {
+              "codigo": "4.8",
+              "nombre": "Runtime Configuration and Internationalization",
+              "nombre_es": "Configuración en tiempo de ejecución e internacionalización",
+              "resumen": "Asignar valores y opciones mientras el programa se ejecuta, y preparar el software para distintos idiomas y convenciones culturales.",
+              "pagina": "4-12"
+            },
+            {
+              "codigo": "4.9",
+              "nombre": "Grammar-Based Input Processing",
+              "nombre_es": "Procesamiento de entradas basado en gramáticas",
+              "resumen": "Analizar sintácticamente las entradas para construir un árbol que represente los datos.",
+              "pagina": "4-12"
+            },
+            {
+              "codigo": "4.10",
+              "nombre": "Concurrency Primitives",
+              "nombre_es": "Primitivas de concurrencia",
+              "resumen": "Abstracciones como semáforos, monitores y mutex que facilitan la concurrencia y la sincronización.",
+              "pagina": "4-12"
+            },
+            {
+              "codigo": "4.11",
+              "nombre": "Middleware",
+              "nombre_es": "Middleware",
+              "resumen": "Software que da servicios entre el sistema operativo y la aplicación, como paso de mensajes, persistencia y ubicación transparente en la red.",
+              "pagina": "4-12"
+            },
+            {
+              "codigo": "4.12",
+              "nombre": "Construction Methods for Distributed and Cloud-Based Software",
+              "nombre_es": "Construcción de software distribuido y en la nube",
+              "resumen": "Construir sistemas distribuidos y en la nube considerando paralelismo, comunicación, tolerancia a fallos, microservicios y contenedores.",
+              "pagina": "4-13"
+            },
+            {
+              "codigo": "4.13",
+              "nombre": "Constructing Heterogeneous Systems",
+              "nombre_es": "Construcción de sistemas heterogéneos",
+              "resumen": "Construir sistemas con unidades de cómputo de distinto tipo, como GPU, DSP y microcontroladores, que deben coordinarse.",
+              "pagina": "4-13"
+            },
+            {
+              "codigo": "4.14",
+              "nombre": "Performance Analysis and Tuning",
+              "nombre_es": "Análisis y ajuste del rendimiento",
+              "resumen": "Analizar el comportamiento del programa en ejecución para encontrar puntos críticos y mejorar su eficiencia.",
+              "pagina": "4-13"
+            },
+            {
+              "codigo": "4.15",
+              "nombre": "Platform Standards",
+              "nombre_es": "Estándares de plataforma",
+              "resumen": "Estándares de servicios y APIs que permiten desarrollar aplicaciones portables entre entornos compatibles.",
+              "pagina": "4-13"
+            },
+            {
+              "codigo": "4.16",
+              "nombre": "Test-First Programming",
+              "nombre_es": "Programación guiada por pruebas",
+              "resumen": "Escribir los casos de prueba antes del código, como en TDD, y luego escribir el código que hace pasar esas pruebas.",
+              "pagina": "4-14"
+            },
+            {
+              "codigo": "4.17",
+              "nombre": "Feedback Loop for Construction",
+              "nombre_es": "Ciclo de retroalimentación de la construcción",
+              "resumen": "Obtener retroalimentación temprana y continua sobre la construcción mediante iteraciones frecuentes (ágil) e integración y despliegue continuos (DevOps).",
+              "pagina": "4-14"
+            }
+          ]
+        },
+        {
+          "id": "software-construction-tools",
+          "codigo": "4.5",
+          "nombre": "Software Construction Tools",
+          "nombre_es": "Herramientas de construcción de software",
+          "nombre_planilla": "Software Construction Tools",
+          "descripcion": "Entornos de desarrollo, plataformas visuales y de bajo código, herramientas de pruebas unitarias y herramientas de análisis de rendimiento.",
+          "paginas": "4-14 a 4-15",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Development Environments",
+              "nombre_es": "Entornos de desarrollo",
+              "resumen": "Entornos integrados (IDE) que reúnen herramientas para editar, compilar, depurar y gestionar el código, y que influyen en la eficiencia y la calidad.",
+              "pagina": "4-14"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Visual Programming and Low-Code/Zero-Code Platforms",
+              "nombre_es": "Programación visual y plataformas de bajo código",
+              "resumen": "Crear programas manipulando elementos gráficos, como constructores de interfaces y plataformas low-code o no-code.",
+              "pagina": "4-14"
+            },
+            {
+              "codigo": "5.3",
+              "nombre": "Unit Testing Tools",
+              "nombre_es": "Herramientas de pruebas unitarias",
+              "resumen": "Herramientas y frameworks que apoyan la verificación de módulos de forma aislada.",
+              "pagina": "4-15"
+            },
+            {
+              "codigo": "5.4",
+              "nombre": "Profiling, Performance Analysis, and Slicing Tools",
+              "nombre_es": "Herramientas de perfilado, análisis de rendimiento y slicing",
+              "resumen": "Herramientas que registran cómo se ejecuta el código para apoyar su ajuste, y herramientas de slicing que aíslan las partes relevantes de un programa.",
+              "pagina": "4-15"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "testing",
+      "capitulo": 5,
+      "nombre": "Software Testing\b",
+      "nombre_es": "Pruebas de software",
+      "nombre_planilla": "SOFTWARE TESTING",
+      "descripcion": "Validación dinámica de que un sistema bajo prueba se comporta como se espera, usando un conjunto finito de casos de prueba seleccionados del dominio de ejecución, que suele ser infinito.",
+      "pagina": "5-1",
+      "subareas": [
+        {
+          "id": "software-testing-fundamentals",
+          "codigo": "5.1",
+          "nombre": "Software Testing Fundamentals",
+          "nombre_es": "Fundamentos de las pruebas de software",
+          "nombre_planilla": "Software Testing Fundamentals",
+          "descripcion": "Panorama de los principales problemas de las pruebas, su terminología y su relación con otras actividades.",
+          "paginas": "5-3 a 5-6",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Faults vs. Failures",
+              "nombre_es": "Fallas y fallos",
+              "resumen": "Distingue la causa de un mal funcionamiento (falla o defecto en el código) de su efecto observable (fallo).",
+              "pagina": "5-3"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Key Issues",
+              "nombre_es": "Problemas clave",
+              "resumen": "Problemas centrales de las pruebas, como la creación de casos de prueba, los criterios de selección y de adecuación, el oráculo, las limitaciones teóricas y la testeabilidad.",
+              "pagina": "5-4"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Relationship of Testing to Other Activities",
+              "nombre_es": "Relación de las pruebas con otras actividades",
+              "resumen": "Diferencias y relaciones entre las pruebas y otras actividades, como la gestión estática de calidad, las pruebas de corrección, la depuración y la construcción.",
+              "pagina": "5-6"
+            }
+          ]
+        },
+        {
+          "id": "test-levels",
+          "codigo": "5.2",
+          "nombre": "Test Levels",
+          "nombre_es": "Niveles de prueba",
+          "nombre_planilla": "Test Levels",
+          "descripcion": "Las pruebas se realizan en distintos niveles, según el objeto que se prueba o el objetivo de la prueba.",
+          "paginas": "5-6 a 5-10",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "The Target of the Test",
+              "nombre_es": "Objeto de la prueba",
+              "resumen": "Las cuatro etapas de prueba según el objeto: unitaria, de integración, de sistema y de aceptación.",
+              "pagina": "5-6"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Objectives of Testing",
+              "nombre_es": "Objetivos de las pruebas",
+              "resumen": "Las pruebas buscan verificar distintas propiedades, como la conformidad, el rendimiento, la seguridad, la usabilidad o la regresión.",
+              "pagina": "5-7"
+            }
+          ]
+        },
+        {
+          "id": "test-techniques",
+          "codigo": "5.3",
+          "nombre": "Test Techniques",
+          "nombre_es": "Técnicas de prueba",
+          "nombre_planilla": "Test Techniques",
+          "descripcion": "Procedimientos sistemáticos para diseñar casos de prueba, clasificados según se basen en la especificación, la estructura del código, la experiencia u otros criterios.",
+          "paginas": "5-10 a 5-16",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Specification-Based Techniques",
+              "nombre_es": "Técnicas basadas en la especificación",
+              "resumen": "Seleccionan casos de prueba desde el dominio de entrada para detectar categorías de fallas, por ejemplo con partición de equivalencia y valores límite.",
+              "pagina": "5-10"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Structure-Based Test Techniques",
+              "nombre_es": "Técnicas basadas en la estructura",
+              "resumen": "Se centran en el código y su estructura, por ejemplo con criterios de cobertura de flujo de control y de datos.",
+              "pagina": "5-12"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Experience-Based Techniques",
+              "nombre_es": "Técnicas basadas en la experiencia",
+              "resumen": "Dependen del conocimiento y la intuición de quien prueba, como la adivinación de errores y las pruebas exploratorias.",
+              "pagina": "5-13"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Fault-Based and Mutation Techniques",
+              "nombre_es": "Técnicas basadas en fallas y de mutación",
+              "resumen": "Diseñan casos de prueba para revelar categorías de fallas probables, por ejemplo introduciendo pequeños cambios en el código (mutantes).",
+              "pagina": "5-14"
+            },
+            {
+              "codigo": "3.5",
+              "nombre": "Usage-Based Techniques",
+              "nombre_es": "Técnicas basadas en el uso",
+              "resumen": "Usan modelos o perfiles de uso real para reproducir cómo los usuarios utilizarán el sistema.",
+              "pagina": "5-15"
+            },
+            {
+              "codigo": "3.6",
+              "nombre": "Techniques Based on the Nature of the Application",
+              "nombre_es": "Técnicas según la naturaleza de la aplicación",
+              "resumen": "Técnicas específicas para software orientado a objetos, basado en componentes, web, concurrente, móvil, de tiempo real, entre otros.",
+              "pagina": "5-15"
+            },
+            {
+              "codigo": "3.7",
+              "nombre": "Selecting and Combining Techniques",
+              "nombre_es": "Selección y combinación de técnicas",
+              "resumen": "Combinar distintas técnicas de prueba para alcanzar el nivel de calidad requerido.",
+              "pagina": "5-16"
+            },
+            {
+              "codigo": "3.8",
+              "nombre": "Techniques Based on Derived Knowledge",
+              "nombre_es": "Técnicas basadas en conocimiento derivado",
+              "resumen": "Técnicas que integran conocimiento de otras áreas, como gemelos digitales o simulación, para mejorar las pruebas.",
+              "pagina": "5-16"
+            }
+          ]
+        },
+        {
+          "id": "test-related-measures",
+          "codigo": "5.4",
+          "nombre": "Test-Related Measures",
+          "nombre_es": "Medidas relacionadas con las pruebas",
+          "nombre_planilla": "Test-Related Measures",
+          "descripcion": "Medidas para evaluar si se alcanzaron los objetivos de prueba, tanto del sistema probado como de las pruebas realizadas.",
+          "paginas": "5-16 a 5-18",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Evaluation of the SUT",
+              "nombre_es": "Evaluación del sistema bajo prueba",
+              "resumen": "Indicadores para determinar si el sistema se comporta como se espera, como la densidad de fallas o la confiabilidad.",
+              "pagina": "5-17"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Evaluation of the Tests Performed",
+              "nombre_es": "Evaluación de las pruebas realizadas",
+              "resumen": "Medidas para comparar y evaluar los conjuntos de prueba, como la cobertura o el análisis de mutación.",
+              "pagina": "5-17"
+            }
+          ]
+        },
+        {
+          "id": "test-process",
+          "codigo": "5.5",
+          "nombre": "Test Process",
+          "nombre_es": "Proceso de pruebas",
+          "nombre_planilla": "Test Process",
+          "descripcion": "Integración de conceptos, estrategias, técnicas y medidas en un proceso de pruebas definido y controlado, desde la planificación hasta la evaluación de resultados.",
+          "paginas": "5-18 a 5-22",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Practical Considerations",
+              "nombre_es": "Consideraciones prácticas",
+              "resumen": "Aspectos prácticos del proceso, como la actitud frente a las pruebas, la automatización, la documentación, la independencia y los criterios de término.",
+              "pagina": "5-18"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Test Sub-Processes and Activities",
+              "nombre_es": "Subprocesos y actividades de prueba",
+              "resumen": "Principales actividades del proceso: planificación, diseño, ejecución, registro de resultados, informe y seguimiento de problemas.",
+              "pagina": "5-21"
+            },
+            {
+              "codigo": "5.3",
+              "nombre": "Staffing",
+              "nombre_es": "Personal",
+              "resumen": "Definir roles, responsabilidades, contratación y capacitación del equipo de pruebas, que influyen en el riesgo del proyecto.",
+              "pagina": "5-22"
+            }
+          ]
+        },
+        {
+          "id": "software-testing-in-the-development-processes-and-the-application-domains",
+          "codigo": "5.6",
+          "nombre": "Software Testing in the Development Processes and the Application Domains",
+          "nombre_es": "Pruebas en los procesos de desarrollo y en los dominios de aplicación",
+          "nombre_planilla": "Software Testing in the Development Processes...",
+          "descripcion": "Particularidades de las pruebas según el proceso de desarrollo usado y el dominio de aplicación.",
+          "paginas": "5-22 a 5-26",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Testing Inside Software Development Processes",
+              "nombre_es": "Pruebas en los procesos de desarrollo",
+              "resumen": "Particularidades de las pruebas en procesos tradicionales, ágiles y DevOps.",
+              "pagina": "5-23"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Testing in the Application Domains",
+              "nombre_es": "Pruebas en los dominios de aplicación",
+              "resumen": "Adaptación de las pruebas a dominios como la salud, el automotriz, las telecomunicaciones o los sistemas embebidos.",
+              "pagina": "5-24"
+            }
+          ]
+        },
+        {
+          "id": "testing-of-and-testing-through-emerging-technologies",
+          "codigo": "5.7",
+          "nombre": "Testing of and Testing Through Emerging Technologies",
+          "nombre_es": "Pruebas de y mediante tecnologías emergentes",
+          "nombre_planilla": "Testing of and Testing Through Emerging Tech...",
+          "descripcion": "Desafíos de probar tecnologías como IA, blockchain o la nube, y uso de esas tecnologías para probar software.",
+          "paginas": "5-26 a 5-28",
+          "temas": [
+            {
+              "codigo": "7.1",
+              "nombre": "Testing of Emerging Technologies",
+              "nombre_es": "Pruebas de tecnologías emergentes",
+              "resumen": "Desafíos de probar aplicaciones de IA y aprendizaje automático, blockchain, nube, IoT y otras tecnologías nuevas.",
+              "pagina": "5-26"
+            },
+            {
+              "codigo": "7.2",
+              "nombre": "Testing Through Emerging Technologies",
+              "nombre_es": "Pruebas mediante tecnologías emergentes",
+              "resumen": "Uso de IA, aprendizaje automático y otras tecnologías para apoyar y automatizar las pruebas.",
+              "pagina": "5-27"
+            }
+          ]
+        },
+        {
+          "id": "software-testing-tools",
+          "codigo": "5.8",
+          "nombre": "Software Testing Tools",
+          "nombre_es": "Herramientas de pruebas de software",
+          "nombre_planilla": "Software Testing Tools",
+          "descripcion": "Criterios de selección y categorías de herramientas de prueba.",
+          "paginas": "5-28 a 5-29",
+          "temas": [
+            {
+              "codigo": "8.1",
+              "nombre": "Testing Tool Support and Selection",
+              "nombre_es": "Soporte y selección de herramientas de prueba",
+              "resumen": "Las herramientas reducen el trabajo tedioso y los errores de las pruebas; seleccionarlas depende del contexto.",
+              "pagina": "5-29"
+            },
+            {
+              "codigo": "8.2",
+              "nombre": "Categories of Tools",
+              "nombre_es": "Categorías de herramientas",
+              "resumen": "Tipos de herramientas, como arneses de prueba, generadores de pruebas, herramientas de captura y reproducción, analizadores de cobertura y herramientas de regresión.",
+              "pagina": "5-29"
+            }
+          ]
+        }
+      ],
+      "observaciones": [
+        "En la planilla la subárea 5.6 aparece como \"Software Testing in the Development Processes...\".",
+        "En la planilla la subárea 5.7 aparece como \"Testing of and Testing Through Emerging Tech...\"."
+      ]
+    },
+    {
+      "id": "operations",
+      "capitulo": 6,
+      "nombre": "Software Engineering Operations\b",
+      "nombre_es": "Operaciones de ingeniería de software",
+      "nombre_planilla": "SOFTWARE ENG. OPERATIONS",
+      "descripcion": "Actividades para desplegar, operar y dar soporte a una aplicación o sistema preservando su integridad y estabilidad: desde su configuración en el entorno operativo hasta su monitoreo y gestión mientras está en uso.",
+      "pagina": "6-1",
+      "subareas": [
+        {
+          "id": "software-engineering-operations-fundamentals",
+          "codigo": "6.1",
+          "nombre": "Software Engineering Operations Fundamentals",
+          "nombre_es": "Fundamentos de las operaciones de ingeniería de software",
+          "nombre_planilla": "Software Engineering Operations Fundamentals",
+          "descripcion": "Conceptos y terminología que permiten entender el papel y el alcance de las operaciones.",
+          "paginas": "6-3 a 6-6",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Definition of Software Engineering Operations",
+              "nombre_es": "Definición de operaciones de ingeniería de software",
+              "resumen": "Conocimientos, habilidades, procesos y herramientas para asegurar que un producto de software, incluida su infraestructura, funcione según lo requerido.",
+              "pagina": "6-3"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Software Engineering Operations Processes",
+              "nombre_es": "Procesos de operaciones",
+              "resumen": "Grupos de procesos de operaciones según la norma ISO/IEC/IEEE 20000-1, para diseñar, implementar, entregar y mejorar servicios.",
+              "pagina": "6-4"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Software Installation",
+              "nombre_es": "Instalación de software",
+              "resumen": "Instalar el software o sus actualizaciones antes de ponerlos a disposición de los usuarios, lo que puede incluir desinstalar y configurar.",
+              "pagina": "6-5"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Scripting and Automating",
+              "nombre_es": "Scripts y automatización",
+              "resumen": "Automatizar tareas repetitivas con lenguajes de scripts para reducir retrasos, mejorar la calidad y mantener un entorno estable.",
+              "pagina": "6-5"
+            },
+            {
+              "codigo": "1.5",
+              "nombre": "Effective Testing and Troubleshooting",
+              "nombre_es": "Pruebas y solución de problemas efectivas",
+              "resumen": "Probar a fondo el software antes de liberarlo, de preferencia con pruebas automatizadas, y diagnosticar los problemas en operación.",
+              "pagina": "6-5"
+            },
+            {
+              "codigo": "1.6",
+              "nombre": "Performance, Reliability and Load Balancing",
+              "nombre_es": "Rendimiento, confiabilidad y balanceo de carga",
+              "resumen": "Planificar desde el inicio el rendimiento, la confiabilidad y el balanceo de carga para cumplir los requisitos.",
+              "pagina": "6-6"
+            }
+          ]
+        },
+        {
+          "id": "software-engineering-operations-planning",
+          "codigo": "6.2",
+          "nombre": "Software Engineering Operations Planning",
+          "nombre_es": "Planificación de las operaciones",
+          "nombre_planilla": "Software Engineering Operations Planning",
+          "descripcion": "Técnicas para planificar las operaciones: plan de operaciones, entornos, disponibilidad, capacidad, respaldos y seguridad.",
+          "paginas": "6-6 a 6-9",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Operations Plan and Supplier Management",
+              "nombre_es": "Plan de operaciones y gestión de proveedores",
+              "resumen": "Convertir los requisitos en servicios y definir una hoja de ruta, incluida la gestión de los proveedores.",
+              "pagina": "6-6"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Development and Operational Environments",
+              "nombre_es": "Entornos de desarrollo y operación",
+              "resumen": "Usar entornos distintos según la etapa: desarrollo, pruebas, preproducción y producción.",
+              "pagina": "6-7"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Software Availability, Continuity, and Service Levels",
+              "nombre_es": "Disponibilidad, continuidad y niveles de servicio",
+              "resumen": "Gestionar la disponibilidad y la continuidad del servicio para cumplir los compromisos con el cliente, por ejemplo mediante acuerdos de nivel de servicio.",
+              "pagina": "6-8"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Software Capacity Management",
+              "nombre_es": "Gestión de la capacidad",
+              "resumen": "Asegurar que el software tenga siempre la capacidad para responder a la demanda actual y futura.",
+              "pagina": "6-8"
+            },
+            {
+              "codigo": "2.5",
+              "nombre": "Software Backup, Disaster Recovery, and Failover",
+              "nombre_es": "Respaldos, recuperación ante desastres y conmutación por error",
+              "resumen": "Tener disponibles respaldos y recursos para restaurar el servicio después de una falla grave o un desastre.",
+              "pagina": "6-8"
+            },
+            {
+              "codigo": "2.6",
+              "nombre": "Software and Data Safety, Security, Integrity, Protection, and Controls",
+              "nombre_es": "Protección, seguridad e integridad del software y los datos",
+              "resumen": "Gestionar la seguridad de la información en todas las actividades del servicio mediante evaluaciones de riesgo y controles.",
+              "pagina": "6-9"
+            }
+          ]
+        },
+        {
+          "id": "software-engineering-operations-delivery",
+          "codigo": "6.3",
+          "nombre": "Software Engineering Operations Delivery",
+          "nombre_es": "Entrega de las operaciones",
+          "nombre_planilla": "Software Engineering Operations Delivery",
+          "descripcion": "Procesos usados para entregar el software en operación: pruebas operacionales, despliegue, reversión y resolución de problemas.",
+          "paginas": "6-9 a 6-11",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Operational Testing, Verification, and Acceptance",
+              "nombre_es": "Pruebas operacionales, verificación y aceptación",
+              "resumen": "Verificar el software lo antes posible, con técnicas como TDD y ATDD, para que esté listo para operar.",
+              "pagina": "6-9"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Deployment/Release Engineering",
+              "nombre_es": "Ingeniería de despliegue y liberación",
+              "resumen": "Instalar una versión específica del software en un entorno y ponerla a disposición de los usuarios.",
+              "pagina": "6-10"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Rollback and Data Migration",
+              "nombre_es": "Reversión y migración de datos",
+              "resumen": "Devolver el software y su base de datos a un estado en que funcionen correctamente después de un cambio fallido.",
+              "pagina": "6-10"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Problem Resolution",
+              "nombre_es": "Resolución de problemas",
+              "resumen": "Identificar y analizar las causas de incidentes y problemas para minimizar la interrupción del negocio.",
+              "pagina": "6-11"
+            }
+          ]
+        },
+        {
+          "id": "software-engineering-operations-control",
+          "codigo": "6.4",
+          "nombre": "Software Engineering Operations Control",
+          "nombre_es": "Control de las operaciones",
+          "nombre_planilla": "Software Engineering Operations Control",
+          "descripcion": "Técnicas para controlar las operaciones: gestión de incidentes y cambios, monitoreo, soporte e informes de servicio.",
+          "paginas": "6-11 a 6-12",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Incident Management",
+              "nombre_es": "Gestión de incidentes",
+              "resumen": "Registrar, priorizar, evaluar, resolver, escalar y cerrar los incidentes de software.",
+              "pagina": "6-11"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Change Management",
+              "nombre_es": "Gestión de cambios",
+              "resumen": "Asegurar que todos los cambios se evalúen, aprueben, implementen y revisen de forma controlada.",
+              "pagina": "6-11"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Monitor, Measure, Track, and Review",
+              "nombre_es": "Monitorear, medir, seguir y revisar",
+              "resumen": "Monitorear la capacidad, la continuidad y la disponibilidad con indicadores que muestren la salud del sistema.",
+              "pagina": "6-11"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Operations Support",
+              "nombre_es": "Soporte a las operaciones",
+              "resumen": "Actividades que operan el software en su entorno y dan soporte a los usuarios.",
+              "pagina": "6-12"
+            },
+            {
+              "codigo": "4.5",
+              "nombre": "Service Reporting",
+              "nombre_es": "Informes de servicio",
+              "resumen": "Producir información oportuna y confiable sobre el desempeño de los servicios para tomar decisiones.",
+              "pagina": "6-12"
+            }
+          ]
+        },
+        {
+          "id": "practical-considerations",
+          "codigo": "6.5",
+          "nombre": "Practical Considerations",
+          "nombre_es": "Consideraciones prácticas",
+          "nombre_planilla": "Practical Considerations",
+          "descripcion": "Aspectos prácticos de las operaciones, como la prevención de incidentes, la gestión de riesgos, la automatización y las organizaciones pequeñas.",
+          "paginas": "6-12 a 6-13",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Incident and Problem Prevention",
+              "nombre_es": "Prevención de incidentes y problemas",
+              "resumen": "Automatizar el proceso y usar telemetría y análisis para detectar problemas lo antes posible.",
+              "pagina": "6-12"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Operational Risk Management",
+              "nombre_es": "Gestión del riesgo operacional",
+              "resumen": "Monitorear continuamente los riesgos que pueden afectar la disponibilidad, la escalabilidad y la seguridad.",
+              "pagina": "6-12"
+            },
+            {
+              "codigo": "5.3",
+              "nombre": "Automating Software Engineering Operations",
+              "nombre_es": "Automatización de las operaciones",
+              "resumen": "Automatizar la gestión del ciclo de vida de sistemas e infraestructura, junto con la de las aplicaciones.",
+              "pagina": "6-12"
+            },
+            {
+              "codigo": "5.4",
+              "nombre": "Software Engineering Operations for Small Organizations",
+              "nombre_es": "Operaciones en organizaciones pequeñas",
+              "resumen": "Uso de la serie de normas ISO/IEC 29110, pensada para organizaciones de hasta 25 personas.",
+              "pagina": "6-13"
+            }
+          ]
+        },
+        {
+          "id": "software-engineering-operations-tools",
+          "codigo": "6.6",
+          "nombre": "Software Engineering Operations Tools",
+          "nombre_es": "Herramientas de operaciones",
+          "nombre_planilla": "Software Engineering Operations Tools",
+          "descripcion": "Herramientas que automatizan tareas de desarrollo, mantenimiento y operación para usar mejor los recursos y mejorar la calidad.",
+          "paginas": "6-13 a 6-14",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Containers and Virtualization",
+              "nombre_es": "Contenedores y virtualización",
+              "resumen": "Tecnologías y orquestadores que mejoran la escalabilidad y estandarizan el despliegue.",
+              "pagina": "6-13"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Deployment",
+              "nombre_es": "Despliegue",
+              "resumen": "Herramientas para gestionar despliegues en distintos entornos, desde la especificación de la configuración hasta su ejecución.",
+              "pagina": "6-13"
+            },
+            {
+              "codigo": "6.3",
+              "nombre": "Automated Test",
+              "nombre_es": "Pruebas automatizadas",
+              "resumen": "Automatizar las pruebas en todo el proceso de entrega para dar retroalimentación rápida a los desarrolladores.",
+              "pagina": "6-14"
+            },
+            {
+              "codigo": "6.4",
+              "nombre": "Monitoring and Telemetry",
+              "nombre_es": "Monitoreo y telemetría",
+              "resumen": "Herramientas que recolectan y analizan datos del sistema en operación para detectar problemas y entender su comportamiento.",
+              "pagina": "6-14"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "maintenance",
+      "capitulo": 7,
+      "nombre": "Software Maintenance\b",
+      "nombre_es": "Mantenimiento de software",
+      "nombre_planilla": "MAINTENANCE",
+      "descripcion": "El software en operación debe evolucionar porque aparecen defectos, cambian los entornos y surgen nuevos requisitos. El mantenimiento es parte integral del ciclo de vida, aunque históricamente ha recibido menos atención que el desarrollo.",
+      "pagina": "7-1",
+      "subareas": [
+        {
+          "id": "software-maintenance-fundamentals",
+          "codigo": "7.1",
+          "nombre": "Software Maintenance Fundamentals",
+          "nombre_es": "Fundamentos del mantenimiento de software",
+          "nombre_planilla": "Software Maintenance Fundamentals",
+          "descripcion": "Conceptos y terminología que permiten entender el papel y el alcance del mantenimiento, en especial sus categorías.",
+          "paginas": "7-2 a 7-5",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Definitions and Terminology",
+              "nombre_es": "Definiciones y terminología",
+              "resumen": "Propósito del mantenimiento según la norma ISO/IEC/IEEE 14764: modificar el software existente preservando su integridad.",
+              "pagina": "7-2"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Nature of Software Maintenance",
+              "nombre_es": "Naturaleza del mantenimiento de software",
+              "resumen": "El mantenimiento sostiene el software durante todo su ciclo de vida, atendiendo solicitudes de modificación e informes de problemas.",
+              "pagina": "7-2"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Need for Software Maintenance",
+              "nombre_es": "Necesidad del mantenimiento de software",
+              "resumen": "Asegura que el software siga satisfaciendo los requisitos durante toda su vida útil, cualquiera sea el modelo de ciclo de vida usado.",
+              "pagina": "7-3"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Majority of Maintenance Costs",
+              "nombre_es": "La mayor parte de los costos de mantenimiento",
+              "resumen": "El mantenimiento consume una parte importante de los recursos durante la vida del software, y la mayor parte se destina a mejoras más que a correcciones.",
+              "pagina": "7-3"
+            },
+            {
+              "codigo": "1.5",
+              "nombre": "Evolution of Software",
+              "nombre_es": "Evolución del software",
+              "resumen": "Las leyes de evolución del software de Lehman, como el cambio continuo y la complejidad creciente.",
+              "pagina": "7-3"
+            },
+            {
+              "codigo": "1.6",
+              "nombre": "Categories of Software Maintenance",
+              "nombre_es": "Categorías de mantenimiento de software",
+              "resumen": "Cinco categorías: correctivo, preventivo, adaptativo, aditivo y perfectivo, agrupadas en correcciones y mejoras.",
+              "pagina": "7-4"
+            }
+          ]
+        },
+        {
+          "id": "key-issues-in-software-maintenance",
+          "codigo": "7.2",
+          "nombre": "Key Issues in Software Maintenance",
+          "nombre_es": "Problemas clave del mantenimiento de software",
+          "nombre_planilla": "Key Issues in Software Maintenance",
+          "descripcion": "Desafíos técnicos y de gestión propios del mantenimiento, como encontrar una falla en software grande y complejo desarrollado por otra persona.",
+          "paginas": "7-5 a 7-11",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Technical Issues",
+              "nombre_es": "Problemas técnicos",
+              "resumen": "Comprensión limitada del software ajeno, pruebas, análisis de impacto y mantenibilidad.",
+              "pagina": "7-5"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Management Issues",
+              "nombre_es": "Problemas de gestión",
+              "resumen": "Alinear el mantenimiento con los objetivos de la organización, gestionar el personal, el proceso, los aspectos organizacionales y la externalización.",
+              "pagina": "7-7"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Software Maintenance Costs",
+              "nombre_es": "Costos del mantenimiento de software",
+              "resumen": "Estimar y analizar los costos de mantenimiento por categoría para mostrar dónde se gasta el esfuerzo.",
+              "pagina": "7-9"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Software Maintenance Measurement",
+              "nombre_es": "Medición del mantenimiento de software",
+              "resumen": "Medir procesos, recursos y productos del mantenimiento, por ejemplo tamaño, complejidad, mantenibilidad y esfuerzo.",
+              "pagina": "7-10"
+            }
+          ]
+        },
+        {
+          "id": "software-maintenance-processes",
+          "codigo": "7.3",
+          "nombre": "Software Maintenance Processes",
+          "nombre_es": "Procesos de mantenimiento de software",
+          "nombre_planilla": "Software Maintenance Processes",
+          "descripcion": "Procesos y actividades del mantenimiento según la norma ISO/IEC/IEEE 14764, incluidas las actividades exclusivas de quienes mantienen el software.",
+          "paginas": "7-11 a 7-13",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Software Maintenance Processes",
+              "nombre_es": "Procesos de mantenimiento de software",
+              "resumen": "Actividades, entradas y salidas del mantenimiento según las normas ISO/IEC/IEEE 14764 y 12207.",
+              "pagina": "7-11"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Software Maintenance Activities and Tasks",
+              "nombre_es": "Actividades y tareas de mantenimiento",
+              "resumen": "Actividades para operar y modificar el software existente, incluidas las exclusivas del mantenimiento, de apoyo y de planificación.",
+              "pagina": "7-11"
+            }
+          ]
+        },
+        {
+          "id": "software-maintenance-techniques",
+          "codigo": "7.4",
+          "nombre": "Software Maintenance Techniques",
+          "nombre_es": "Técnicas de mantenimiento de software",
+          "nombre_planilla": "Software Maintenance Techniques",
+          "descripcion": "Técnicas de uso común en el mantenimiento: comprensión de programas, reingeniería, ingeniería inversa, integración y entrega continuas, y visualización.",
+          "paginas": "7-13 a 7-15",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Program Comprehension",
+              "nombre_es": "Comprensión de programas",
+              "resumen": "Leer y entender el código para poder cambiarlo, con ayuda de navegadores de código y documentación clara.",
+              "pagina": "7-13"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Software Reengineering",
+              "nombre_es": "Reingeniería de software",
+              "resumen": "Examinar y modificar el software para reconstruirlo en una nueva forma, por ejemplo para reemplazar software heredado. La refactorización es un tipo de reingeniería.",
+              "pagina": "7-13"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Reverse Engineering",
+              "nombre_es": "Ingeniería inversa",
+              "resumen": "Analizar el software para identificar sus componentes y relaciones y representarlo en otra forma o a un nivel mayor de abstracción, sin modificarlo.",
+              "pagina": "7-14"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Continuous Integration, Delivery, Testing, and Deployment",
+              "nombre_es": "Integración, entrega, pruebas y despliegue continuos",
+              "resumen": "Automatizar tareas de desarrollo, operación y mantenimiento para hacerlas más rápidas y confiables.",
+              "pagina": "7-14"
+            },
+            {
+              "codigo": "4.5",
+              "nombre": "Visualizing Maintenance",
+              "nombre_es": "Visualización del mantenimiento",
+              "resumen": "Representar visualmente los componentes y dependencias del software para entender su evolución y tomar decisiones.",
+              "pagina": "7-15"
+            }
+          ]
+        },
+        {
+          "id": "software-maintenance-tools",
+          "codigo": "7.5",
+          "nombre": "Software Maintenance Tools",
+          "nombre_es": "Herramientas de mantenimiento de software",
+          "nombre_planilla": "Software Maintenance Tools",
+          "descripcion": "Herramientas para modificar software existente, estrechamente relacionadas con las de desarrollo y operación.",
+          "paginas": "7-15",
+          "temas": []
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "configuration-management",
+      "capitulo": 8,
+      "nombre": "Software Configuration Management\b",
+      "nombre_es": "Gestión de la configuración del software",
+      "nombre_planilla": "SOFTWARE CONFIG. MGMT.",
+      "descripcion": "Aplicación de la gestión de la configuración durante todo el ciclo de vida para asegurar la completitud y la corrección de los elementos de configuración: identificarlos, controlar sus cambios, registrar su estado y verificar su conformidad.",
+      "pagina": "8-1",
+      "subareas": [
+        {
+          "id": "management-of-the-scm-process",
+          "codigo": "8.1",
+          "nombre": "Management of the SCM Process",
+          "nombre_es": "Gestión del proceso de SCM",
+          "nombre_planilla": "Management of the SCM Process",
+          "descripcion": "Controlar la evolución e integridad de un producto: entender el contexto, planificar la gestión de la configuración y monitorear su cumplimiento.",
+          "paginas": "8-2 a 8-6",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Organizational Context for SCM",
+              "nombre_es": "Contexto organizacional de la SCM",
+              "resumen": "Comprender la organización y su relación con otras áreas, como el aseguramiento de calidad, para planificar la gestión de la configuración.",
+              "pagina": "8-2"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Constraints and Guidance for the SCM Process",
+              "nombre_es": "Restricciones y orientaciones para el proceso de SCM",
+              "resumen": "Políticas, contratos, regulaciones y estándares que condicionan u orientan el proceso.",
+              "pagina": "8-3"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Planning for SCM",
+              "nombre_es": "Planificación de la SCM",
+              "resumen": "Planificar la organización y responsabilidades, recursos y plazos, selección de herramientas, control de proveedores e interfaces.",
+              "pagina": "8-3"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "SCM Plan",
+              "nombre_es": "Plan de SCM",
+              "resumen": "Documento vivo que registra la planificación de la gestión de la configuración y sirve de referencia durante el ciclo de vida.",
+              "pagina": "8-5"
+            },
+            {
+              "codigo": "1.5",
+              "nombre": "Monitoring of Software Configuration Management",
+              "nombre_es": "Monitoreo de la gestión de la configuración",
+              "resumen": "Vigilar que el plan se cumpla, mediante medidas y auditorías durante el proceso.",
+              "pagina": "8-5"
+            }
+          ]
+        },
+        {
+          "id": "software-configuration-identification",
+          "codigo": "8.2",
+          "nombre": "Software Configuration Identification",
+          "nombre_es": "Identificación de la configuración del software",
+          "nombre_planilla": "Software Configuration Identification",
+          "descripcion": "Identificar los elementos que se controlarán, definir esquemas de identificación para ellos y sus versiones, y establecer las herramientas para gestionarlos.",
+          "paginas": "8-6 a 8-9",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Identifying Items to Be Controlled",
+              "nombre_es": "Identificar los elementos que se controlarán",
+              "resumen": "Comprender la configuración del software, seleccionar los elementos de configuración y definir cómo etiquetarlos.",
+              "pagina": "8-6"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Configuration Item Identifiers and Attributes",
+              "nombre_es": "Identificadores y atributos de los elementos de configuración",
+              "resumen": "Definir los identificadores únicos, versiones y atributos que se registrarán para cada elemento.",
+              "pagina": "8-7"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Baseline Identification",
+              "nombre_es": "Identificación de líneas base",
+              "resumen": "Una línea base es una versión aprobada formalmente de un elemento de configuración, que solo se cambia mediante control de cambios.",
+              "pagina": "8-7"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Baseline Attributes",
+              "nombre_es": "Atributos de las líneas base",
+              "resumen": "Información de cada línea base, como nombre, identificador, descripción y fecha de creación.",
+              "pagina": "8-7"
+            },
+            {
+              "codigo": "2.5",
+              "nombre": "Relationships Scheme Definition",
+              "nombre_es": "Definición del esquema de relaciones",
+              "resumen": "Definir las relaciones entre elementos que dan estructura a la configuración y facilitan su gestión.",
+              "pagina": "8-7"
+            },
+            {
+              "codigo": "2.6",
+              "nombre": "Software Libraries",
+              "nombre_es": "Bibliotecas de software",
+              "resumen": "Colecciones controladas de código, scripts, documentación y artefactos relacionados, como los repositorios de control de versiones.",
+              "pagina": "8-8"
+            }
+          ]
+        },
+        {
+          "id": "software-configuration-change-control",
+          "codigo": "8.3",
+          "nombre": "Software Configuration Change Control",
+          "nombre_es": "Control de cambios de la configuración del software",
+          "nombre_planilla": "Software Configuration Change Control",
+          "descripcion": "Gestionar los cambios a los elementos de configuración: decidir qué cambiar, quién aprueba los cambios, cómo se implementan y cómo se manejan las desviaciones.",
+          "paginas": "8-9 a 8-11",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Requesting, Evaluating, and Approving Software Changes",
+              "nombre_es": "Solicitar, evaluar y aprobar cambios",
+              "resumen": "Procedimientos formales para registrar solicitudes de cambio, evaluar su costo e impacto y aprobarlas o rechazarlas, por ejemplo mediante un comité de control de configuración.",
+              "pagina": "8-9"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Implementing Software Changes",
+              "nombre_es": "Implementar los cambios",
+              "resumen": "Aplicar los cambios aprobados según los procedimientos y registrar qué cambios se incorporan en cada versión y línea base.",
+              "pagina": "8-10"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Deviations and Waivers",
+              "nombre_es": "Desviaciones y exenciones",
+              "resumen": "Autorizaciones escritas para apartarse de una especificación o requisito cuando no puede cumplirse en un momento dado.",
+              "pagina": "8-11"
+            }
+          ]
+        },
+        {
+          "id": "software-configuration-status-accounting",
+          "codigo": "8.4",
+          "nombre": "Software Configuration Status Accounting",
+          "nombre_es": "Registro del estado de la configuración del software",
+          "nombre_planilla": "Software Configuration Status Accounting",
+          "descripcion": "Registrar e informar la información necesaria para gestionar la configuración: elementos, líneas base y sus relaciones.",
+          "paginas": "8-11 a 8-12",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Software Configuration Status Information",
+              "nombre_es": "Información del estado de la configuración",
+              "resumen": "Diseñar y operar un sistema para capturar, verificar y gestionar la información de la configuración a lo largo del ciclo de vida.",
+              "pagina": "8-11"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Software Configuration Status Reporting",
+              "nombre_es": "Informes del estado de la configuración",
+              "resumen": "Entregar la información a los distintos actores del proyecto y la organización, mediante informes automáticos o a pedido.",
+              "pagina": "8-11"
+            }
+          ]
+        },
+        {
+          "id": "software-configuration-auditing",
+          "codigo": "8.5",
+          "nombre": "Software Configuration Auditing",
+          "nombre_es": "Auditoría de la configuración del software",
+          "nombre_planilla": "Software Configuration Auditing",
+          "descripcion": "Examen independiente de los productos de trabajo para evaluar su conformidad con especificaciones, estándares y acuerdos.",
+          "paginas": "8-12 a 8-13",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Software Functional Configuration Audit",
+              "nombre_es": "Auditoría funcional de la configuración",
+              "resumen": "Verifica que el elemento auditado sea consistente con sus especificaciones.",
+              "pagina": "8-12"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Software Physical Configuration Audit",
+              "nombre_es": "Auditoría física de la configuración",
+              "resumen": "Verifica que el diseño y la documentación sean consistentes con el producto construido.",
+              "pagina": "8-12"
+            },
+            {
+              "codigo": "5.3",
+              "nombre": "In-Process Audits of a Software Baseline",
+              "nombre_es": "Auditorías de una línea base durante el proceso",
+              "resumen": "Auditorías durante el desarrollo para revisar el estado de elementos específicos de la configuración.",
+              "pagina": "8-12"
+            }
+          ]
+        },
+        {
+          "id": "software-release-management-and-delivery",
+          "codigo": "8.6",
+          "nombre": "Software Release Management and Delivery",
+          "nombre_es": "Gestión de versiones y entrega del software",
+          "nombre_planilla": "Software Release Management and Delivery",
+          "descripcion": "Distribución del software y sus artefactos fuera del desarrollo, incluidas las versiones internas y las entregas a clientes.",
+          "paginas": "8-13 a 8-14",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Software Building",
+              "nombre_es": "Construcción del software",
+              "resumen": "Combinar las versiones correctas de los elementos de configuración en un paquete para entregarlo a un cliente o a otro equipo.",
+              "pagina": "8-13"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Software Release Management",
+              "nombre_es": "Gestión de versiones",
+              "resumen": "Identificar, empaquetar y entregar los elementos de un producto, como el ejecutable, la documentación y las notas de versión.",
+              "pagina": "8-13"
+            }
+          ]
+        },
+        {
+          "id": "software-configuration-management-tools",
+          "codigo": "8.7",
+          "nombre": "Software Configuration Management Tools",
+          "nombre_es": "Herramientas de gestión de la configuración",
+          "nombre_planilla": "Software Configuration Management Tools",
+          "descripcion": "Herramientas que apoyan la gestión de la configuración en distintos niveles, más efectivas cuando se integran con otros procesos y herramientas.",
+          "paginas": "8-14",
+          "temas": []
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "management",
+      "capitulo": 9,
+      "nombre": "Software Engineering Management\b",
+      "nombre_es": "Gestión de la ingeniería de software",
+      "nombre_planilla": "SOFTWARE ENG. MANAGEMENT",
+      "descripcion": "Actividades de planificación, estimación, medición, control, coordinación, liderazgo y gestión de riesgos de un proyecto de software, para que los productos y servicios se entreguen de forma eficiente y en beneficio de las partes interesadas. Integra la gestión de proyectos y la gestión de la medición.",
+      "pagina": "9-1",
+      "subareas": [
+        {
+          "id": "initiation-and-scope-definition",
+          "codigo": "9.1",
+          "nombre": "Initiation and Scope Definition",
+          "nombre_es": "Inicio y definición del alcance",
+          "nombre_planilla": "Initiation and Scope Definition",
+          "descripcion": "Revisar los requisitos y determinar la necesidad, el alcance, la factibilidad y la autorización de un proyecto de software.",
+          "paginas": "9-6 a 9-7",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Determination and Negotiation of Requirements",
+              "nombre_es": "Determinación y negociación de requisitos",
+              "resumen": "Revisar, negociar y acordar los requisitos del proyecto con las partes interesadas.",
+              "pagina": "9-6"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Feasibility Analysis",
+              "nombre_es": "Análisis de factibilidad",
+              "resumen": "Describir los objetivos del proyecto y evaluar alternativas según las restricciones de tecnología, recursos, finanzas y otros factores.",
+              "pagina": "9-6"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Process for the Review and Revision of Requirements",
+              "nombre_es": "Proceso de revisión y modificación de requisitos",
+              "resumen": "Acordar cómo se revisarán y modificarán los requisitos y el alcance, dado que el cambio es inevitable.",
+              "pagina": "9-7"
+            }
+          ]
+        },
+        {
+          "id": "software-project-planning",
+          "codigo": "9.2",
+          "nombre": "Software Project Planning",
+          "nombre_es": "Planificación del proyecto de software",
+          "nombre_planilla": "Software Project Planning",
+          "descripcion": "Elegir y adaptar un modelo de ciclo de vida según el alcance, los requisitos y los riesgos, y planificar entregables, estimaciones, recursos, riesgos y calidad.",
+          "paginas": "9-7 a 9-11",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Process Planning",
+              "nombre_es": "Planificación del proceso",
+              "resumen": "Elegir un modelo de ciclo de vida en el continuo entre predictivo y adaptativo, y adaptarlo al proyecto.",
+              "pagina": "9-8"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Determine Deliverables",
+              "nombre_es": "Determinar los entregables",
+              "resumen": "Identificar los productos de trabajo de cada actividad y evaluar oportunidades de reutilización.",
+              "pagina": "9-8"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Effort, Schedule, and Cost Estimation",
+              "nombre_es": "Estimación de esfuerzo, plazo y costo",
+              "resumen": "Estimar el esfuerzo, el calendario y el costo del proyecto, un proceso propenso a errores que conviene revisar periódicamente.",
+              "pagina": "9-8"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Resource Allocation",
+              "nombre_es": "Asignación de recursos",
+              "resumen": "Asignar equipos, instalaciones y personas a las tareas, por ejemplo con una matriz de responsabilidades.",
+              "pagina": "9-9"
+            },
+            {
+              "codigo": "2.5",
+              "nombre": "Risk Management",
+              "nombre_es": "Gestión de riesgos",
+              "resumen": "Identificar los factores de riesgo, analizar su probabilidad e impacto, priorizarlos y definir estrategias para enfrentarlos.",
+              "pagina": "9-9"
+            },
+            {
+              "codigo": "2.6",
+              "nombre": "Quality Management",
+              "nombre_es": "Gestión de la calidad",
+              "resumen": "Definir políticas, objetivos y responsabilidades de calidad para que el proyecto satisfaga las necesidades que lo originaron.",
+              "pagina": "9-9"
+            },
+            {
+              "codigo": "2.7",
+              "nombre": "Plan Management",
+              "nombre_es": "Gestión del plan",
+              "resumen": "Mantener y actualizar los planes del proyecto cuando se usan, aunque cada vez se enfatizan menos.",
+              "pagina": "9-10"
+            }
+          ]
+        },
+        {
+          "id": "software-project-execution",
+          "codigo": "9.3",
+          "nombre": "Software Project Execution",
+          "nombre_es": "Ejecución del proyecto de software",
+          "nombre_planilla": "Software Project Enactment",
+          "descripcion": "Implementar los planes y ejecutar los procesos definidos en ellos, con monitoreo, control e informes del avance.",
+          "paginas": "9-11 a 9-13",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Implementation of Plans",
+              "nombre_es": "Implementación de los planes",
+              "resumen": "Ejecutar las actividades según el plan del proyecto y sus planes de apoyo.",
+              "pagina": "9-11"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Software Acquisition and Supplier Contract Management",
+              "nombre_es": "Adquisición de software y gestión de contratos con proveedores",
+              "resumen": "Gestionar los contratos con clientes que adquieren los productos y con proveedores de productos o servicios.",
+              "pagina": "9-11"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Implementation of Measurement Process",
+              "nombre_es": "Implementación del proceso de medición",
+              "resumen": "Ejecutar la medición durante el proyecto para recolectar datos útiles.",
+              "pagina": "9-12"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Monitor Process",
+              "nombre_es": "Proceso de monitoreo",
+              "resumen": "Evaluar continuamente el cumplimiento del alcance y los planes, y los resultados de cada tarea.",
+              "pagina": "9-12"
+            },
+            {
+              "codigo": "3.5",
+              "nombre": "Control Process",
+              "nombre_es": "Proceso de control",
+              "resumen": "Tomar decisiones a partir del monitoreo, como acciones correctivas o cambios al plan.",
+              "pagina": "9-12"
+            },
+            {
+              "codigo": "3.6",
+              "nombre": "Reporting",
+              "nombre_es": "Informes",
+              "resumen": "Informar el avance en momentos acordados, dentro de la organización y a las partes interesadas externas.",
+              "pagina": "9-13"
+            }
+          ]
+        },
+        {
+          "id": "software-review-and-evaluation",
+          "codigo": "9.4",
+          "nombre": "Software Review and Evaluation",
+          "nombre_es": "Revisión y evaluación",
+          "nombre_planilla": "Review and Evaluation",
+          "descripcion": "Evaluar en momentos definidos el avance hacia los objetivos, la satisfacción de los requisitos y la efectividad del proceso, las personas y las herramientas.",
+          "paginas": "9-13",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Determining Satisfaction of Requirements",
+              "nombre_es": "Determinar la satisfacción de los requisitos",
+              "resumen": "Evaluar periódicamente el avance hacia la satisfacción de las partes interesadas, especialmente al cumplir hitos importantes.",
+              "pagina": "9-13"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Reviewing and Evaluating Performance",
+              "nombre_es": "Revisar y evaluar el desempeño",
+              "resumen": "Revisiones periódicas del desempeño del personal y de la efectividad de los métodos, herramientas y técnicas.",
+              "pagina": "9-13"
+            }
+          ]
+        },
+        {
+          "id": "closure",
+          "codigo": "9.5",
+          "nombre": "Closure",
+          "nombre_es": "Cierre",
+          "nombre_planilla": "Closure",
+          "descripcion": "Determinar que un proyecto, fase o iteración terminó y realizar las actividades de cierre, como archivo y retrospectiva.",
+          "paginas": "9-13 a 9-14",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Determining Closure",
+              "nombre_es": "Determinar el cierre",
+              "resumen": "Confirmar que se completaron las tareas y se cumplieron los criterios de término del proyecto, fase o iteración.",
+              "pagina": "9-13"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Closure Activities",
+              "nombre_es": "Actividades de cierre",
+              "resumen": "Archivar los materiales del proyecto, hacer una retrospectiva y registrar las lecciones aprendidas.",
+              "pagina": "9-14"
+            }
+          ]
+        },
+        {
+          "id": "software-engineering-measurement",
+          "codigo": "9.6",
+          "nombre": "Software Engineering Measurement",
+          "nombre_es": "Medición en ingeniería de software",
+          "nombre_planilla": null,
+          "descripcion": "Establecer, planificar, ejecutar y evaluar la medición, considerada uno de los pilares de la madurez organizacional.",
+          "paginas": "9-14 a 9-16",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Establish and Sustain Measurement Commitment",
+              "nombre_es": "Establecer y sostener el compromiso con la medición",
+              "resumen": "Definir requisitos de medición guiados por los objetivos de la organización y asignar recursos y responsabilidades.",
+              "pagina": "9-14"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Plan the Measurement Process",
+              "nombre_es": "Planificar el proceso de medición",
+              "resumen": "Caracterizar la unidad organizacional, identificar las necesidades de información y seleccionar las medidas y procedimientos.",
+              "pagina": "9-15"
+            },
+            {
+              "codigo": "6.3",
+              "nombre": "Perform the Measurement Process",
+              "nombre_es": "Ejecutar el proceso de medición",
+              "resumen": "Integrar la medición en los procesos de software, recolectar y analizar los datos y comunicar los resultados.",
+              "pagina": "9-15"
+            },
+            {
+              "codigo": "6.4",
+              "nombre": "Evaluate Measurement",
+              "nombre_es": "Evaluar la medición",
+              "resumen": "Evaluar los productos de información y el proceso de medición según criterios definidos para mejorarlos.",
+              "pagina": "9-16"
+            }
+          ]
+        },
+        {
+          "id": "software-engineering-management-tools",
+          "codigo": "9.7",
+          "nombre": "Software Engineering Management Tools",
+          "nombre_es": "Herramientas de gestión de la ingeniería de software",
+          "nombre_planilla": "Software Engineering Management Tools",
+          "descripcion": "Herramientas que dan visibilidad y control sobre los procesos de gestión, cada vez más integradas en suites.",
+          "paginas": "9-16",
+          "temas": []
+        }
+      ],
+      "observaciones": [
+        "La planilla tiene la subárea \"Software Engineering Management Fundamentals\", que no existe en SWEBOK v4.0a.",
+        "En la planilla la subárea 9.3 aparece como \"Software Project Enactment\".",
+        "En la planilla la subárea 9.4 aparece como \"Review and Evaluation\".",
+        "La subárea 9.6 \"Software Engineering Measurement\" no está en la planilla."
+      ]
+    },
+    {
+      "id": "process",
+      "capitulo": 10,
+      "nombre": "Software Engineering Process\b",
+      "nombre_es": "Proceso de ingeniería de software",
+      "nombre_planilla": "SOFTWARE ENG. PROCESS",
+      "descripcion": "Estudia el proceso de ingeniería de software desde sus conceptos, los ciclos de vida y la evaluación y mejora de procesos, un ámbito con muchos estándares.",
+      "pagina": "10-1",
+      "subareas": [
+        {
+          "id": "software-engineering-process-fundamentals",
+          "codigo": "10.1",
+          "nombre": "Software Engineering Process Fundamentals",
+          "nombre_es": "Fundamentos del proceso de ingeniería de software",
+          "nombre_planilla": "Software Engineering Process Fundamentals",
+          "descripcion": "Qué es un proceso de ingeniería de software: actividades y tareas que transforman entradas en salidas para construir y operar software.",
+          "paginas": "10-1 a 10-3",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Introduction",
+              "nombre_es": "Introducción",
+              "resumen": "Los procesos de ingeniería de software son las actividades que se realizan para construir y operar software.",
+              "pagina": "10-1"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Software Engineering Process Definition",
+              "nombre_es": "Definición de proceso de ingeniería de software",
+              "resumen": "Un proceso es un conjunto de actividades relacionadas que transforman entradas en salidas; una actividad agrupa tareas.",
+              "pagina": "10-3"
+            }
+          ]
+        },
+        {
+          "id": "life-cycles",
+          "codigo": "10.2",
+          "nombre": "Life Cycles",
+          "nombre_es": "Ciclos de vida",
+          "nombre_planilla": "Life Cycles",
+          "descripcion": "Definición, justificación, modelos, gestión y adaptación de los ciclos de vida del software.",
+          "paginas": "10-3 a 10-9",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Life Cycle Definition, Process Categories, and Terminology",
+              "nombre_es": "Definición de ciclo de vida, categorías de procesos y terminología",
+              "resumen": "Un ciclo de vida es la evolución de un sistema o producto desde su concepción hasta su retiro, y sus procesos se agrupan en categorías.",
+              "pagina": "10-3"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Rationale for Life Cycles",
+              "nombre_es": "Justificación de los ciclos de vida",
+              "resumen": "Crear, operar y retirar software requiere procesos, actividades y restricciones definidos, que el ciclo de vida organiza.",
+              "pagina": "10-4"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "The Concepts of Process Models and Life Cycle Models",
+              "nombre_es": "Modelos de proceso y modelos de ciclo de vida",
+              "resumen": "Diferencia entre modelos de proceso y modelos de ciclo de vida, y cómo se construye un ciclo de vida específico para un proyecto.",
+              "pagina": "10-5"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Some Paradigms for Development Life Cycle Models",
+              "nombre_es": "Paradigmas de modelos de ciclo de vida",
+              "resumen": "Enfoques para definir ciclos de vida según las necesidades del negocio y técnicas, como los predictivos, iterativos, incrementales y ágiles.",
+              "pagina": "10-5"
+            },
+            {
+              "codigo": "2.5",
+              "nombre": "Development Life Cycle Models and Their Engineering Dimension",
+              "nombre_es": "Modelos de ciclo de vida y su dimensión de ingeniería",
+              "resumen": "Modelos conocidos, como cascada, espiral, prototipos, incremental, ágil y DevOps.",
+              "pagina": "10-6"
+            },
+            {
+              "codigo": "2.6",
+              "nombre": "The Management of SLCPs",
+              "nombre_es": "Gestión de los procesos del ciclo de vida",
+              "resumen": "Etapas del ciclo de vida, como concepto, desarrollo, producción, uso, soporte y retiro, y su gestión.",
+              "pagina": "10-7"
+            },
+            {
+              "codigo": "2.7",
+              "nombre": "Software Engineering Process Management",
+              "nombre_es": "Gestión del proceso de ingeniería de software",
+              "resumen": "Dirección, control y coordinación del trabajo para desarrollar un producto o prestar un servicio, en distintos niveles de gestión.",
+              "pagina": "10-8"
+            },
+            {
+              "codigo": "2.8",
+              "nombre": "Software Life Cycle Adaptation",
+              "nombre_es": "Adaptación del ciclo de vida",
+              "resumen": "Ajustar el ciclo de vida a las características del sistema y a las necesidades de las partes interesadas.",
+              "pagina": "10-8"
+            },
+            {
+              "codigo": "2.9",
+              "nombre": "Practical Considerations",
+              "nombre_es": "Consideraciones prácticas",
+              "resumen": "Definir un ciclo de vida implica especificar procesos técnicos, organizacionales, de gestión técnica y de acuerdo.",
+              "pagina": "10-8"
+            },
+            {
+              "codigo": "2.10",
+              "nombre": "Software Process Infrastructure, Tools, Methods",
+              "nombre_es": "Infraestructura, herramientas y métodos de proceso",
+              "resumen": "Notaciones y herramientas para definir procesos, como diagramas de flujo de datos, IDEF0, redes de Petri, UML y BPMN.",
+              "pagina": "10-9"
+            },
+            {
+              "codigo": "2.11",
+              "nombre": "Software Engineering Process Monitoring and its Relationship with the Software Product",
+              "nombre_es": "Monitoreo del proceso y su relación con el producto",
+              "resumen": "Monitorear la ejecución del proceso, evaluar si cumple sus objetivos y su efecto en la calidad del producto.",
+              "pagina": "10-9"
+            }
+          ]
+        },
+        {
+          "id": "software-process-assessment-and-improvement",
+          "codigo": "10.3",
+          "nombre": "Software Process Assessment and Improvement",
+          "nombre_es": "Evaluación y mejora de procesos de software",
+          "nombre_planilla": "Software Process Assessment and Improvement",
+          "descripcion": "Métodos para evaluar y mejorar los procesos, desde el ciclo PDCA hasta los marcos de madurez y las retrospectivas ágiles.",
+          "paginas": "10-9 a 10-10",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Overview of Software Process Assessment and Improvement",
+              "nombre_es": "Panorama de la evaluación y mejora de procesos",
+              "resumen": "La idea de que todo proceso puede mejorarse, presente en el ciclo planificar-hacer-verificar-actuar (PDCA).",
+              "pagina": "10-9"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Goal-Question-Metric (GQM)",
+              "nombre_es": "Meta-Pregunta-Métrica (GQM)",
+              "resumen": "Enfoque que define metas medibles, aplica un cambio y evalúa su efecto para determinar si hubo mejora.",
+              "pagina": "10-10"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Framework-Based Methods",
+              "nombre_es": "Métodos basados en marcos",
+              "resumen": "Métodos que usan modelos de referencia de procesos y de evaluación, como CMMI e ISO/IEC 33000 (SPICE).",
+              "pagina": "10-10"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Process Assessment and Improvement in Agile",
+              "nombre_es": "Evaluación y mejora de procesos en ágil",
+              "resumen": "Retrospectivas al final de cada iteración para analizar qué funcionó, qué no y qué acciones tomar.",
+              "pagina": "10-10"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "models-and-methods",
+      "capitulo": 11,
+      "nombre": "Software Engineering Models and Methods\b",
+      "nombre_es": "Modelos y métodos de ingeniería de software",
+      "nombre_planilla": "SOFTWARE ENG. MODELS/METH.",
+      "descripcion": "Los modelos y métodos dan estructura a la ingeniería de software para hacerla sistemática y repetible. Los modelos ofrecen una notación y procedimientos para construir y analizar representaciones; los métodos, un enfoque sistemático para especificar, diseñar, construir, probar y verificar el software. El área trata los que abarcan varias fases del ciclo de vida.",
+      "pagina": "11-1",
+      "subareas": [
+        {
+          "id": "modeling",
+          "codigo": "11.1",
+          "nombre": "Modeling",
+          "nombre_es": "Modelado",
+          "nombre_planilla": "Modeling",
+          "descripcion": "Principios del modelado, propiedades y expresión de los modelos, su sintaxis, semántica y pragmática, y las precondiciones, poscondiciones e invariantes.",
+          "paginas": "11-1 a 11-4",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Modeling Principles",
+              "nombre_es": "Principios del modelado",
+              "resumen": "El modelado permite representar de forma organizada los aspectos importantes del software para tomar y comunicar decisiones, usando abstracción y distintas perspectivas.",
+              "pagina": "11-2"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Properties and Expression of Models",
+              "nombre_es": "Propiedades y expresión de los modelos",
+              "resumen": "Propiedades que caracterizan un modelo, como su completitud, consistencia y corrección, y cómo se expresan.",
+              "pagina": "11-3"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Syntax, Semantics, and Pragmatics",
+              "nombre_es": "Sintaxis, semántica y pragmática",
+              "resumen": "Un modelo es una abstracción incompleta, por lo que hay que entender su notación (sintaxis), su significado (semántica) y su uso en contexto (pragmática).",
+              "pagina": "11-3"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Preconditions, Postconditions, and Invariants",
+              "nombre_es": "Precondiciones, poscondiciones e invariantes",
+              "resumen": "Supuestos sobre el estado del software antes, durante y después de ejecutar una función o método, necesarios para su funcionamiento correcto.",
+              "pagina": "11-4"
+            }
+          ]
+        },
+        {
+          "id": "types-of-models",
+          "codigo": "11.2",
+          "nombre": "Types of Models",
+          "nombre_es": "Tipos de modelos",
+          "nombre_planilla": "Types of Models",
+          "descripcion": "Un modelo suele estar formado por submodelos, cada uno con un propósito, que pueden usar uno o varios lenguajes de modelado, como UML.",
+          "paginas": "11-4 a 11-5",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Structural Modeling",
+              "nombre_es": "Modelado estructural",
+              "resumen": "Representa la composición física o lógica del software a partir de sus componentes y define su límite con el entorno.",
+              "pagina": "11-5"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Behavioral Modeling",
+              "nombre_es": "Modelado de comportamiento",
+              "resumen": "Representa las funciones del software mediante máquinas de estados, modelos de flujo de control y modelos de flujo de datos.",
+              "pagina": "11-5"
+            }
+          ]
+        },
+        {
+          "id": "analysis-of-models",
+          "codigo": "11.3",
+          "nombre": "Analysis of Models",
+          "nombre_es": "Análisis de modelos",
+          "nombre_planilla": "Analysis of Models",
+          "descripcion": "Analizar los modelos para asegurar que sean lo bastante completos, consistentes y correctos para su propósito, y que permitan rastrear e interactuar sus elementos.",
+          "paginas": "11-5 a 11-7",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Analyzing for Completeness",
+              "nombre_es": "Análisis de completitud",
+              "resumen": "Grado en que todos los requisitos especificados están representados e implementados.",
+              "pagina": "11-6"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Analyzing for Consistency",
+              "nombre_es": "Análisis de consistencia",
+              "resumen": "Grado en que los modelos no contienen requisitos, restricciones o descripciones en conflicto, verificado a menudo con herramientas.",
+              "pagina": "11-6"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Analyzing for Correctness",
+              "nombre_es": "Análisis de corrección",
+              "resumen": "Grado en que un modelo cumple su especificación, está libre de defectos y satisface a las partes interesadas, incluida su corrección sintáctica y semántica.",
+              "pagina": "11-6"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Analyzing for Traceability",
+              "nombre_es": "Análisis de trazabilidad",
+              "resumen": "Rastrear las relaciones entre los muchos productos de trabajo del desarrollo, desde los requisitos hasta las pruebas.",
+              "pagina": "11-6"
+            },
+            {
+              "codigo": "3.5",
+              "nombre": "Analyzing for Interaction",
+              "nombre_es": "Análisis de interacción",
+              "resumen": "Examinar las comunicaciones y el flujo de control entre las entidades del modelo para cumplir una tarea o función.",
+              "pagina": "11-6"
+            }
+          ]
+        },
+        {
+          "id": "software-engineering-methods",
+          "codigo": "11.4",
+          "nombre": "Software Engineering Methods",
+          "nombre_es": "Métodos de ingeniería de software",
+          "nombre_planilla": "Software Engineering Methods",
+          "descripcion": "Enfoques organizados y sistemáticos para desarrollar software: heurísticos, formales, de prototipado y ágiles.",
+          "paginas": "11-7 a 11-9",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Heuristic Methods",
+              "nombre_es": "Métodos heurísticos",
+              "resumen": "Métodos basados en la experiencia, de uso extendido en la industria, como los estructurados, orientados a datos y orientados a objetos.",
+              "pagina": "11-7"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Formal Methods",
+              "nombre_es": "Métodos formales",
+              "resumen": "Métodos que usan notaciones y lenguajes con base matemática para especificar, desarrollar y verificar el software.",
+              "pagina": "11-8"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Prototyping Methods",
+              "nombre_es": "Métodos de prototipado",
+              "resumen": "Crear versiones incompletas o mínimas del software para probar funciones, obtener retroalimentación sobre requisitos o interfaces y explorar alternativas.",
+              "pagina": "11-9"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Agile Methods",
+              "nombre_es": "Métodos ágiles",
+              "resumen": "Métodos livianos surgidos en los años noventa como alternativa a los métodos pesados basados en planes, como Scrum, XP y Kanban.",
+              "pagina": "11-9"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "quality",
+      "capitulo": 12,
+      "nombre": "Software Quality\b",
+      "nombre_es": "Calidad del software",
+      "nombre_planilla": "SOFTWARE QUALITY",
+      "descripcion": "La calidad del software puede referirse a las características deseables de un producto, al grado en que un producto las tiene y a los procesos, herramientas y técnicas para lograrlas. Distintos autores la han definido como conformidad con los requisitos o como adecuación al uso.",
+      "pagina": "12-1",
+      "subareas": [
+        {
+          "id": "software-quality-fundamentals",
+          "codigo": "12.1",
+          "nombre": "Software Quality Fundamentals",
+          "nombre_es": "Fundamentos de la calidad del software",
+          "nombre_planilla": "Software Quality Fundamentals",
+          "descripcion": "Definir y comunicar formalmente qué es calidad para todas las partes interesadas, y los desafíos para asegurarla: cultura, costos, estándares y niveles de integridad.",
+          "paginas": "12-3 a 12-6",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Software Engineering Culture and Ethics",
+              "nombre_es": "Cultura y ética en ingeniería de software",
+              "resumen": "La cultura de la organización y la ética profesional influyen en cómo los ingenieros afectan la calidad del software.",
+              "pagina": "12-3"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Value and Costs of Quality",
+              "nombre_es": "Valor y costos de la calidad",
+              "resumen": "Comparar el costo de las actividades de calidad con el costo de no realizarlas, por ejemplo el de corregir fallas después de la entrega.",
+              "pagina": "12-4"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Standards, Models, and Certifications",
+              "nombre_es": "Estándares, modelos y certificaciones",
+              "resumen": "El uso de estándares como ISO/IEC/IEEE 12207, modelos de calidad y certificaciones mejora la calidad del software.",
+              "pagina": "12-4"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Software Dependability and Integrity Levels",
+              "nombre_es": "Confiabilidad del software y niveles de integridad",
+              "resumen": "En sistemas críticos, donde una falla puede dañar a personas o al entorno, se asignan niveles de integridad que exigen métodos más rigurosos.",
+              "pagina": "12-5"
+            }
+          ]
+        },
+        {
+          "id": "software-quality-management-process",
+          "codigo": "12.2",
+          "nombre": "Software Quality Management Process",
+          "nombre_es": "Proceso de gestión de la calidad del software",
+          "nombre_planilla": "Software Quality Management Process",
+          "descripcion": "Actividades coordinadas para dirigir y controlar una organización respecto de la calidad: mejorarla, planificarla, evaluarla y tomar acciones correctivas y preventivas.",
+          "paginas": "12-6 a 12-9",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Software Quality Improvement",
+              "nombre_es": "Mejora de la calidad del software",
+              "resumen": "Enfoques de mejora como la mejora de procesos de software, Six Sigma, Lean y Kaizen.",
+              "pagina": "12-7"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Plan Quality Management",
+              "nombre_es": "Planificar la gestión de la calidad",
+              "resumen": "Definir el proceso de calidad, los estándares y modelos que se usarán, las metas de calidad, el esfuerzo y las actividades de calidad.",
+              "pagina": "12-7"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Evaluate Quality Management",
+              "nombre_es": "Evaluar la gestión de la calidad",
+              "resumen": "Evaluar el sistema de gestión de la calidad, por ejemplo con modelos de evaluación de capacidad de procesos.",
+              "pagina": "12-8"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Perform Corrective and Preventive Actions",
+              "nombre_es": "Acciones correctivas y preventivas",
+              "resumen": "Documentar y aplicar acciones cuando no se cumplen los objetivos de calidad, para evitar que los problemas se repitan.",
+              "pagina": "12-9"
+            }
+          ]
+        },
+        {
+          "id": "software-quality-assurance-process",
+          "codigo": "12.3",
+          "nombre": "Software Quality Assurance Process",
+          "nombre_es": "Proceso de aseguramiento de la calidad del software",
+          "nombre_planilla": "Software Quality Assurance Process",
+          "descripcion": "Actividades que definen y evalúan si los procesos de software son adecuados y producen productos de calidad: preparación, aseguramiento del proceso y del producto, verificación, validación y pruebas.",
+          "paginas": "12-9 a 12-14",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Prepare for Quality Assurance",
+              "nombre_es": "Preparar el aseguramiento de la calidad",
+              "resumen": "Definir el aseguramiento de la calidad (SQA) y planificar sus actividades, recursos y responsabilidades.",
+              "pagina": "12-9"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Perform Process Assurance",
+              "nombre_es": "Aseguramiento del proceso",
+              "resumen": "Evaluar que los procesos de software sean adecuados y se cumplan, ya que su calidad afecta directamente la del producto.",
+              "pagina": "12-10"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Perform Product Assurance",
+              "nombre_es": "Aseguramiento del producto",
+              "resumen": "Evaluar que el producto cumpla sus requisitos funcionales y de calidad, a partir del propósito real del software.",
+              "pagina": "12-11"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "V&V and Testing",
+              "nombre_es": "Verificación, validación y pruebas",
+              "resumen": "La verificación comprueba que el producto se construye correctamente según las especificaciones, y la validación, que se construye el producto correcto para su uso.",
+              "pagina": "12-12"
+            }
+          ]
+        },
+        {
+          "id": "software-quality-tools",
+          "codigo": "12.4",
+          "nombre": "Software Quality Tools",
+          "nombre_es": "Herramientas de calidad del software",
+          "nombre_planilla": "Software Quality Tools",
+          "descripcion": "Desde formularios y listas de verificación hasta herramientas automatizadas que apoyan la mejora de la calidad.",
+          "paginas": "12-14",
+          "temas": []
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "security",
+      "capitulo": 13,
+      "nombre": "Software Security\b",
+      "nombre_es": "Seguridad del software",
+      "nombre_planilla": "SOFTWARE SECURITY",
+      "descripcion": "La seguridad se ha vuelto un tema central por el mal uso y la creciente actividad maliciosa contra los sistemas. El desarrollo seguro incorpora la seguridad siguiendo reglas y prácticas establecidas, y el mantenimiento seguro evita introducir problemas y gestiona las vulnerabilidades durante el ciclo de vida, incluidas las de componentes de terceros.",
+      "pagina": "13-1",
+      "subareas": [
+        {
+          "id": "software-security-fundamentals",
+          "codigo": "13.1",
+          "nombre": "Software Security Fundamentals",
+          "nombre_es": "Fundamentos de la seguridad del software",
+          "nombre_planilla": "Software Security Fundamentals",
+          "descripcion": "Es mejor diseñar la seguridad desde el inicio que corregirla después, considerando cada etapa del ciclo de vida. Incluye los conceptos de seguridad del software, seguridad de la información y ciberseguridad.",
+          "paginas": "13-1 a 13-2",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Software Security",
+              "nombre_es": "Seguridad del software",
+              "resumen": "Característica de calidad que indica el grado en que un producto protege la información y los datos, dando acceso según los niveles de autorización.",
+              "pagina": "13-1"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Information Security",
+              "nombre_es": "Seguridad de la información",
+              "resumen": "Preservar la confidencialidad, la integridad y la disponibilidad de la información, además de la autenticidad, la trazabilidad y el no repudio.",
+              "pagina": "13-1"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Cybersecurity",
+              "nombre_es": "Ciberseguridad",
+              "resumen": "Proteger a personas, organizaciones y naciones de los riesgos del ciberespacio, como la ingeniería social, el hacking y el software malicioso.",
+              "pagina": "13-2"
+            }
+          ]
+        },
+        {
+          "id": "security-management-and-organization",
+          "codigo": "13.2",
+          "nombre": "Security Management and Organization",
+          "nombre_es": "Gestión y organización de la seguridad",
+          "nombre_planilla": "Security Management and Organization",
+          "descripcion": "La gobernanza y la gestión de la seguridad son más efectivas cuando son sistemáticas y forman parte de la cultura de la organización.",
+          "paginas": "13-2 a 13-3",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Capability Maturity Model",
+              "nombre_es": "Modelo de madurez de capacidades",
+              "resumen": "Modelos de madurez para la ingeniería de seguridad, que orientan a las organizaciones en la aplicación de prácticas de seguridad.",
+              "pagina": "13-2"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Information Security Management System",
+              "nombre_es": "Sistema de gestión de la seguridad de la información",
+              "resumen": "Requisitos para establecer, mantener y mejorar un sistema de gestión de la seguridad de la información según la norma ISO/IEC 27001.",
+              "pagina": "13-2"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Agile Practice for Software Security",
+              "nombre_es": "Práctica ágil para la seguridad del software",
+              "resumen": "Integrar prácticas de seguridad en equipos ágiles, gestionando los riesgos de forma incremental.",
+              "pagina": "13-3"
+            }
+          ]
+        },
+        {
+          "id": "software-security-engineering-and-processes",
+          "codigo": "13.3",
+          "nombre": "Software Security Engineering and Processes",
+          "nombre_es": "Ingeniería y procesos de seguridad del software",
+          "nombre_planilla": "Software Security Engineering and Process",
+          "descripcion": "Incorporar la seguridad en el proceso de desarrollo, mediante ciclos de vida de desarrollo seguro y criterios de evaluación de seguridad.",
+          "paginas": "13-3",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Security Engineering and Secure Development Life Cycle (SDLC)",
+              "nombre_es": "Ingeniería de seguridad y ciclo de vida de desarrollo seguro",
+              "resumen": "El software es tan seguro como su proceso de desarrollo, por lo que la seguridad debe incorporarse en todas sus etapas.",
+              "pagina": "13-3"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Common Criteria for Information Technology Security Evaluation",
+              "nombre_es": "Criterios Comunes para la evaluación de seguridad de TI",
+              "resumen": "Estándar para evaluar la funcionalidad de seguridad de los productos de TI y las medidas de aseguramiento aplicadas.",
+              "pagina": "13-3"
+            }
+          ]
+        },
+        {
+          "id": "security-engineering-for-software-systems",
+          "codigo": "13.4",
+          "nombre": "Security Engineering for Software Systems",
+          "nombre_es": "Ingeniería de seguridad para sistemas de software",
+          "nombre_planilla": "Security Engineering for Software Systems",
+          "descripcion": "Aplicar la seguridad en cada actividad: requisitos, diseño, patrones, construcción, pruebas y gestión de vulnerabilidades.",
+          "paginas": "13-3 a 13-5",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Security Requirements",
+              "nombre_es": "Requisitos de seguridad",
+              "resumen": "Elicitar, especificar y priorizar requisitos de seguridad considerando amenazas, casos de mal uso y evaluaciones de riesgo.",
+              "pagina": "13-3"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Security Design",
+              "nombre_es": "Diseño de seguridad",
+              "resumen": "Cómo prevenir el acceso no autorizado a la información y cómo tolerar ataques limitando el daño y manteniendo el servicio.",
+              "pagina": "13-4"
+            },
+            {
+              "codigo": "4.3",
+              "nombre": "Security Patterns",
+              "nombre_es": "Patrones de seguridad",
+              "resumen": "Soluciones probadas para problemas de seguridad recurrentes en un contexto dado.",
+              "pagina": "13-4"
+            },
+            {
+              "codigo": "4.4",
+              "nombre": "Construction for Security",
+              "nombre_es": "Construcción para la seguridad",
+              "resumen": "Cómo escribir código que aborde la seguridad, por ejemplo validando entradas, aplicando el mínimo privilegio y usando estándares de codificación segura.",
+              "pagina": "13-4"
+            },
+            {
+              "codigo": "4.5",
+              "nombre": "Security Testing",
+              "nombre_es": "Pruebas de seguridad",
+              "resumen": "Verificar que el software cumple sus requisitos de seguridad y no contiene vulnerabilidades conocidas.",
+              "pagina": "13-5"
+            },
+            {
+              "codigo": "4.6",
+              "nombre": "Vulnerability Management",
+              "nombre_es": "Gestión de vulnerabilidades",
+              "resumen": "Reducir y gestionar los defectos de seguridad, apoyándose en bases de datos como CVE y CWE.",
+              "pagina": "13-5"
+            }
+          ]
+        },
+        {
+          "id": "software-security-tools",
+          "codigo": "13.5",
+          "nombre": "Software Security Tools",
+          "nombre_es": "Herramientas de seguridad del software",
+          "nombre_planilla": "Software Security Tools",
+          "descripcion": "Herramientas para detectar vulnerabilidades y realizar pruebas de penetración.",
+          "paginas": "13-5 a 13-6",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Security Vulnerability Checking Tools",
+              "nombre_es": "Herramientas de detección de vulnerabilidades",
+              "resumen": "Analizadores de código fuente y de binarios que identifican posibles vulnerabilidades, como fallas de inyección o desbordamientos.",
+              "pagina": "13-5"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Penetration Testing Tools",
+              "nombre_es": "Herramientas de pruebas de penetración",
+              "resumen": "Realizan ataques controlados al sistema en operación para descubrir vulnerabilidades, por ejemplo mediante fuzzing.",
+              "pagina": "13-6"
+            }
+          ]
+        },
+        {
+          "id": "domain-specific-software-security",
+          "codigo": "13.6",
+          "nombre": "Domain-Specific Software Security",
+          "nombre_es": "Seguridad del software en dominios específicos",
+          "nombre_planilla": "Domain Specific Software Security",
+          "descripcion": "Problemas de seguridad propios de contenedores y la nube, IoT y aplicaciones basadas en aprendizaje automático.",
+          "paginas": "13-6",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Security for Container and Cloud",
+              "nombre_es": "Seguridad en contenedores y la nube",
+              "resumen": "Riesgos de seguridad de la infraestructura y los servicios en la nube, como los recursos olvidados y expuestos.",
+              "pagina": "13-6"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Security for IoT Software",
+              "nombre_es": "Seguridad en software IoT",
+              "resumen": "Riesgos de los dispositivos interconectados del internet de las cosas y de los sistemas a los que se conectan.",
+              "pagina": "13-6"
+            },
+            {
+              "codigo": "6.3",
+              "nombre": "Security for Machine Learning-Based Application",
+              "nombre_es": "Seguridad en aplicaciones de aprendizaje automático",
+              "resumen": "Ataques específicos a modelos de aprendizaje automático, como el envenenamiento de datos de entrenamiento y la evasión.",
+              "pagina": "13-6"
+            }
+          ]
+        }
+      ],
+      "observaciones": [
+        "En la planilla la subárea 13.3 aparece como \"Software Security Engineering and Process\".",
+        "En la planilla la subárea 13.6 aparece como \"Domain Specific Software Security\"."
+      ]
+    },
+    {
+      "id": "professional-practice",
+      "capitulo": 14,
+      "nombre": "Software Engineering Professional Practice\b",
+      "nombre_es": "Práctica profesional de la ingeniería de software",
+      "nombre_planilla": "PROFESSIONAL PRACTICE",
+      "descripcion": "Conocimientos, habilidades y actitudes que los ingenieros de software necesitan para ejercer de forma profesional, responsable y ética, dado que la calidad del software puede afectar profundamente el bienestar de las personas y la sociedad.",
+      "pagina": "14-1",
+      "subareas": [
+        {
+          "id": "professionalism",
+          "codigo": "14.1",
+          "nombre": "Professionalism",
+          "nombre_es": "Profesionalismo",
+          "nombre_planilla": "Professionalism",
+          "descripcion": "Adherir a un código de ética y conducta profesional y a los estándares y prácticas de la comunidad profesional, junto con aspectos de acreditación, contratos, legalidad y documentación.",
+          "paginas": "14-2 a 14-9",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Accreditation, Certification and Qualification, and Licensing",
+              "nombre_es": "Acreditación, certificación, calificación y licencias",
+              "resumen": "Mecanismos que reconocen la competencia de programas, organizaciones y personas para ejercer la ingeniería de software.",
+              "pagina": "14-2"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Codes of Ethics and Professional Conduct",
+              "nombre_es": "Códigos de ética y de conducta profesional",
+              "resumen": "Describen los valores y el comportamiento que deben guiar la práctica y las decisiones de un ingeniero.",
+              "pagina": "14-3"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Nature and Role of Professional Societies",
+              "nombre_es": "Naturaleza y papel de las sociedades profesionales",
+              "resumen": "Sociedades de profesionales y académicos que definen, impulsan y regulan la profesión, y establecen estándares y códigos de ética.",
+              "pagina": "14-4"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Nature and Role of Software Engineering Standards",
+              "nombre_es": "Naturaleza y papel de los estándares de ingeniería de software",
+              "resumen": "Estándares que orientan la práctica y los procesos de desarrollo, mantenimiento y soporte, y establecen un conocimiento común.",
+              "pagina": "14-4"
+            },
+            {
+              "codigo": "1.5",
+              "nombre": "Economic Impact of Software",
+              "nombre_es": "Impacto económico del software",
+              "resumen": "El software tiene efectos económicos a nivel individual, empresarial y social.",
+              "pagina": "14-5"
+            },
+            {
+              "codigo": "1.6",
+              "nombre": "Employment Contracts",
+              "nombre_es": "Contratos de trabajo",
+              "resumen": "Distintas relaciones entre ingeniero y cliente, como proveedor, consultoría o contratación directa, y lo que deben especificar los contratos.",
+              "pagina": "14-5"
+            },
+            {
+              "codigo": "1.7",
+              "nombre": "Legal Issues",
+              "nombre_es": "Aspectos legales",
+              "resumen": "Estándares, marcas, patentes, derechos de autor, secretos comerciales, responsabilidad profesional, cumplimiento comercial, cibercrimen y privacidad de datos.",
+              "pagina": "14-6"
+            },
+            {
+              "codigo": "1.8",
+              "nombre": "Documentation",
+              "nombre_es": "Documentación",
+              "resumen": "Responsabilidad de cada ingeniero de entregar documentación clara, completa y precisa según las necesidades de las partes interesadas.",
+              "pagina": "14-8"
+            },
+            {
+              "codigo": "1.9",
+              "nombre": "Trade-Off Analysis",
+              "nombre_es": "Análisis de alternativas",
+              "resumen": "Elegir entre soluciones alternativas evaluando sus riesgos, costos y beneficios junto con las partes interesadas.",
+              "pagina": "14-9"
+            }
+          ]
+        },
+        {
+          "id": "group-dynamics-and-psychology",
+          "codigo": "14.2",
+          "nombre": "Group Dynamics and Psychology",
+          "nombre_es": "Dinámica de grupos y psicología",
+          "nombre_planilla": "Group Dynamics and Psychology",
+          "descripcion": "El trabajo de ingeniería suele hacerse en equipo, por lo que conocer la dinámica de grupos y la psicología ayuda a interactuar con clientes, colegas, proveedores y subordinados.",
+          "paginas": "14-9 a 14-11",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Dynamics of Working in Teams/Groups",
+              "nombre_es": "Dinámica del trabajo en equipos",
+              "resumen": "Trabajar con otros dentro del equipo y con clientes, reguladores y otras partes interesadas, y las características de los equipos de buen desempeño.",
+              "pagina": "14-9"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Individual Cognition",
+              "nombre_es": "Cognición individual",
+              "resumen": "Los límites y procesos de la cognición individual afectan la resolución de problemas en ingeniería de software.",
+              "pagina": "14-10"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Dealing with Problem Complexity",
+              "nombre_es": "Manejo de la complejidad de los problemas",
+              "resumen": "Abordar problemas demasiado complejos para una persona mediante trabajo en equipo y descomposición del problema.",
+              "pagina": "14-10"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Interacting with Stakeholders",
+              "nombre_es": "Interacción con las partes interesadas",
+              "resumen": "Mantener interacciones positivas con las partes interesadas, que deben aportar apoyo, información y retroalimentación en todo el ciclo de vida.",
+              "pagina": "14-10"
+            },
+            {
+              "codigo": "2.5",
+              "nombre": "Dealing with Uncertainty and Ambiguity",
+              "nombre_es": "Manejo de la incertidumbre y la ambigüedad",
+              "resumen": "Reducir o eliminar la falta de claridad que dificulta el trabajo, por ejemplo investigando y consultando a las partes interesadas.",
+              "pagina": "14-11"
+            },
+            {
+              "codigo": "2.6",
+              "nombre": "Dealing with Equity, Diversity, and Inclusivity",
+              "nombre_es": "Equidad, diversidad e inclusión",
+              "resumen": "El entorno de equidad, diversidad e inclusión afecta la dinámica de los grupos, en especial en equipos distribuidos o interculturales.",
+              "pagina": "14-11"
+            }
+          ]
+        },
+        {
+          "id": "communication-skills",
+          "codigo": "14.3",
+          "nombre": "Communication Skills",
+          "nombre_es": "Habilidades de comunicación",
+          "nombre_planilla": "Communication Skills",
+          "descripcion": "Comunicarse bien de forma oral y escrita, y leer y comprender, para cumplir los requisitos y plazos y resolver problemas.",
+          "paginas": "14-11 a 14-12",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Reading, Understanding, and Summarizing",
+              "nombre_es": "Leer, comprender y resumir",
+              "resumen": "Leer y comprender material técnico, como libros, manuales, artículos y código fuente, y resumirlo.",
+              "pagina": "14-12"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Writing",
+              "nombre_es": "Escritura",
+              "resumen": "Producir documentos escritos, como código, planes, documentos de requisitos y diseño, manuales y reportes técnicos.",
+              "pagina": "14-12"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Team and Group Communication",
+              "nombre_es": "Comunicación en equipos y grupos",
+              "resumen": "Comunicación efectiva entre los miembros del equipo para consultar, decidir y planificar, que se vuelve más difícil a medida que el equipo crece.",
+              "pagina": "14-12"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Presentation Skills",
+              "nombre_es": "Habilidades de presentación",
+              "resumen": "Presentar información a clientes y colegas durante el ciclo de vida, por ejemplo en revisiones de requisitos o de diseño.",
+              "pagina": "14-12"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    },
+    {
+      "id": "economics",
+      "capitulo": 15,
+      "nombre": "Software Engineering Economics\b",
+      "nombre_es": "Economía de la ingeniería de software",
+      "nombre_planilla": "SOFTWARE ENG. ECONOMICS",
+      "descripcion": "Ayuda a los ingenieros a tomar decisiones que respondan a demandas como mayor productividad, menos retrabajo, menor tiempo de desarrollo y alineación con los objetivos de la organización. La economía es la ciencia de la elección, y la economía de la ingeniería es su rama aplicada.",
+      "pagina": "15-1",
+      "subareas": [
+        {
+          "id": "software-engineering-economics-fundamentals",
+          "codigo": "15.1",
+          "nombre": "Software Engineering Economics Fundamentals",
+          "nombre_es": "Fundamentos de la economía de la ingeniería de software",
+          "nombre_planilla": "Software Engineering Economics Fundamentals",
+          "descripcion": "Conceptos básicos para evaluar decisiones: propuestas, flujo de caja, valor del dinero en el tiempo, equivalencia, bases de comparación, alternativas, activos intangibles y modelo de negocio.",
+          "paginas": "15-3 a 15-5",
+          "temas": [
+            {
+              "codigo": "1.1",
+              "nombre": "Proposals",
+              "nombre_es": "Propuestas",
+              "resumen": "Una propuesta es un curso de acción que se considera, como realizar un proyecto, mejorar un componente o volver a desarrollarlo.",
+              "pagina": "15-3"
+            },
+            {
+              "codigo": "1.2",
+              "nombre": "Cash Flow",
+              "nombre_es": "Flujo de caja",
+              "resumen": "Dinero que entra o sale de la organización en un momento dado, que describe la perspectiva financiera de una propuesta.",
+              "pagina": "15-3"
+            },
+            {
+              "codigo": "1.3",
+              "nombre": "Time-Value of Money",
+              "nombre_es": "Valor del dinero en el tiempo",
+              "resumen": "El valor de una cantidad de dinero cambia con el tiempo, por lo que no vale lo mismo hoy que en el futuro.",
+              "pagina": "15-3"
+            },
+            {
+              "codigo": "1.4",
+              "nombre": "Equivalence",
+              "nombre_es": "Equivalencia",
+              "resumen": "Dos flujos de caja son equivalentes solo si representan el mismo valor en el mismo momento.",
+              "pagina": "15-4"
+            },
+            {
+              "codigo": "1.5",
+              "nombre": "Bases for Comparison",
+              "nombre_es": "Bases de comparación",
+              "resumen": "Marcos comunes para comparar propuestas, como el valor presente, el valor futuro, el equivalente anual y la tasa interna de retorno.",
+              "pagina": "15-4"
+            },
+            {
+              "codigo": "1.6",
+              "nombre": "Alternatives",
+              "nombre_es": "Alternativas",
+              "resumen": "Relaciones entre propuestas, por ejemplo cuando una depende de otra o se excluyen entre sí, que determinan las alternativas a considerar.",
+              "pagina": "15-4"
+            },
+            {
+              "codigo": "1.7",
+              "nombre": "Intangible Assets",
+              "nombre_es": "Activos intangibles",
+              "resumen": "Conocimiento no visible de una organización que afecta su desempeño financiero.",
+              "pagina": "15-4"
+            },
+            {
+              "codigo": "1.8",
+              "nombre": "Business Model",
+              "nombre_es": "Modelo de negocio",
+              "resumen": "Responde quién es el cliente, qué valora, cómo se gana dinero y cuál es la lógica económica para entregar valor.",
+              "pagina": "15-5"
+            }
+          ]
+        },
+        {
+          "id": "the-engineering-decision-making-process",
+          "codigo": "15.2",
+          "nombre": "The Engineering Decision-Making Process",
+          "nombre_es": "Proceso de toma de decisiones en ingeniería",
+          "nombre_planilla": "The Engineering Decision-Making Process",
+          "descripcion": "Pasos para tomar una decisión: entender el problema real, identificar soluciones factibles, definir criterios, evaluar las alternativas, elegir y monitorear el resultado.",
+          "paginas": "15-5 a 15-7",
+          "temas": [
+            {
+              "codigo": "2.1",
+              "nombre": "Process Overview",
+              "nombre_es": "Panorama del proceso",
+              "resumen": "El proceso de decisión se presenta en pasos secuenciales, aunque en la práctica puede ser iterativo; lo importante es no omitir pasos.",
+              "pagina": "15-5"
+            },
+            {
+              "codigo": "2.2",
+              "nombre": "Understand the Real Problem",
+              "nombre_es": "Entender el problema real",
+              "resumen": "Comprender a fondo el problema, por ejemplo con la técnica de los \"5 por qué\" y considerando su contexto.",
+              "pagina": "15-5"
+            },
+            {
+              "codigo": "2.3",
+              "nombre": "Identify All Reasonable Technically Feasible Solutions",
+              "nombre_es": "Identificar todas las soluciones técnicamente factibles",
+              "resumen": "Reunir todas las soluciones razonables, porque la mejor solo puede elegirse si está entre las consideradas.",
+              "pagina": "15-6"
+            },
+            {
+              "codigo": "2.4",
+              "nombre": "Define the Selection Criteria",
+              "nombre_es": "Definir los criterios de selección",
+              "resumen": "Definir los criterios de decisión, que casi siempre incluyen el financiero y pueden incluir otros.",
+              "pagina": "15-6"
+            },
+            {
+              "codigo": "2.5",
+              "nombre": "Evaluate Each Alternative Against the Selection Criteria",
+              "nombre_es": "Evaluar cada alternativa según los criterios",
+              "resumen": "Evaluar cada alternativa con cada criterio, usando la misma base de comparación.",
+              "pagina": "15-6"
+            },
+            {
+              "codigo": "2.6",
+              "nombre": "Select the Preferred Alternative",
+              "nombre_es": "Elegir la alternativa preferida",
+              "resumen": "Elegir la alternativa con mejor resultado, combinando criterios cuando hay más de uno.",
+              "pagina": "15-6"
+            },
+            {
+              "codigo": "2.7",
+              "nombre": "Monitor the Performance of the Selected Alternative",
+              "nombre_es": "Monitorear el desempeño de la alternativa elegida",
+              "resumen": "Comparar las estimaciones con los resultados reales para mejorar las estimaciones y decisiones futuras.",
+              "pagina": "15-7"
+            }
+          ]
+        },
+        {
+          "id": "for-profit-decision-making",
+          "codigo": "15.3",
+          "nombre": "For-Profit Decision-Making",
+          "nombre_es": "Toma de decisiones con fines de lucro",
+          "nombre_planilla": "For-Profit Decision-Making",
+          "descripcion": "Técnicas para identificar la alternativa financieramente mejor cuando el objetivo de la organización es el lucro.",
+          "paginas": "15-7 a 15-9",
+          "temas": [
+            {
+              "codigo": "3.1",
+              "nombre": "Minimum Acceptable Rate of Return",
+              "nombre_es": "Tasa mínima aceptable de retorno",
+              "resumen": "La tasa de retorno más baja que la organización consideraría una buena inversión.",
+              "pagina": "15-7"
+            },
+            {
+              "codigo": "3.2",
+              "nombre": "Economic Life",
+              "nombre_es": "Vida económica",
+              "resumen": "Período durante el cual una alternativa genera beneficios y mantiene comprometido el dinero invertido.",
+              "pagina": "15-7"
+            },
+            {
+              "codigo": "3.3",
+              "nombre": "Planning Horizon",
+              "nombre_es": "Horizonte de planificación",
+              "resumen": "Período común que permite comparar propuestas con distinta duración.",
+              "pagina": "15-8"
+            },
+            {
+              "codigo": "3.4",
+              "nombre": "Replacement Decisions",
+              "nombre_es": "Decisiones de reemplazo",
+              "resumen": "Decidir si mantener un activo existente o reemplazarlo, por ejemplo mantener software heredado o volver a desarrollarlo.",
+              "pagina": "15-8"
+            },
+            {
+              "codigo": "3.5",
+              "nombre": "Retirement Decisions",
+              "nombre_es": "Decisiones de retiro",
+              "resumen": "Decidir si abandonar una actividad, como dejar de vender un producto de software.",
+              "pagina": "15-9"
+            },
+            {
+              "codigo": "3.6",
+              "nombre": "Advanced For-Profit Decision Considerations",
+              "nombre_es": "Consideraciones avanzadas",
+              "resumen": "Factores adicionales cuando una decisión equivocada tiene alto costo, como la inflación, la depreciación, los impuestos y el riesgo.",
+              "pagina": "15-9"
+            }
+          ]
+        },
+        {
+          "id": "nonprofit-decision-making",
+          "codigo": "15.4",
+          "nombre": "Nonprofit Decision-Making",
+          "nombre_es": "Toma de decisiones sin fines de lucro",
+          "nombre_planilla": "Nonprofit Decision-Making",
+          "descripcion": "Técnicas para organizaciones cuyo objetivo no es el lucro, como el gobierno: análisis de beneficio-costo y de costo-efectividad.",
+          "paginas": "15-9",
+          "temas": [
+            {
+              "codigo": "4.1",
+              "nombre": "Benefit-Cost Analysis",
+              "nombre_es": "Análisis de beneficio-costo",
+              "resumen": "Divide los beneficios de una propuesta por sus costos; una razón menor que 1 indica que cuesta más de lo que aporta.",
+              "pagina": "15-9"
+            },
+            {
+              "codigo": "4.2",
+              "nombre": "Cost-Effectiveness Analysis",
+              "nombre_es": "Análisis de costo-efectividad",
+              "resumen": "Maximiza el beneficio con un costo fijo o minimiza el costo para lograr un beneficio fijo.",
+              "pagina": "15-9"
+            }
+          ]
+        },
+        {
+          "id": "present-economy-decision-making",
+          "codigo": "15.5",
+          "nombre": "Present Economy Decision-Making",
+          "nombre_es": "Toma de decisiones de economía presente",
+          "nombre_planilla": "Present Economy Decision-Making",
+          "descripcion": "Decisiones que no consideran el valor del dinero en el tiempo: análisis de punto de equilibrio y de optimización.",
+          "paginas": "15-9 a 15-10",
+          "temas": [
+            {
+              "codigo": "5.1",
+              "nombre": "Break-Even Analysis",
+              "nombre_es": "Análisis de punto de equilibrio",
+              "resumen": "Identifica el punto en que los costos de dos propuestas se igualan para saber cuál conviene a cada lado de ese punto.",
+              "pagina": "15-9"
+            },
+            {
+              "codigo": "5.2",
+              "nombre": "Optimization Analysis",
+              "nombre_es": "Análisis de optimización",
+              "resumen": "Busca el punto de menor costo total, por ejemplo en el equilibrio entre tiempo de ejecución y memoria.",
+              "pagina": "15-9"
+            }
+          ]
+        },
+        {
+          "id": "multiple-attribute-decision-making",
+          "codigo": "15.6",
+          "nombre": "Multiple-Attribute Decision-Making",
+          "nombre_es": "Toma de decisiones con múltiples atributos",
+          "nombre_planilla": "Multiple-Attribute Decision-Making",
+          "descripcion": "Técnicas para decidir cuando hay varios criterios además del dinero.",
+          "paginas": "15-10",
+          "temas": [
+            {
+              "codigo": "6.1",
+              "nombre": "Compensatory Techniques",
+              "nombre_es": "Técnicas compensatorias",
+              "resumen": "Reúnen todos los criterios en una sola medida, de modo que un puntaje bajo en un criterio puede compensarse con uno alto en otro.",
+              "pagina": "15-10"
+            },
+            {
+              "codigo": "6.2",
+              "nombre": "Non-Compensatory Techniques",
+              "nombre_es": "Técnicas no compensatorias",
+              "resumen": "Tratan cada criterio por separado, sin permitir compensaciones, como la dominancia, la satisfacción mínima y el orden lexicográfico.",
+              "pagina": "15-10"
+            }
+          ]
+        },
+        {
+          "id": "identifying-and-characterizing-intangible-assets",
+          "codigo": "15.7",
+          "nombre": "Identifying and Characterizing Intangible Assets",
+          "nombre_es": "Identificación y caracterización de activos intangibles",
+          "nombre_planilla": "Identifying and Characterizing Intangible Assets",
+          "descripcion": "Pasos para identificar y valorar el conocimiento de una organización y vincularlo con sus objetivos de negocio y con productos de software.",
+          "paginas": "15-10 a 15-13",
+          "temas": [
+            {
+              "codigo": "7.1",
+              "nombre": "Identify Processes and Define Business Goals",
+              "nombre_es": "Identificar los procesos y definir los objetivos de negocio",
+              "resumen": "Comprender los procesos y los objetivos de negocio de la organización.",
+              "pagina": "15-10"
+            },
+            {
+              "codigo": "7.2",
+              "nombre": "Identify Intangible Assets Linked with Business Goal",
+              "nombre_es": "Identificar los activos intangibles ligados a los objetivos",
+              "resumen": "Identificar activos como políticas, procesos documentados, listas de verificación, lecciones aprendidas y plantillas.",
+              "pagina": "15-11"
+            },
+            {
+              "codigo": "7.3",
+              "nombre": "Identify Software Products That Support Intangible Assets",
+              "nombre_es": "Identificar los productos de software que apoyan los activos intangibles",
+              "resumen": "Identificar productos de software que apoyan esos activos, como parte de una propuesta de transformación digital.",
+              "pagina": "15-11"
+            },
+            {
+              "codigo": "7.4",
+              "nombre": "Define and Measure Indicators",
+              "nombre_es": "Definir y medir indicadores",
+              "resumen": "Definir indicadores para medir cómo los activos intangibles ayudan a cumplir los objetivos de negocio.",
+              "pagina": "15-11"
+            },
+            {
+              "codigo": "7.5",
+              "nombre": "Intangible Asset Characterization",
+              "nombre_es": "Caracterización de los activos intangibles",
+              "resumen": "Valorar los activos según su calidad y su impacto en los objetivos de negocio.",
+              "pagina": "15-11"
+            },
+            {
+              "codigo": "7.6",
+              "nombre": "Link Specific Intangible Assets with the Business Model",
+              "nombre_es": "Vincular los activos intangibles con el modelo de negocio",
+              "resumen": "Visualizar el modelo de negocio con el estado de los activos para entender sus relaciones con las soluciones propuestas.",
+              "pagina": "15-13"
+            },
+            {
+              "codigo": "7.7",
+              "nombre": "Decision-Making",
+              "nombre_es": "Toma de decisiones",
+              "resumen": "Priorizar y elegir los productos de software que más interesan a la organización según varios criterios.",
+              "pagina": "15-13"
+            }
+          ]
+        },
+        {
+          "id": "estimation",
+          "codigo": "15.8",
+          "nombre": "Estimation",
+          "nombre_es": "Estimación",
+          "nombre_planilla": "Estimation",
+          "descripcion": "Predecir analíticamente cantidades como el tamaño, el costo o el plazo de un proyecto, con distintas técnicas.",
+          "paginas": "15-13 a 15-16",
+          "temas": [
+            {
+              "codigo": "8.1",
+              "nombre": "Expert Judgment",
+              "nombre_es": "Juicio experto",
+              "resumen": "La estimación se basa en la opinión profesional de quien estima; es la técnica más simple y la menos precisa.",
+              "pagina": "15-14"
+            },
+            {
+              "codigo": "8.2",
+              "nombre": "Analogy",
+              "nombre_es": "Analogía",
+              "resumen": "Estimar a partir del resultado real de algo similar ya conocido, ajustando por las diferencias.",
+              "pagina": "15-15"
+            },
+            {
+              "codigo": "8.3",
+              "nombre": "Decomposition",
+              "nombre_es": "Descomposición",
+              "resumen": "Dividir lo que se estima en partes pequeñas, estimarlas y sumarlas (estimación ascendente).",
+              "pagina": "15-15"
+            },
+            {
+              "codigo": "8.4",
+              "nombre": "Parametric",
+              "nombre_es": "Paramétrica",
+              "resumen": "Usar una relación matemática conocida entre lo que se estima y factores observables.",
+              "pagina": "15-15"
+            },
+            {
+              "codigo": "8.5",
+              "nombre": "Multiple Estimates",
+              "nombre_es": "Estimaciones múltiples",
+              "resumen": "Cuando una decisión equivocada tiene consecuencias importantes, combinar varias estimaciones, estimadores o técnicas.",
+              "pagina": "15-15"
+            }
+          ]
+        },
+        {
+          "id": "practical-considerations",
+          "codigo": "15.9",
+          "nombre": "Practical Considerations",
+          "nombre_es": "Consideraciones prácticas",
+          "nombre_planilla": "Practical Considerations",
+          "descripcion": "El caso de negocio, el análisis con múltiples monedas y el pensamiento sistémico.",
+          "paginas": "15-16",
+          "temas": [
+            {
+              "codigo": "9.1",
+              "nombre": "Business Case",
+              "nombre_es": "Caso de negocio",
+              "resumen": "Información documentada que resume y explica una decisión recomendada desde el costo, el beneficio y el riesgo.",
+              "pagina": "15-16"
+            },
+            {
+              "codigo": "9.2",
+              "nombre": "Multiple-Currency Analysis",
+              "nombre_es": "Análisis con múltiples monedas",
+              "resumen": "Considerar las variaciones del tipo de cambio cuando la decisión involucra finanzas entre países.",
+              "pagina": "15-16"
+            },
+            {
+              "codigo": "9.3",
+              "nombre": "Systems Thinking",
+              "nombre_es": "Pensamiento sistémico",
+              "resumen": "Metodologías para formar una visión integral de la organización cliente y del entorno en que se toman las decisiones.",
+              "pagina": "15-16"
+            }
+          ]
+        },
+        {
+          "id": "related-concepts",
+          "codigo": "15.10",
+          "nombre": "Related Concepts",
+          "nombre_es": "Conceptos relacionados",
+          "nombre_planilla": "Related Concepts",
+          "descripcion": "Conceptos de finanzas y gestión útiles para el ingeniero, como contabilidad, costos, productividad, proyecto, programa, portafolio, precios y priorización.",
+          "paginas": "15-16 a 15-19",
+          "temas": [
+            {
+              "codigo": "10.1",
+              "nombre": "Accounting",
+              "nombre_es": "Contabilidad",
+              "resumen": "Parte de las finanzas que permite a quienes invierten conocer los resultados de su inversión.",
+              "pagina": "15-16"
+            },
+            {
+              "codigo": "10.2",
+              "nombre": "Cost and Costing",
+              "nombre_es": "Costo y costeo",
+              "resumen": "El costo es el dinero usado para producir algo; incluye conceptos como el costo de oportunidad y el costo hundido.",
+              "pagina": "15-16"
+            },
+            {
+              "codigo": "10.3",
+              "nombre": "Finance",
+              "nombre_es": "Finanzas",
+              "resumen": "Rama de la economía que asigna, gestiona, adquiere e invierte recursos, considerando tiempo, dinero y riesgo.",
+              "pagina": "15-17"
+            },
+            {
+              "codigo": "10.4",
+              "nombre": "Controlling",
+              "nombre_es": "Control",
+              "resumen": "Medir y corregir el desempeño para cumplir los objetivos y planes, por ejemplo detectando desviaciones de costos.",
+              "pagina": "15-17"
+            },
+            {
+              "codigo": "10.5",
+              "nombre": "Efficiency and Effectiveness",
+              "nombre_es": "Eficiencia y efectividad",
+              "resumen": "La eficiencia es hacer bien las cosas con los recursos previstos, y la efectividad, lograr los resultados esperados.",
+              "pagina": "15-17"
+            },
+            {
+              "codigo": "10.6",
+              "nombre": "Productivity",
+              "nombre_es": "Productividad",
+              "resumen": "Razón entre el valor producido y los recursos usados, que combina eficiencia y efectividad.",
+              "pagina": "15-18"
+            },
+            {
+              "codigo": "10.7",
+              "nombre": "Product or Service",
+              "nombre_es": "Producto o servicio",
+              "resumen": "Un producto es un bien tangible y un servicio, un recurso intangible; ambos crean valor para quienes los consumen.",
+              "pagina": "15-18"
+            },
+            {
+              "codigo": "10.8",
+              "nombre": "Project",
+              "nombre_es": "Proyecto",
+              "resumen": "Esfuerzo temporal para crear un producto, servicio o resultado único.",
+              "pagina": "15-18"
+            },
+            {
+              "codigo": "10.9",
+              "nombre": "Program",
+              "nombre_es": "Programa",
+              "resumen": "Grupo de proyectos relacionados que se gestionan de forma coordinada para obtener beneficios adicionales.",
+              "pagina": "15-18"
+            },
+            {
+              "codigo": "10.10",
+              "nombre": "Portfolio",
+              "nombre_es": "Portafolio",
+              "resumen": "Proyectos, programas y operaciones que se gestionan en conjunto para lograr objetivos estratégicos.",
+              "pagina": "15-18"
+            },
+            {
+              "codigo": "10.11",
+              "nombre": "Product Life Cycle",
+              "nombre_es": "Ciclo de vida del producto",
+              "resumen": "Actividades para definir, construir, operar, mantener y retirar un producto de software y sus variantes.",
+              "pagina": "15-19"
+            },
+            {
+              "codigo": "10.12",
+              "nombre": "Project Life Cycle",
+              "nombre_es": "Ciclo de vida del proyecto",
+              "resumen": "Grupos de procesos del proyecto: inicio, planificación, ejecución, monitoreo y control, y cierre.",
+              "pagina": "15-19"
+            },
+            {
+              "codigo": "10.13",
+              "nombre": "Price and Pricing",
+              "nombre_es": "Precio y fijación de precios",
+              "resumen": "El precio es lo que se paga por un bien o servicio, y el único elemento de la mezcla de marketing que genera ingresos.",
+              "pagina": "15-19"
+            },
+            {
+              "codigo": "10.14",
+              "nombre": "Prioritization",
+              "nombre_es": "Priorización",
+              "resumen": "Ordenar alternativas según criterios comunes para entregar el mayor valor, por ejemplo al priorizar requisitos.",
+              "pagina": "15-19"
+            }
+          ]
+        }
+      ],
+      "observaciones": []
+    }
+  ]
+}

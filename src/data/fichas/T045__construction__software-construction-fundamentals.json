@@ -1,0 +1,16 @@
+{
+  "id": "T045__construction__software-construction-fundamentals",
+  "tecnica": "T045",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-178",
+    "SB-196",
+    "SB-218"
+  ],
+  "aprendizaje": "Que el estudiante asuma roles frente a la IAG (ayudante de un agente aprendiz, conductor o navegante en programación en pareja, o la propia IA) para depurar, escribir código y refinar prompts. Nivel: Aplicar.",
+  "utilidad": "Construir para la verificación supone poder detectar errores y probar el código. El juego de roles ayuda a entender un tema desde distintos ángulos y a visualizar alternativas. Cambiar de rol, por ejemplo entre conductor y navegante (PR-2), muestra el problema desde la escritura y desde la revisión.",
+  "competencias": "PR-1 favorece la lectura de código y la verificación, porque el estudiante elabora pruebas y explica la causa del error. PR-3 trabaja el prompting y la evaluación crítica de las salidas de la IA, porque el estudiante predice y prueba qué código generará cada prompt. En PR-2, cuando el estudiante es navegante, la IA genera código o elige el algoritmo, lo que puede reemplazar parte del razonamiento algorítmico.",
+  "estado": "estructurada",
+  "pendientes": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "T098__models-and-methods__modeling",
+  "tecnica": "T098",
+  "area": "models-and-methods",
+  "subarea": "modeling",
+  "practicas": [
+    "SB-177"
+  ],
+  "aprendizaje": "Que el estudiante describa en lenguaje natural los pasos de un algoritmo y, si son correctos, practique su diseño ordenando un puzzle de Parsons generado a partir de ellos. Nivel: Construir.",
+  "utilidad": "El modelado se apoya en expresar bien una solución antes de implementarla. El rompecabezas permite abordar un contenido complejo por partes. Pasar de los pasos en lenguaje natural a un puzzle de código conecta la descripción del algoritmo con su implementación.",
+  "competencias": "La técnica favorece la especificación y descomposición de problemas y el razonamiento algorítmico, porque el estudiante escribe los pasos antes de recibir el puzzle; la IA genera el insumo (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: describir los pasos de un algoritmo se acerca más a Construcción o a Diseño que a Modelado.",
+    "PR-1 es una propuesta del estudio CodeTailor; revisar si se implementó."
+  ]
+}

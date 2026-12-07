@@ -1,0 +1,17 @@
+{
+  "id": "T045__construction__practical-considerations",
+  "tecnica": "T045",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-059",
+    "SB-121"
+  ],
+  "aprendizaje": "Que el estudiante asuma un rol (ayudante o cliente) frente a la IAG y, desde ese rol, depure, pruebe y critique código para mejorarlo. Nivel: Aplicar.",
+  "utilidad": "La codificación y las pruebas en la construcción suponen detectar errores y comprobar que el código cumple lo pedido. El juego de roles ayuda a valorar desde distintos puntos de vista y a entender un problema desde varios ángulos. Al hacer de cliente (PR-2) o de ayudante (PR-1), el estudiante mira el código desde quien lo pide o desde quien enseña a depurarlo.",
+  "competencias": "La técnica favorece la evaluación crítica y la verificación de las salidas de la IA, porque en PR-2 el estudiante prueba y critica el código generado y en PR-1 verifica las soluciones del agente. PR-2 también trabaja la especificación, porque el estudiante describe en lenguaje natural lo que quiere.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 cita a Ma et al. (2024), el mismo estudio de SB-178 (ficha T045 × Fundamentos de la construcción); revisar si es la misma práctica en dos subáreas."
+  ]
+}

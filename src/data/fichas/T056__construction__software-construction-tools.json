@@ -1,0 +1,22 @@
+{
+  "id": "T056__construction__software-construction-tools",
+  "tecnica": "T056",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "SB-013",
+    "SB-090",
+    "SB-195",
+    "SB-217",
+    "SB-220",
+    "RV-272"
+  ],
+  "aprendizaje": "Que el estudiante aprenda a usar herramientas de IAG dentro del entorno de desarrollo mediante demostraciones, ejercicios guiados y prompts estructurados. Nivel: Aplicar.",
+  "utilidad": "Los entornos de desarrollo son las herramientas donde ocurre la construcción. El taller es idóneo para adquirir destrezas técnico-metodológicas haciendo. Las prácticas incluyen demostraciones en vivo y práctica guiada (PR-2), un taller previo al semestre (PR-5) y actividades autodirigidas (PR-3).",
+  "competencias": "PR-1 y PR-4 trabajan el prompting y la descomposición del problema, porque el estudiante describe submetas o redacta prompts estructurados; la IA genera el código (rol productor) y el estudiante lo inspecciona o modifica. En PR-3 el estudiante resuelve los ejercicios usando solo ChatGPT, lo que puede reemplazar el razonamiento propio.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-5 la IA no participa: es un taller informativo sobre las herramientas y la integridad académica.",
+    "PR-6 (KOGI, Kuramitsu et al.) repite la herramienta de otras fichas; revisar si es la misma práctica."
+  ]
+}

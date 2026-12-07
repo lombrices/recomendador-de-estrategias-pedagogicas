@@ -1,0 +1,20 @@
+{
+  "id": "T039__requirements__requirements-elicitation",
+  "tecnica": "T039",
+  "area": "requirements",
+  "subarea": "requirements-elicitation",
+  "practicas": [
+    "SB-277",
+    "SB-278",
+    "RV-094",
+    "RV-230"
+  ],
+  "aprendizaje": "Que el estudiante practique la elicitación de requisitos mediante entrevistas a usuarios simulados por la IAG, formulando preguntas para reunir información y organizándola en descripciones de usuarios (personas). Nivel: Aplicar.",
+  "utilidad": "La elicitación busca hacer surgir los requisitos a partir de las partes interesadas, y la entrevista es una de sus técnicas comunes. La técnica sirve para obtener información desde la experiencia del entrevistado y permite que este se extienda en sus respuestas, lo que facilita comprender sus necesidades. Cuando la IAG simula al usuario, el estudiante puede ensayar la entrevista sin contar con partes interesadas reales.",
+  "competencias": "La técnica favorece la especificación y descomposición de problemas, porque el estudiante formula preguntas, reúne información y la organiza en personas (PR-2, PR-3 y PR-4). En PR-1 la IA genera las entrevistas completas y el estudiante solo las analiza, por lo que no practica cómo preguntar. Ninguna práctica pide comprobar si las respuestas del usuario simulado son verosímiles, así que no se trabaja la evaluación crítica de las salidas de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 el estudiante no entrevista: analiza entrevistas que la IA ya generó. Se parece más a un análisis de documentos que a una entrevista, así que la técnica podría estar mal asignada.",
+    "PR-4 cita a Barambones et al., el mismo estudio de PR-1 y PR-2, y describe lo mismo que PR-2 (practicar entrevistas con ChatGPT). Revisar si es un duplicado que no se detectó."
+  ]
+}

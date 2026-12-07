@@ -1,0 +1,16 @@
+{
+  "id": "T072__maintenance__software-maintenance-techniques",
+  "tecnica": "T072",
+  "area": "maintenance",
+  "subarea": "software-maintenance-techniques",
+  "practicas": [
+    "RV-101"
+  ],
+  "aprendizaje": "Que el estudiante refactorice programas por etapas para aplicar patrones de diseño y evalúe cada etapa con apoyo de la IAG. Nivel: Analizar.",
+  "utilidad": "La reingeniería es una técnica de mantenimiento que reestructura el software sin cambiar su comportamiento. El mapeo de procesos permite un seguimiento continuo de un proceso por etapas. Evaluar cada etapa de la refactorización hace visible ese proceso.",
+  "competencias": "La técnica favorece el razonamiento de diseño y la lectura de código, porque el estudiante refactoriza y la IA solo evalúa (PR-1). La práctica no pide contrastar la evaluación de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no construye un mapa de procesos; la técnica podría estar mal asignada."
+  ]
+}

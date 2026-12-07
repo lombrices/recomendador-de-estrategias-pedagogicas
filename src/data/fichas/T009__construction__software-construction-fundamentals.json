@@ -1,0 +1,17 @@
+{
+  "id": "T009__construction__software-construction-fundamentals",
+  "tecnica": "T009",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-108"
+  ],
+  "aprendizaje": "Que el estudiante practique con variaciones de ejercicios de programación que modifican problemas que ya conoce. Nivel: Recordar.",
+  "utilidad": "SCAMPER propone alternativas preguntando cómo sustituir, combinar, adaptar o modificar algo que ya existe. Crear variaciones de un ejercicio aplica esa lógica para obtener más material de práctica sin partir de cero. La relación con los fundamentos de la construcción es indirecta: las variaciones son material de estudio, no un principio de construcción.",
+  "competencias": "En PR-1 la lógica de la técnica la aplica el docente con la IA, que genera los insumos; el estudiante solo resuelve los ejercicios. El cruce no trabaja directamente ninguna de las competencias menos susceptibles a la IAG.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 la técnica la usa el docente para crear material, no el estudiante para generar ideas. La técnica podría estar mal asignada.",
+    "La subárea es dudosa: generar variaciones de ejercicios no se relaciona con un principio de la construcción."
+  ]
+}

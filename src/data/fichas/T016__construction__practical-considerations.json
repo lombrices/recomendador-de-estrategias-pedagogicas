@@ -1,0 +1,18 @@
+{
+  "id": "T016__construction__practical-considerations",
+  "tecnica": "T016",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-040",
+    "RV-177",
+    "RV-205"
+  ],
+  "aprendizaje": "Que el estudiante explique, para sí mismo o en voz alta, por qué acepta o descarta las sugerencias de código de la IAG, y reflexione sobre las decisiones que tomó al programar. Nivel: Explicar.",
+  "utilidad": "Programar con asistentes de IAG plantea decisiones concretas sobre qué código incorporar y con qué calidad. La autoexplicación hace entendible lo nuevo al integrarlo con lo que ya se sabe y saca al estudiante de una actitud pasiva. Explicar cada sugerencia antes de aceptarla evita incorporarla sin entenderla.",
+  "competencias": "La técnica favorece la lectura y comprensión de código y la evaluación crítica de las salidas de la IA, porque pide explicar las sugerencias (PR-2), revisar las decisiones de una sesión (PR-1) y validar las respuestas antes de aceptarlas (PR-3). PR-3 también trabaja el prompting. En PR-1 y PR-2 la IA genera el código (rol productor), así que el beneficio depende de que la explicación se haga realmente.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-3 trata de validar respuestas con alucinaciones y refinar prompts; no pide que el estudiante se explique a sí mismo lo que aprende. Podría corresponder a otra técnica, como Valoración de decisiones."
+  ]
+}

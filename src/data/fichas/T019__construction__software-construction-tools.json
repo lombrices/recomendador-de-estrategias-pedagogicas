@@ -1,0 +1,14 @@
+{
+  "id": "T019__construction__software-construction-tools",
+  "tecnica": "T019",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "SB-231"
+  ],
+  "aprendizaje": "Que el estudiante conozca cómo se usa un asistente de IAG dentro del entorno de desarrollo a partir de una demostración del docente. Nivel: Explicar.",
+  "utilidad": "Los entornos de desarrollo son una de las herramientas centrales de la construcción. La ejemplificación da sentido al contenido y orienta sobre él. Una demostración con un caso sencillo muestra cómo trabaja el asistente antes de que el estudiante lo use.",
+  "competencias": "El cruce no trabaja directamente las competencias menos susceptibles a la IAG: en PR-1 el estudiante observa cómo la IA genera código (rol productor), sin evaluar ni modificar el resultado.",
+  "estado": "estructurada",
+  "pendientes": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "T035__maintenance__software-maintenance-techniques",
+  "tecnica": "T035",
+  "area": "maintenance",
+  "subarea": "software-maintenance-techniques",
+  "practicas": [
+    "RV-114"
+  ],
+  "aprendizaje": "Que el estudiante comprenda cómo se corrigen los errores de su código observando la reparación que propone la IAG. Nivel: Aplicar.",
+  "utilidad": "La comprensión de programas es una técnica central del mantenimiento. La demostración silenciosa permite aprender a partir de la observación y de los conocimientos previos. Ver la versión reparada del propio código puede mostrar qué estaba mal.",
+  "competencias": "En PR-1 la IA repara el código por el estudiante, por lo que puede reemplazar la depuración y la comprensión de código si el estudiante no analiza la corrección.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: reparar errores de tareas de estudiantes se acerca más a Construcción que a técnicas de mantenimiento.",
+    "PR-1 no sigue la lógica de la demostración silenciosa; la técnica podría estar mal asignada."
+  ]
+}

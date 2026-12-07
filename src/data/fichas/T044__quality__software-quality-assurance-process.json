@@ -1,0 +1,17 @@
+{
+  "id": "T044__quality__software-quality-assurance-process",
+  "tecnica": "T044",
+  "area": "quality",
+  "subarea": "software-quality-assurance-process",
+  "practicas": [
+    "RV-073",
+    "RV-203"
+  ],
+  "aprendizaje": "Que el estudiante revise la calidad de su código con herramientas de análisis y revisión automática, y lo mejore a partir de sus resultados. Nivel: Aplicar.",
+  "utilidad": "El aseguramiento del producto incluye verificar el código para detectar defectos antes de entregarlo. La instrucción personalizada da retroalimentación oportuna sobre los avances de cada estudiante. La revisión automática da a cada uno sugerencias sobre su propio código (PR-2).",
+  "competencias": "La técnica puede favorecer la lectura de código si el estudiante analiza las sugerencias antes de aplicarlas; la IA actúa como evaluadora (PR-2). En PR-1 la herramienta es de análisis estático y no se informa que use IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 (PythonTA) no se registra participación de la IA; revisar si es una práctica con IAG."
+  ]
+}

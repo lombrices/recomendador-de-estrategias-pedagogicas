@@ -1,0 +1,19 @@
+{
+  "id": "T041__construction__software-construction-tools",
+  "tecnica": "T041",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "SB-253",
+    "RV-007",
+    "RV-133"
+  ],
+  "aprendizaje": "Que el estudiante resuelva desafíos prácticos de programación usando la IAG como herramienta para generar, explicar, depurar y optimizar código. Nivel: Aplicar.",
+  "utilidad": "Las herramientas de construcción incluyen entornos de desarrollo y herramientas de pruebas y de análisis de rendimiento. El examen práctico comprueba que se pueden transferir los aprendizajes a tareas reales. En PR-1 la IAG acompaña todo el ciclo, desde la generación hasta la optimización de la complejidad.",
+  "competencias": "En PR-1 la IA genera el código (rol productor) y luego depura y optimiza, por lo que puede reemplazar buena parte del razonamiento algorítmico. PR-2 trabaja el prompting y la especificación del problema, porque el estudiante describe la solución en lenguaje natural y la herramienta la genera y evalúa. PR-3 es una práctica de calificación del docente.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-3 trata de calificar tareas con ChatGPT; es una práctica de evaluación docente, no un examen práctico del estudiante.",
+    "La subárea es dudosa para PR-2 y PR-3: no tratan de herramientas de construcción sino de cómo se plantea o califica una tarea."
+  ]
+}

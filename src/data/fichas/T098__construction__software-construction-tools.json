@@ -1,0 +1,16 @@
+{
+  "id": "T098__construction__software-construction-tools",
+  "tecnica": "T098",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "SB-062"
+  ],
+  "aprendizaje": "Que el estudiante practique con puzzles de Parsons que genera una herramienta de IAG según los contextos y temas que él elige. Nivel: Construir.",
+  "utilidad": "Las herramientas de construcción incluyen plataformas que apoyan la práctica de programación. El rompecabezas permite abordar contenidos complicados por partes. Elegir el contexto del problema hace la práctica más cercana a los intereses del estudiante.",
+  "competencias": "La técnica favorece la lectura de código y el razonamiento algorítmico, porque el estudiante ordena los bloques de código; la IA genera el problema (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "El rompecabezas de la técnica es una dinámica de grupo; los puzzles de Parsons son individuales. La técnica podría estar mal asignada."
+  ]
+}

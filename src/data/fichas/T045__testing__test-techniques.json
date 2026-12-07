@@ -1,0 +1,17 @@
+{
+  "id": "T045__testing__test-techniques",
+  "tecnica": "T045",
+  "area": "testing",
+  "subarea": "test-techniques",
+  "practicas": [
+    "SB-174",
+    "SB-263"
+  ],
+  "aprendizaje": "Que el estudiante diseñe pruebas unitarias y busque los casos que faltan, ya sea compitiendo en un juego de pruebas o revisando las pruebas que generó la IAG. Nivel: Aplicar.",
+  "utilidad": "Las técnicas de prueba incluyen las basadas en la estructura del código y las basadas en fallas y mutación. El juego de roles ayuda a entender un problema desde distintos ángulos; en Code Defenders (PR-1) el estudiante alterna entre atacar con mutantes y defender con pruebas. Analizar la cobertura de las pruebas generadas (PR-2) muestra qué casos se omitieron.",
+  "competencias": "PR-2 trabaja directamente la evaluación crítica y la verificación de las salidas de la IA, porque el estudiante analiza la cobertura y diseña las pruebas que faltan. En PR-1 la IA puede generar casos de prueba (rol productor), lo que puede reemplazar el diseño de pruebas si el estudiante no los revisa.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-2 no tiene un juego de roles: el estudiante revisa pruebas generadas. La técnica podría estar mal asignada."
+  ]
+}

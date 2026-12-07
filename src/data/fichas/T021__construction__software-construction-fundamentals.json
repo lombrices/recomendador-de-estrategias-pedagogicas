@@ -1,0 +1,19 @@
+{
+  "id": "T021__construction__software-construction-fundamentals",
+  "tecnica": "T021",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-091",
+    "RV-115",
+    "RV-116",
+    "RV-266"
+  ],
+  "aprendizaje": "Que el estudiante consolide conceptos de programación al explicarlos con sus propias palabras, enseñándoselos a un agente de IAG o corrigiendo su trabajo a partir de la retroalimentación. Nivel: Explicar.",
+  "utilidad": "Los fundamentos de la construcción piden entender el código para mantenerlo simple y verificable. La técnica Feynman ayuda a comprender y reconstruir ideas a partir de lo que ya se sabe, y estimula la memoria a largo plazo. Cuando el estudiante enseña a un agente aprendiz (PR-4), debe ordenar su propio razonamiento.",
+  "competencias": "PR-4 favorece la lectura y comprensión de código, porque el estudiante explica conceptos y procedimientos. En PR-2 y PR-3 la IA explica y el estudiante recibe la respuesta, lo que invierte la lógica de la técnica; en PR-1 el estudiante corrige su trabajo a partir de la retroalimentación de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1, PR-2 y PR-3 el estudiante no explica nada: recibe retroalimentación o explicaciones de la IA. No siguen la lógica de la técnica Feynman, que pide enseñar con palabras simples; la técnica podría estar mal asignada."
+  ]
+}

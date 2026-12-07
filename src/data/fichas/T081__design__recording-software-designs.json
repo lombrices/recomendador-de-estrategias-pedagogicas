@@ -1,0 +1,16 @@
+{
+  "id": "T081__design__recording-software-designs",
+  "tecnica": "T081",
+  "area": "design",
+  "subarea": "recording-software-designs",
+  "practicas": [
+    "RV-079"
+  ],
+  "aprendizaje": "Que el estudiante revise y refine de forma crítica diagramas UML de clases, casos de uso y secuencia generados por la IAG. Nivel: Sintetizar.",
+  "utilidad": "El registro del diseño documenta descripciones estructurales y de comportamiento. El mapa conceptual permite identificar conexiones entre conceptos. Revisar las relaciones y multiplicidades de un diagrama generado ejercita esa identificación de conexiones.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica de las salidas de la IA y el diseño, porque el estudiante revisa borradores que la fuente reporta con errores semánticos (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 trata de diagramas UML, no de mapas conceptuales; la técnica podría estar mal asignada."
+  ]
+}

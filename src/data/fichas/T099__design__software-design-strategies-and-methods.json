@@ -1,0 +1,16 @@
+{
+  "id": "T099__design__software-design-strategies-and-methods",
+  "tecnica": "T099",
+  "area": "design",
+  "subarea": "software-design-strategies-and-methods",
+  "practicas": [
+    "RV-209"
+  ],
+  "aprendizaje": "Que el estudiante diseñe un sistema de software realista, como un comercio electrónico, siguiendo un patrón arquitectónico, una fuente de datos y APIs externas indicadas en la consigna. Nivel: Construir.",
+  "utilidad": "Las estrategias y métodos de diseño estructuran la solución, por ejemplo con un patrón como MVC. La simulación permite resolver problemas similares a los del desempeño profesional. Una consigna con restricciones concretas acerca el ejercicio a un encargo real.",
+  "competencias": "La técnica favorece el diseño y la arquitectura, porque el estudiante diseña el sistema según restricciones dadas (PR-1). No se informa el rol de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 describe una consigna de diseño, pero no indica cómo participa la IA; revisar si tiene información suficiente para la ficha."
+  ]
+}

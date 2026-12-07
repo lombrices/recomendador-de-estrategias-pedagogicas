@@ -1,0 +1,17 @@
+{
+  "id": "T058__quality__software-quality-assurance-process",
+  "tecnica": "T058",
+  "area": "quality",
+  "subarea": "software-quality-assurance-process",
+  "practicas": [
+    "RV-151"
+  ],
+  "aprendizaje": "Que se detecten las entregas de programación hechas con ayuda de la IAG mediante un análisis automático de anomalías del código. Nivel: Analizar.",
+  "utilidad": "El aseguramiento de la calidad incluye verificar los productos con criterios explícitos. El análisis de contenido examina la información con orden lógico. Aquí el análisis se aplica a las entregas para detectar el uso de la IA.",
+  "competencias": "El cruce no se relaciona con las competencias menos susceptibles a la IAG: PR-1 es un método de detección para el docente y el estudiante no participa.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 no hay actividad del estudiante ni rol de la IA en la RACI; es un método de detección de uso de IA. Revisar si es una práctica pedagógica.",
+    "La subárea es dudosa: detectar el uso de IA en entregas no es aseguramiento de la calidad del software."
+  ]
+}

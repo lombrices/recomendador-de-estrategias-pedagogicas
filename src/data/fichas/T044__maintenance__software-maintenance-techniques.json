@@ -1,0 +1,16 @@
+{
+  "id": "T044__maintenance__software-maintenance-techniques",
+  "tecnica": "T044",
+  "area": "maintenance",
+  "subarea": "software-maintenance-techniques",
+  "practicas": [
+    "RV-156"
+  ],
+  "aprendizaje": "Que el estudiante comprenda un código a partir de resúmenes en varios niveles generados por la IAG, los ajuste a su intención y los use para guiar su refactorización. Nivel: Aplicar.",
+  "utilidad": "La comprensión de programas y la reingeniería son técnicas de uso común en el mantenimiento. La instrucción personalizada adapta el trabajo a las necesidades de cada persona. Los resúmenes en varios niveles permiten entrar al código con el detalle que cada uno necesita.",
+  "competencias": "La técnica favorece la lectura y comprensión de código y la especificación, porque quien programa lee y edita los resúmenes para expresar su intención (PR-1). La refactorización la hace la IA (rol productor), por lo que el resultado debe verificarse.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no indica que participen estudiantes (habla de quien programa) ni que haya acompañamiento personalizado; la técnica podría estar mal asignada."
+  ]
+}

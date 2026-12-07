@@ -1,0 +1,32 @@
+{
+  "id": "T044__construction__construction-technologies",
+  "tecnica": "T044",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "SB-140",
+    "RV-061",
+    "RV-074",
+    "RV-129",
+    "RV-144",
+    "RV-147",
+    "RV-148",
+    "RV-175",
+    "RV-182",
+    "RV-199",
+    "RV-260",
+    "RV-262",
+    "RV-264",
+    "RV-267",
+    "RV-279"
+  ],
+  "aprendizaje": "Que el estudiante avance a su propio ritmo en tareas de programación, depuración y consultas SQL con un tutor de IAG que le da pistas, explicaciones y retroalimentación ajustadas a su trabajo. Nivel: Aplicar.",
+  "utilidad": "Las tecnologías de construcción incluyen el manejo de errores y el ciclo de retroalimentación de la construcción, en que quien programa corrige a partir de lo que observa. La instrucción personalizada fragmenta el aprendizaje en etapas y atiende las necesidades de cada estudiante con retroalimentación oportuna. Un tutor de IAG puede dar esa atención individual a escala, por ejemplo con pistas a partir de las pruebas que fallan (PR-7) o ancladas en los materiales del curso (PR-10).",
+  "competencias": "Cuando la IA guía sin revelar la solución (PR-2, PR-7, PR-9, PR-12, PR-14 y PR-15), el estudiante sigue depurando y leyendo su código, lo que favorece la comprensión de código. Cuando la IA evalúa y sugiere reparaciones (PR-3, PR-8, PR-10 y PR-11), el estudiante debe decidir si las aplica. En PR-5 la IA entrega fragmentos de código (rol productor) y puede reemplazar el razonamiento propio. PR-4 trabaja el prompting.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 quien usa ChatGPT como tutor es el propio autor del estudio, no estudiantes; revisar si es una práctica pedagógica.",
+    "La subárea es genérica: muchas prácticas tratan de tutoría de programación en general (PR-4, PR-6, PR-9) y no de una tecnología de construcción concreta.",
+    "PR-11, PR-12 y PR-13 tratan de consultas SQL; podrían corresponder a otra área si el catálogo distingue bases de datos."
+  ]
+}

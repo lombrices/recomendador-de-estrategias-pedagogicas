@@ -1,0 +1,17 @@
+{
+  "id": "T025__construction__practical-considerations",
+  "tecnica": "T025",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "RV-161"
+  ],
+  "aprendizaje": "Que el estudiante documente su código combinando resúmenes generados por la IAG con su propia revisión y corrección. Nivel: Explicar.",
+  "utilidad": "La calidad en la construcción incluye que el código esté documentado y se pueda entender. El informe comunica resultados y sirve para analizar. Partir de un resumen generado y refinarlo a mano acelera la documentación sin delegarla por completo.",
+  "competencias": "La técnica favorece la lectura y comprensión de código y la evaluación crítica de las salidas de la IA, porque quien programa refina los resúmenes generados (PR-1). La fuente advierte que algunas explicaciones fueron vagas o inexactas, lo que hace necesaria esa revisión.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 trata de documentar código en notebooks, no de elaborar un informe en sentido estricto; la técnica podría estar mal asignada.",
+    "PR-1 no indica que participen estudiantes (habla de quien programa); revisar si es una práctica docente."
+  ]
+}

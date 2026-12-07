@@ -1,0 +1,18 @@
+{
+  "id": "T049__construction__software-construction-fundamentals",
+  "tecnica": "T049",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-041",
+    "SB-061",
+    "RV-160"
+  ],
+  "aprendizaje": "Que el estudiante comprenda la recursión mediante analogías con temas de su interés, generadas con la IAG, y evalúe si le sirven. Nivel: Aplicar.",
+  "utilidad": "Minimizar la complejidad es un fundamento de la construcción, y la recursión es un concepto complejo para quien empieza. El pensamiento analógico fortalece la comprensión de conceptos complejos al identificar semejanzas con lo cercano. Las analogías ligadas a los intereses del estudiante hacen más accesible el concepto.",
+  "competencias": "La técnica favorece la evaluación crítica de las salidas de la IA cuando el estudiante juzga si la analogía le sirve (PR-2) o elige entre varias (PR-1). La IA genera las analogías como explicadora, por lo que el estudiante no las construye; según la fuente de PR-3, solo el 63,1 % logró generar explicaciones basadas en analogías.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1, PR-2 y PR-3 parecen ser la misma práctica (Bernstein et al.) reportada por el estudio primario y por dos revisiones, y no están marcadas como duplicadas."
+  ]
+}

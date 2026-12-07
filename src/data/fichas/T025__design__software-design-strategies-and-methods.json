@@ -1,0 +1,14 @@
+{
+  "id": "T025__design__software-design-strategies-and-methods",
+  "tecnica": "T025",
+  "area": "design",
+  "subarea": "software-design-strategies-and-methods",
+  "practicas": [
+    "RV-080"
+  ],
+  "aprendizaje": "Que el estudiante explore patrones de diseño con la IAG, evalúe sus respuestas y documente lo aprendido en un informe. Nivel: Explicar.",
+  "utilidad": "Las estrategias y métodos de diseño estructuran el proceso de diseño, y los patrones son soluciones reutilizables dentro de ellos. El informe sirve para analizar y comunicar resultados. Documentar la exploración obliga a ordenar qué patrones se revisaron y qué se concluyó.",
+  "competencias": "La técnica favorece la evaluación crítica de las salidas de la IA, porque el estudiante evalúa las respuestas antes de documentarlas, y el prompting, porque usa prompts estructurados (PR-1). También puede apoyar el razonamiento de diseño, aunque la IA es la que explica los patrones.",
+  "estado": "estructurada",
+  "pendientes": []
+}

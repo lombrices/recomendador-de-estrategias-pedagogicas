@@ -1,0 +1,16 @@
+{
+  "id": "T020__construction__software-construction-fundamentals",
+  "tecnica": "T020",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-021"
+  ],
+  "aprendizaje": "Que el estudiante explique oralmente la lógica de su propio código y demuestre que lo entiende. Nivel: Explicar.",
+  "utilidad": "Construir para la verificación implica que el código pueda revisarse y entenderse. La exposición oral permite transmitir ideas de manera concreta y da seguridad en el dominio de los contenidos. Defender el propio código ante el docente comprueba que el estudiante entiende lo que entrega.",
+  "competencias": "La técnica favorece la lectura y comprensión de código, porque el estudiante debe explicar la lógica de lo que entregó (PR-1). Puede usarse para comprobar que no se entregó código generado por la IA sin entenderlo, aunque la IA no participa en la práctica.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 la IA no participa en ningún paso; la práctica es una medida de evaluación frente al uso de IA. Revisar si se mantiene como práctica con IAG."
+  ]
+}

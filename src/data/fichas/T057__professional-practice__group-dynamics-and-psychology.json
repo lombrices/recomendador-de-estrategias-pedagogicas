@@ -1,0 +1,14 @@
+{
+  "id": "T057__professional-practice__group-dynamics-and-psychology",
+  "tecnica": "T057",
+  "area": "professional-practice",
+  "subarea": "group-dynamics-and-psychology",
+  "practicas": [
+    "RV-131"
+  ],
+  "aprendizaje": "Que el estudiante se coordine con su grupo para resolver una tarea de programación y use la retroalimentación de la IAG para mejorarla. Nivel: Aplicar.",
+  "utilidad": "La dinámica de grupos importa porque el trabajo de ingeniería se hace en equipo. El trabajo cooperativo entrena esa competencia profesional mediante la búsqueda conjunta de soluciones. La retroalimentación de la IAG da al grupo un insumo común para decidir.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA evalúa (PR-1) y la práctica no pide que el grupo valore esa retroalimentación.",
+  "estado": "estructurada",
+  "pendientes": []
+}

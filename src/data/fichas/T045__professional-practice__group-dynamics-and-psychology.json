@@ -1,0 +1,17 @@
+{
+  "id": "T045__professional-practice__group-dynamics-and-psychology",
+  "tecnica": "T045",
+  "area": "professional-practice",
+  "subarea": "group-dynamics-and-psychology",
+  "practicas": [
+    "RV-198"
+  ],
+  "aprendizaje": "Que el estudiante discuta y refine su código con la IAG en el rol de compañero o revisor, dentro de una instrucción entre pares. Nivel: Aplicar.",
+  "utilidad": "La dinámica de grupos importa porque el trabajo de ingeniería se hace en equipo. El juego de roles ayuda a valorar desde distintos puntos de vista. Que la IAG haga de compañero o revisor permite practicar el razonamiento dialogado.",
+  "competencias": "La técnica puede favorecer la lectura de código y las habilidades de orden superior, porque el estudiante discute y refina su propio código (PR-1). La fuente indica que su efectividad dependió de la supervisión del docente.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 cita a Dos Santos y Cury (2023), igual que RV-186 (ficha T033 × Fundamentos de la construcción); revisar si es la misma práctica.",
+    "La subárea es dudosa: PR-1 trata de refinar código con un compañero simulado, más cercano a Construcción que a la dinámica de grupos."
+  ]
+}

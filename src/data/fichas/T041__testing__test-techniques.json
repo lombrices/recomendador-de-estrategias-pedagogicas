@@ -1,0 +1,18 @@
+{
+  "id": "T041__testing__test-techniques",
+  "tecnica": "T041",
+  "area": "testing",
+  "subarea": "test-techniques",
+  "practicas": [
+    "RV-029",
+    "RV-105",
+    "RV-139"
+  ],
+  "aprendizaje": "Que el estudiante diseñe casos de prueba para un sistema con apoyo de la IAG y que se evalúe la cantidad y calidad de lo que produce. Nivel: Aplicar.",
+  "utilidad": "Las técnicas de prueba son procedimientos sistemáticos para diseñar casos de prueba. El examen práctico permite entrenar y comprobar esa habilidad en un sistema concreto. La IAG también facilita al docente generar pruebas automáticas para sus ejercicios (PR-2 y PR-3).",
+  "competencias": "PR-1 puede favorecer la especificación de casos de prueba, aunque no se informa qué rol tiene la IA ni si el estudiante verifica lo que genera. En PR-2 y PR-3 la IA genera las pruebas para el docente, por lo que no trabajan competencias del estudiante.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-2 y PR-3 son prácticas de preparación docente, no exámenes prácticos para el estudiante."
+  ]
+}

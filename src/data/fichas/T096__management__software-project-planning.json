@@ -1,0 +1,14 @@
+{
+  "id": "T096__management__software-project-planning",
+  "tecnica": "T096",
+  "area": "management",
+  "subarea": "software-project-planning",
+  "practicas": [
+    "SB-215"
+  ],
+  "aprendizaje": "Que el estudiante organice con su equipo el calendario de reuniones de un proyecto según los plazos, con apoyo de la IAG. Nivel: Construir.",
+  "utilidad": "La planificación del proyecto incluye la asignación de recursos y la gestión del plan. Los proyectos colaborativos desarrollan competencias profesionales como la planificación del tiempo. La IAG facilita coordinar la disponibilidad de los integrantes con los plazos.",
+  "competencias": "El cruce no trabaja las competencias menos susceptibles a la IAG: la IA organiza el calendario (rol productor) y el equipo solo entrega la información (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

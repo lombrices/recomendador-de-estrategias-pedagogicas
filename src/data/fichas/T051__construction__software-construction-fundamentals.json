@@ -1,0 +1,23 @@
+{
+  "id": "T051__construction__software-construction-fundamentals",
+  "tecnica": "T051",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-164",
+    "SB-165",
+    "SB-185",
+    "RV-070",
+    "RV-104",
+    "RV-122",
+    "RV-215"
+  ],
+  "aprendizaje": "Que el estudiante resuelva tareas de programación semanales y ejercicios de práctica con la IAG, comparando su solución con la que genera la IA. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos de la construcción se consolidan resolviendo problemas de forma regular. La práctica distribuida organiza el estudio en sesiones repetidas, lo que favorece la retención a largo plazo. Las tareas semanales (PR-1 y PR-3) y los bancos de ejercicios generados (PR-5 y PR-6) siguen esa lógica.",
+  "competencias": "Comparar la propia solución con la de la IA (PR-1 y PR-5) favorece la lectura y comprensión de código. Cuando la IA entrega la solución completa (rol productor en PR-3, PR-4 y PR-7), puede reemplazar el razonamiento algorítmico; PR-3 es un contraejemplo y su fuente reporta que copiar la solución baja la nota en las preguntas siguientes.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-6 describe la generación de un banco de ejercicios para el docente, sin actividad del estudiante.",
+    "PR-4 se realizó con aprendices de 10 a 17 años, no con estudiantes universitarios; revisar si corresponde al alcance del catálogo."
+  ]
+}

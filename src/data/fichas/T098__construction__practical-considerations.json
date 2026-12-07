@@ -1,0 +1,18 @@
+{
+  "id": "T098__construction__practical-considerations",
+  "tecnica": "T098",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "RV-174",
+    "RV-190"
+  ],
+  "aprendizaje": "Que el estudiante refuerce la lógica de programación y la depuración ordenando fragmentos de código en puzzles de Parsons generados por la IAG, con dificultad progresiva y preguntas de reflexión. Nivel: Construir.",
+  "utilidad": "La codificación requiere organizar instrucciones en un orden lógico correcto. El rompecabezas divide un contenido complejo en partes que deben unirse para alcanzar una meta. Un puzzle de Parsons aplica esa idea al código: las piezas existen y el estudiante debe ordenarlas.",
+  "competencias": "PR-2 favorece la lectura y comprensión de código y el razonamiento algorítmico, porque el estudiante ordena el código y responde preguntas de reflexión; la IA genera el puzzle y guía. En PR-1 un LLM resuelve los problemas, por lo que no trabaja competencias del estudiante.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 mide la exactitud de los LLM al resolver problemas de Parsons; no es una actividad de estudiantes. Revisar si es una práctica pedagógica.",
+    "El rompecabezas de la técnica es una dinámica de grupo (cada integrante estudia una parte y la comparte); los puzzles de Parsons son individuales. La técnica podría estar mal asignada."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "T042__professional-practice__communication-skills",
+  "tecnica": "T042",
+  "area": "professional-practice",
+  "subarea": "communication-skills",
+  "practicas": [
+    "RV-072",
+    "RV-227"
+  ],
+  "aprendizaje": "Que el estudiante formule preguntas por escrito en el foro del curso y comprenda las respuestas que recibe, redactadas con apoyo de la IAG. Nivel: Aplicar.",
+  "utilidad": "Las habilidades de comunicación incluyen leer, comprender y escribir para resolver problemas. El foro permite sintetizar ideas y compartirlas por escrito ante un grupo. En estas prácticas la IAG redacta o da las respuestas.",
+  "competencias": "El cruce no trabaja las competencias menos susceptibles a la IAG: en PR-1 la IA redacta para el ayudante y en PR-2 responde directamente al estudiante.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: las prácticas tratan de responder dudas del curso, no de desarrollar habilidades de comunicación del estudiante.",
+    "En PR-1 el ayudante publica como propias las respuestas generadas; revisar si debe mostrarse como contraejemplo."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "T099__professional-practice__professionalism",
+  "tecnica": "T099",
+  "area": "professional-practice",
+  "subarea": "professionalism",
+  "practicas": [
+    "RV-238"
+  ],
+  "aprendizaje": "Que el estudiante practique en entornos de aprendizaje diseñados como entornos de trabajo simulados. Nivel: Construir.",
+  "utilidad": "El profesionalismo incluye los estándares y prácticas de la comunidad profesional. La simulación permite ensayar en un contexto realista y da confianza en la práctica profesional. Un entorno de trabajo simulado acerca al estudiante a esas prácticas.",
+  "competencias": "No es posible saber si el cruce favorece las competencias menos susceptibles a la IAG: PR-1 es una recomendación general y no informa cómo participa la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 la RACI no registra participación de la IA ni actividad concreta; es una recomendación de diseño de cursos. Revisar si es una práctica con IAG."
+  ]
+}

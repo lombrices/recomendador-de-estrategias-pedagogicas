@@ -1,0 +1,16 @@
+{
+  "id": "T045__requirements__requirements-elicitation",
+  "tecnica": "T045",
+  "area": "requirements",
+  "subarea": "requirements-elicitation",
+  "practicas": [
+    "RV-082"
+  ],
+  "aprendizaje": "Que el estudiante elicite historias de usuario conversando con agentes de IAG que interpretan a miembros del equipo. Nivel: Aplicar.",
+  "utilidad": "La elicitación busca hacer surgir los requisitos a partir de las partes interesadas. El juego de roles ayuda a comprender a otros y a reconocer contextos y formas de pensar. Conversar con agentes que representan al líder técnico o al gerente de producto permite practicar la elicitación sin interlocutores reales.",
+  "competencias": "La técnica favorece la especificación de requisitos, porque el estudiante debe preguntar y convertir lo conversado en historias de usuario; la IA simula a los interlocutores (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 parece provenir del mismo estudio que RV-002 (ficha T045 × Ciclos de vida: agentes que interpretan a un equipo ágil); revisar si es la misma práctica."
+  ]
+}

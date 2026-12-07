@@ -1,0 +1,17 @@
+{
+  "id": "T058__testing__test-techniques",
+  "tecnica": "T058",
+  "area": "testing",
+  "subarea": "test-techniques",
+  "practicas": [
+    "RV-085",
+    "RV-224"
+  ],
+  "aprendizaje": "Que el estudiante analice artefactos de prueba y fragmentos de código para verificar si son correctos y encontrar errores lógicos, con o sin explicaciones de la IAG. Nivel: Analizar.",
+  "utilidad": "Las técnicas de prueba incluyen las basadas en la especificación y en fallas. El análisis de contenido fortalece el pensamiento crítico respecto de la información. Verificar a mano los escenarios que genera la IAG (PR-1) aplica ese análisis al trabajo de prueba.",
+  "competencias": "PR-1 trabaja directamente la evaluación crítica y la verificación de las salidas de la IA, porque el estudiante revisa los artefactos de prueba generados. En PR-2 el estudiante busca errores lógicos y la IA los explica, lo que favorece la lectura de código si el estudiante intenta antes de leer la explicación.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa para PR-2: detectar errores lógicos en fragmentos de C se acerca más a Construcción que a técnicas de prueba."
+  ]
+}

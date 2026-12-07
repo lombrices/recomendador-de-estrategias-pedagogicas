@@ -1,0 +1,14 @@
+{
+  "id": "T045__process__life-cycles",
+  "tecnica": "T045",
+  "area": "process",
+  "subarea": "life-cycles",
+  "practicas": [
+    "RV-002"
+  ],
+  "aprendizaje": "Que el estudiante discuta y negocie soluciones técnicas en las etapas del ciclo de vida, conversando con agentes de IAG que interpretan a miembros de un equipo ágil. Nivel: Aplicar.",
+  "utilidad": "Los ciclos de vida definen etapas y modelos de proceso, y su gestión exige coordinar a distintos roles. El juego de roles fortalece la empatía y ayuda a valorar desde distintos puntos de vista. Interactuar con agentes que representan al product manager, al tester o al arquitecto acerca al estudiante a esas perspectivas.",
+  "competencias": "La técnica favorece las habilidades de orden superior y el razonamiento sobre diseño y arquitectura, porque el estudiante debe negociar y decidir la solución técnica; la IA simula a los interlocutores (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

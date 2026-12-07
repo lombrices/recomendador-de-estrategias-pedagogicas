@@ -1,0 +1,19 @@
+{
+  "id": "T099__construction__software-construction-fundamentals",
+  "tecnica": "T099",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-265",
+    "RV-003",
+    "RV-176"
+  ],
+  "aprendizaje": "Que el estudiante programe en un entorno simulado (un equipo de desarrollo o un juego serio) en que personajes de IAG le asignan tareas, revisan su código y le dan pistas. Nivel: Construir.",
+  "utilidad": "Los fundamentos de la construcción se aplican en problemas parecidos a los de la práctica profesional. La simulación permite ensayar procedimientos en condiciones realistas y da confianza para el desempeño profesional. En PR-1 el estudiante implementa una historia de usuario con criterios de aceptación, como en un equipo real.",
+  "competencias": "La técnica favorece la especificación y el razonamiento algorítmico, porque el estudiante implementa la solución y la IA simula al revisor o a los personajes que dan pistas (PR-1 y PR-2). En PR-3 no se informa el rol de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-3 se realizó con niños; revisar si corresponde al alcance del catálogo.",
+    "PR-1 viene del mismo estudio que SB-264 (ficha T099 × Elicitación de requisitos) y RV-002 (ficha T045 × Ciclos de vida); ya figura como duplicado de RV-002, pero quedó en otra subárea."
+  ]
+}

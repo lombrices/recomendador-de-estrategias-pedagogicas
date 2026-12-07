@@ -1,0 +1,16 @@
+{
+  "id": "T079__testing__test-levels",
+  "tecnica": "T079",
+  "area": "testing",
+  "subarea": "test-levels",
+  "practicas": [
+    "RV-210"
+  ],
+  "aprendizaje": "Que el estudiante organice una estrategia de pruebas por niveles (unitarias, de integración y de sistema) con ejemplos de casos de prueba. Nivel: Sintetizar.",
+  "utilidad": "Las pruebas se hacen en distintos niveles según el objeto y el objetivo de la prueba. El esquema ofrece una visión de conjunto que ayuda a recordar las ideas esenciales. Una estrategia organizada por niveles cumple esa función para el plan de pruebas.",
+  "competencias": "En PR-1 la IA genera la estrategia y los ejemplos (rol productor), por lo que puede reemplazar la especificación de las pruebas si el estudiante no la revisa ni la adapta.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 el esquema lo genera la IA, no el estudiante; la técnica podría estar mal asignada."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "T026__design__software-design-processes",
+  "tecnica": "T026",
+  "area": "design",
+  "subarea": "software-design-processes",
+  "practicas": [
+    "RV-095"
+  ],
+  "aprendizaje": "Que el estudiante genere ideas de diseño con la IAG y las lleve a storyboards y prototipos en distintas fases del proceso de diseño. Nivel: Explicar.",
+  "utilidad": "El proceso de diseño avanza por etapas, desde la idea general hasta el diseño detallado. La lluvia de ideas dirigida permite incubar, desarrollar y analizar ideas hasta una solución viable. En PR-1 la IAG acompaña esas fases, desde la generación de ideas hasta el prototipo.",
+  "competencias": "La técnica favorece el razonamiento de diseño cuando la IA colabora en la generación de ideas. En la creación de storyboards y prototipos la IA genera el artefacto (rol productor), por lo que puede reemplazar parte del trabajo de diseño del estudiante (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 abarca más que una lluvia de ideas (storyboards y prototipos); la técnica cubre solo la primera fase."
+  ]
+}

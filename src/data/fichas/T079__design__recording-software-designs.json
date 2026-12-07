@@ -1,0 +1,14 @@
+{
+  "id": "T079__design__recording-software-designs",
+  "tecnica": "T079",
+  "area": "design",
+  "subarea": "recording-software-designs",
+  "practicas": [
+    "RV-207"
+  ],
+  "aprendizaje": "Que el estudiante elabore diagramas UML en la etapa de diseño y los corrija a partir de la retroalimentación de la IAG. Nivel: Sintetizar.",
+  "utilidad": "El registro del diseño documenta los modelos y descripciones que produce el diseño. El esquema ofrece una visión de conjunto y ejercita la síntesis de las ideas principales. Un diagrama UML sintetiza la estructura del sistema, y la retroalimentación ayuda a precisarlo.",
+  "competencias": "La técnica favorece el diseño y el modelado, porque el estudiante construye los diagramas y la IA solo los evalúa (PR-1). La práctica no pide contrastar la retroalimentación.",
+  "estado": "estructurada",
+  "pendientes": []
+}

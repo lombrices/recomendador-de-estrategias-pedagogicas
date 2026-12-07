@@ -1,0 +1,16 @@
+{
+  "id": "T096__testing__test-techniques",
+  "tecnica": "T096",
+  "area": "testing",
+  "subarea": "test-techniques",
+  "practicas": [
+    "SB-275"
+  ],
+  "aprendizaje": "Que el estudiante evalúe sus programas con casos de prueba y escenarios generados por la IAG dentro de un proyecto. Nivel: Construir.",
+  "utilidad": "Las técnicas de prueba sirven para diseñar casos de prueba de forma sistemática. Los proyectos colaborativos conectan el aprendizaje con el ámbito laboral. La IAG facilita obtener datos de entrada y escenarios para probar el programa.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA genera los casos de prueba y el estudiante los usa sin que se pida revisarlos (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 (Arora et al.) describe un uso individual del LLM, no un trabajo colaborativo."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "T001__construction__practical-considerations",
+  "tecnica": "T001",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-033",
+    "SB-114"
+  ],
+  "aprendizaje": "Que el estudiante registre por escrito cómo resolvió tareas de programación con ayuda de la IAG y reflexione sobre las respuestas que obtuvo del modelo. Nivel: Recordar.",
+  "utilidad": "La construcción está condicionada por restricciones reales y abarca la codificación, las pruebas y la calidad del código. El diario de aprendizaje ayuda a monitorear el propio progreso y a contrastar lo que se sabía con lo nuevo. Aplicado a la programación con IAG, deja constancia de qué pidió el estudiante, qué recibió y qué decidió hacer con ello.",
+  "competencias": "La técnica puede favorecer la evaluación crítica de las salidas de la IA, siempre que la reflexión pida juzgar las respuestas del modelo y no solo describirlas. En PR-2 la IA entrega las soluciones de código (rol productor), así que la resolución puede quedar en manos de la IA y la reflexión llega después.",
+  "estado": "estructurada",
+  "pendientes": []
+}

@@ -37,15 +37,22 @@ Todas las rutas se generan estáticamente con `generateStaticParams`.
 
 ## Datos
 
-`src/data/*.json` es la única fuente de datos:
+`src/data` contiene los **archivos originales del proyecto, sin modificar**, tal como se exportan de la
+planilla de la tesis. Para actualizar los datos, basta con reemplazarlos:
 
-- `areas.json`: áreas y subáreas de SWEBOK
-- `tecnicas.json`: las 100 técnicas didácticas
-- `fichas.json`: cada cruce técnica × subárea, con la lista de prácticas
-- `practicas.json`: las prácticas con IA, con quién hace qué en cada paso
+- `practicas.json`: catálogo de prácticas (541), con origen, clasificación, RACI, evidencia y calidad
+- `fichas/*.json`: una ficha por cruce técnica × subárea (140), con sus prácticas en orden
+- `tecnicas.json`: las 100 técnicas didácticas de la UnADM
+- `swebok.json`: áreas, subáreas y temas de SWEBOK v4
+- `roles-ia.json`: taxonomía del rol de la IA
 
-`src/lib/data.ts` (solo servidor) deriva todo lo demás: conteos del mapa, fichas por tema y por técnica,
-totales. Los componentes de cliente reciben solo lo que muestran.
+`src/lib/fuente.ts` lee esos archivos y `src/lib/data.ts` (solo servidor) los convierte a lo que muestra
+la herramienta y deriva todo lo demás: conteos del mapa, fichas por tema y por técnica, totales. Los
+componentes de cliente reciben solo lo que muestran.
+
+La herramienta muestra las prácticas que pertenecen a una ficha (379); las demás no tienen técnica o
+subárea asignada. Las pruebas (`npm test`) verifican que fichas y prácticas se apunten entre sí, que
+todo tipo de hallazgo tenga etiqueta y que los roles y niveles coincidan con los archivos.
 
 Las subáreas se identifican por **área + subárea**, porque SWEBOK repite identificadores entre áreas
 (por ejemplo, `practical-considerations` existe en Construcción y en Economía).
@@ -56,9 +63,10 @@ Las subáreas se identifican por **área + subárea**, porque SWEBOK repite iden
 src/
   app/            rutas (cada una con su .module.css)
   components/     piezas compartidas: encabezado, ícono de rol, barra de completitud, pasos
-  data/           datos en JSON
+  data/           archivos originales en JSON
   lib/
     catalogo.ts   niveles, roles de la IA, completitud, rutas (usable en cliente)
-    data.ts       acceso a datos (solo servidor)
+    fuente.ts     lectura de los archivos originales (solo servidor)
+    data.ts       conversión y consultas de datos (solo servidor)
     types.ts      tipos del dominio
 ```

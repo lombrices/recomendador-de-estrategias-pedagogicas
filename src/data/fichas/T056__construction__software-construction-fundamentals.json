@@ -1,0 +1,27 @@
+{
+  "id": "T056__construction__software-construction-fundamentals",
+  "tecnica": "T056",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-082",
+    "SB-111",
+    "SB-113",
+    "SB-160",
+    "SB-173",
+    "SB-197",
+    "SB-210",
+    "RV-018",
+    "RV-031",
+    "RV-034",
+    "RV-233"
+  ],
+  "aprendizaje": "Que el estudiante resuelva desafíos de programación en laboratorios y talleres con la IAG, usándola para entender conceptos, depurar, construir código y detectar errores en sus respuestas. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos de la construcción se consolidan programando. El taller facilita aprender haciendo y descubriendo, con la teoría y la práctica como una unidad. En PR-1 el docente muestra su proceso y los estudiantes construyen la versión mínima con la IAG; en PR-7 trabajan en parejas con la dinámica pensar, discutir y compartir.",
+  "competencias": "PR-7 trabaja directamente la evaluación crítica de las salidas de la IA, porque el estudiante detecta errores y alucinaciones en los árboles de Huffman. PR-8 y PR-10 trabajan el prompting y la especificación del problema. Cuando la IA explica o guía (PR-2, PR-4 y PR-5), el estudiante sigue escribiendo su código. En PR-6 la IA puede entregar la solución (rol productor), lo que puede reemplazar el razonamiento algorítmico.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-2 y PR-3 (KOGI) repiten la herramienta de otras fichas; revisar si son las mismas prácticas.",
+    "PR-9 y PR-11 no describen una actividad de taller ni el rol de la IA; revisar si tienen información suficiente para la ficha."
+  ]
+}

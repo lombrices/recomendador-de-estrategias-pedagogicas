@@ -1,0 +1,14 @@
+{
+  "id": "T051__testing__test-techniques",
+  "tecnica": "T051",
+  "area": "testing",
+  "subarea": "test-techniques",
+  "practicas": [
+    "RV-103"
+  ],
+  "aprendizaje": "Que el estudiante genere, evalúe y refine escenarios de prueba en ciclos sucesivos junto con la IAG. Nivel: Aplicar.",
+  "utilidad": "Las técnicas de prueba son procedimientos sistemáticos para diseñar casos de prueba. La práctica distribuida consolida el aprendizaje mediante intentos repetidos. Refinar los escenarios en varias iteraciones con la IAG sigue esa lógica.",
+  "competencias": "La técnica favorece la especificación de pruebas y la evaluación crítica de las salidas de la IA, porque el estudiante evalúa y refina los escenarios que construye con la IA como colaboradora (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

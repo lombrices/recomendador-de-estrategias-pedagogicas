@@ -1,0 +1,18 @@
+{
+  "id": "T004__construction__software-construction-fundamentals",
+  "tecnica": "T004",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-182",
+    "RV-051"
+  ],
+  "aprendizaje": "Que el estudiante organice en un mapa mental los conceptos y las partes de un problema de programación antes de escribir código, para recordarlos y representarlos de forma más simple. Nivel: Recordar.",
+  "utilidad": "Uno de los fundamentos de la construcción es minimizar la complejidad, porque las personas retienen poca información compleja a la vez. El mapa mental sirve para sintetizar un tema a partir de sus ideas principales, y sus componentes visuales favorecen el recuerdo. En las prácticas, el estudiante lo usa para estructurar la lógica de su programa antes de codificar.",
+  "competencias": "La técnica favorece la especificación y descomposición de problemas, porque el estudiante desglosa su proyecto en partes (PR-1) o estructura la lógica antes de codificar (PR-2). La IA aporta contenido al mapa como guía o colaboradora, pero el estudiante dirige el trabajo. Ninguna práctica pide verificar lo que aporta la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: las prácticas usan el mapa para planificar y descomponer un programa antes de codificar, lo que también corresponde a Estrategias y métodos de diseño. Con Fundamentos de la construcción solo coinciden en el principio de minimizar la complejidad.",
+    "El nivel de la técnica (Recordar) es más bajo que lo que piden las prácticas, que es descomponer y estructurar un problema."
+  ]
+}

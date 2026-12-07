@@ -1,0 +1,23 @@
+{
+  "id": "T095__construction__software-construction-fundamentals",
+  "tecnica": "T095",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-056",
+    "SB-158",
+    "SB-159",
+    "SB-180",
+    "SB-193",
+    "RV-006",
+    "RV-057"
+  ],
+  "aprendizaje": "Que el estudiante construya su comprensión de conceptos de programación respondiendo preguntas guía o socráticas, con la IAG como fuente de explicaciones o como tutor que pregunta. Nivel: Construir.",
+  "utilidad": "Los fundamentos de la construcción se apoyan en conceptos que el estudiante debe comprender, como punteros, estructuras o bucles. Las preguntas dirigidas desarrollan el análisis y el pensamiento crítico y comprometen al estudiante con la respuesta. Las prácticas usan preguntas guía para estudiar con la IAG (PR-1 y PR-4) o preguntas socráticas que formula la IA (PR-6 y PR-7).",
+  "competencias": "Cuando la IA pregunta y no entrega la solución (PR-6 y PR-7), la técnica favorece el razonamiento algorítmico y la descomposición de problemas. PR-4 suma el prompting y la verificación de las respuestas. En PR-1, PR-2 y PR-3 la IA explica y entrega ejemplos, por lo que el estudiante recibe la respuesta a las preguntas.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-5 tiene muy poca información (repasar con ChatGPT en sesiones de preguntas y respuestas) y no informa el rol de la IA.",
+    "PR-7 es una propuesta sin implementar."
+  ]
+}

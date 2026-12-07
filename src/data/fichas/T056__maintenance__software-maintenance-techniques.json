@@ -1,0 +1,15 @@
+{
+  "id": "T056__maintenance__software-maintenance-techniques",
+  "tecnica": "T056",
+  "area": "maintenance",
+  "subarea": "software-maintenance-techniques",
+  "practicas": [
+    "SB-259",
+    "SB-260"
+  ],
+  "aprendizaje": "Que el estudiante identifique code smells y refactorice código Java con la IAG, validando sus respuestas con análisis manual y herramientas estáticas. Nivel: Aplicar.",
+  "utilidad": "La reingeniería y la comprensión de programas son técnicas centrales del mantenimiento. El taller permite aprender haciendo y validar conocimientos en la práctica. Contrastar las respuestas de la IAG con herramientas como JDeodorant y SonarLint muestra los límites de la IA.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica y la verificación de las salidas de la IA, y la lectura y comprensión de código: el estudiante evalúa la detección de code smells (PR-1) e inspecciona, valida y mejora la refactorización (PR-2).",
+  "estado": "estructurada",
+  "pendientes": []
+}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { nombreNivel, ROL_ORDEN, ROLES } from "./catalogo";
 import {
   conteoCompletitud,
   getAreaDetalle,
@@ -10,7 +11,11 @@ import {
   getTecnicaDetalle,
   getTecnicasLista,
   getTotales,
+  HALLAZGOS,
+  referenciaCorta,
+  sinNivel,
 } from "./data";
+import { FICHAS_FUENTE, PRACTICAS_FUENTE, ROLES_FUENTE, TECNICAS_FUENTE } from "./fuente";
 
 describe("totales", () => {
   it("coinciden con el conjunto de datos", () => {
@@ -94,5 +99,50 @@ describe("conteoCompletitud", () => {
         { ...base, comp: "minima" },
       ]),
     ).toEqual([1, 0, 2]);
+  });
+});
+
+describe("archivos originales", () => {
+  it("las fichas y las prácticas se apuntan entre sí", () => {
+    const porId = new Map(PRACTICAS_FUENTE.map((p) => [p.id, p]));
+    for (const f of FICHAS_FUENTE) {
+      for (const id of f.practicas) {
+        const p = porId.get(id);
+        expect(p, `${f.id} → ${id}`).toBeDefined();
+        expect(p!.ficha).toBe(f.id);
+        expect([p!.tecnica, p!.area, p!.subarea]).toEqual([f.tecnica, f.area, f.subarea]);
+      }
+    }
+    const enFichas = new Set(FICHAS_FUENTE.flatMap((f) => f.practicas));
+    for (const p of PRACTICAS_FUENTE) expect(enFichas.has(p.id), p.id).toBe(p.ficha !== null);
+  });
+
+  it("todos los tipos de hallazgo tienen etiqueta", () => {
+    for (const p of PRACTICAS_FUENTE) for (const h of p.evidencia.tipo_hallazgo) expect(HALLAZGOS[h], h).toBeDefined();
+  });
+
+  it("los roles y niveles de la herramienta coinciden con los de los archivos", () => {
+    expect(ROLES_FUENTE.map((r) => [r.id, r.nombre]).sort()).toEqual(ROL_ORDEN.map((id) => [id, ROLES[id].nombre]).sort());
+    for (const t of TECNICAS_FUENTE) expect(t.nivel_taxonomico.nombre).toBe(nombreNivel(t.nivel_taxonomico.codigo));
+  });
+
+  it("los nombres en inglés de SWEBOK no traen caracteres de control", () => {
+    for (const a of getAreasLista()) {
+      const d = getAreaDetalle(a.id)!;
+      expect(d.en).not.toMatch(/[\u0000-\u001f]/);
+      for (const s of d.subs) expect(s.en).not.toMatch(/[\u0000-\u001f]/);
+    }
+  });
+});
+
+describe("conversión", () => {
+  it("referenciaCorta: estudio primario por autores y año; revisión por el estudio citado", () => {
+    expect(referenciaCorta({ tipo_fuente: "primario", referencia: 'Lau & Guo (2023) — "From Ban It" — ICER', estudio_primario: "Este estudio", paper_id: "p08-1" })).toBe("Lau & Guo (2023)");
+    expect(referenciaCorta({ tipo_fuente: "revision", referencia: null, estudio_primario: "[96]", paper_id: "P10" })).toBe("[96] (citado en P10)");
+  });
+
+  it("sinNivel quita el nivel del final del objetivo de aprendizaje", () => {
+    expect(sinNivel("Que el estudiante reflexione. Nivel: Recordar.")).toBe("Que el estudiante reflexione.");
+    expect(sinNivel("Sin nivel al final.")).toBe("Sin nivel al final.");
   });
 });

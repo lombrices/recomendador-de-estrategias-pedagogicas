@@ -1,0 +1,20 @@
+{
+  "id": "T098__construction__software-construction-fundamentals",
+  "tecnica": "T098",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-175",
+    "RV-041",
+    "RV-047",
+    "RV-107"
+  ],
+  "aprendizaje": "Que el estudiante complete sus programas ordenando bloques de código en puzzles de Parsons personalizados por la IAG a partir de su propio código o de sus errores. Nivel: Construir.",
+  "utilidad": "Minimizar la complejidad es un fundamento de la construcción, y un puzzle de Parsons reduce el problema a ordenar piezas conocidas. El rompecabezas permite abordar contenidos complicados por partes. Personalizar el puzzle según el código o los errores del estudiante (PR-1 y PR-4) lo ajusta a su dificultad concreta.",
+  "competencias": "PR-1 y PR-4 favorecen la lectura de código y el razonamiento algorítmico, porque el estudiante ordena el código en lugar de recibir la solución lista; la IA genera los insumos. PR-3 trabaja el prompting y la especificación, aunque la IA genera el código (rol productor).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-3 (redactar un prompt para que la IA genere código correcto) no sigue la lógica del rompecabezas; la técnica podría estar mal asignada.",
+    "El rompecabezas de la técnica es una dinámica de grupo; los puzzles de Parsons son individuales."
+  ]
+}

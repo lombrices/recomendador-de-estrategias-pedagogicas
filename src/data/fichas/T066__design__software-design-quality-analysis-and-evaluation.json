@@ -1,0 +1,14 @@
+{
+  "id": "T066__design__software-design-quality-analysis-and-evaluation",
+  "tecnica": "T066",
+  "area": "design",
+  "subarea": "software-design-quality-analysis-and-evaluation",
+  "practicas": [
+    "RV-096"
+  ],
+  "aprendizaje": "Que el estudiante evalúe la usabilidad de una interfaz con estudios de campo y recorridos cognitivos, y contraste su análisis con la retroalimentación de la IAG. Nivel: Analizar.",
+  "utilidad": "El análisis de la calidad del diseño usa técnicas de evaluación y atributos de calidad, como la usabilidad. El estudio de casos fortalece la capacidad de analizar información e interpretar situaciones. Un caso de evaluación de una interfaz concreta permite aplicar esas técnicas.",
+  "competencias": "La técnica favorece el razonamiento de diseño, porque el estudiante hace la evaluación de usabilidad; la IA evalúa ese trabajo (PR-1). La fuente advierte que la IA no detectó problemas visuales que las personas sí notaron, lo que muestra la necesidad de verificar su retroalimentación.",
+  "estado": "estructurada",
+  "pendientes": []
+}

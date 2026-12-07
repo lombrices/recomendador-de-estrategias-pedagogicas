@@ -1,0 +1,17 @@
+{
+  "id": "T066__construction__construction-technologies",
+  "tecnica": "T066",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "RV-059"
+  ],
+  "aprendizaje": "Que el estudiante, en el rol de ayudante, analice código con errores, escriba pruebas y formule hipótesis sobre la causa de cada error con apoyo de andamiaje. Nivel: Analizar.",
+  "utilidad": "El manejo de errores y el ciclo de retroalimentación de la construcción requieren diagnosticar fallas. El estudio de casos fortalece la capacidad de analizar información y comprender situaciones. Un caso de depuración presentado por agentes simulados da al estudiante un problema concreto para analizar.",
+  "competencias": "La técnica favorece la lectura y comprensión de código y el razonamiento sobre fallas, porque el estudiante escribe pruebas y plantea hipótesis; la IA simula a los agentes y guía sin resolver (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 se parece a SB-178 y SB-059 (agentes enseñables que piden ayuda para depurar, Ma et al.); revisar si es la misma práctica.",
+    "PR-1 sigue más la lógica del juego de roles (el estudiante hace de ayudante) que la del estudio de casos."
+  ]
+}

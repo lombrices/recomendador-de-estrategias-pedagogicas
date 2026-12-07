@@ -1,0 +1,16 @@
+{
+  "id": "T076__design__software-design-strategies-and-methods",
+  "tecnica": "T076",
+  "area": "design",
+  "subarea": "software-design-strategies-and-methods",
+  "practicas": [
+    "RV-113"
+  ],
+  "aprendizaje": "Que el estudiante compare varias soluciones alternativas generadas por la IAG para un mismo problema e identifique las diferencias entre sus enfoques. Nivel: Sintetizar.",
+  "utilidad": "Las estrategias y métodos de diseño ofrecen distintas formas de estructurar una solución. El cuadro comparativo expone con claridad los parámetros que se comparan y sustenta las decisiones. Organizar en un cuadro las alternativas que propone la IAG ayuda a ver ventajas y diferencias.",
+  "competencias": "La técnica puede favorecer el razonamiento de diseño y la evaluación crítica, si el estudiante compara las alternativas con criterios explícitos (PR-1). La IA genera los insumos y la práctica no indica que el estudiante elabore el cuadro.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no menciona un cuadro comparativo; solo describe que la IA ofrece alternativas. La técnica podría estar mal asignada."
+  ]
+}

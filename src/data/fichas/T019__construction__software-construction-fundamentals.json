@@ -1,0 +1,25 @@
+{
+  "id": "T019__construction__software-construction-fundamentals",
+  "tecnica": "T019",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-046",
+    "SB-047",
+    "SB-048",
+    "SB-096",
+    "SB-147",
+    "SB-176",
+    "RV-153",
+    "RV-154",
+    "RV-155"
+  ],
+  "aprendizaje": "Que el estudiante comprenda qué hace un programa a partir de ejemplos y explicaciones de código generados por la IAG, y que avance de ejemplos resueltos a escribir el código por sí mismo. Nivel: Explicar.",
+  "utilidad": "Construir para la verificación y minimizar la complejidad suponen entender lo que hace el código. La ejemplificación favorece la construcción conceptual y orienta sobre el contenido. Las herramientas de las prácticas acercan la explicación al código, por ejemplo línea a línea (PR-7) o según el contexto local (PR-8).",
+  "competencias": "La técnica favorece la lectura y comprensión de código, sobre todo cuando el estudiante evalúa las explicaciones (PR-1) o completa partes del código (PR-4). En la mayoría de las prácticas el estudiante solo lee lo que explica la IA. En PR-6 la IA entrega la solución completa (rol productor) y puede reemplazar el razonamiento algorítmico; la fuente la usa como condición de comparación.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-3 describe recursos que prepara el docente con Codex, sin actividad del estudiante.",
+    "PR-6 se reporta como condición de comparación frente a otra herramienta; revisar si debe mostrarse como contraejemplo."
+  ]
+}

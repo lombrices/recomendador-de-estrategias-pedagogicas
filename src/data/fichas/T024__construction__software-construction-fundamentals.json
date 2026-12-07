@@ -1,0 +1,14 @@
+{
+  "id": "T024__construction__software-construction-fundamentals",
+  "tecnica": "T024",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-162"
+  ],
+  "aprendizaje": "Que el estudiante comprenda la estructura de un código fuente a partir de cómics que la ilustran. Nivel: Explicar.",
+  "utilidad": "Minimizar la complejidad es un fundamento de la construcción, porque las personas retienen poca información compleja a la vez. La historieta informa sobre conceptos de forma amena y contextualiza un tema. Representar el código en viñetas puede facilitar su comprensión a estudiantes novatos.",
+  "competencias": "La técnica puede apoyar la lectura y comprensión de código, pero en PR-1 la IA genera el cómic y el estudiante solo lo lee. La práctica no pide contrastar el cómic con el código, así que no trabaja la evaluación de lo que genera la IA.",
+  "estado": "estructurada",
+  "pendientes": []
+}

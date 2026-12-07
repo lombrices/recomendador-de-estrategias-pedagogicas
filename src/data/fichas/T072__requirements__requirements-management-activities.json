@@ -1,0 +1,17 @@
+{
+  "id": "T072__requirements__requirements-management-activities",
+  "tecnica": "T072",
+  "area": "requirements",
+  "subarea": "requirements-management-activities",
+  "practicas": [
+    "RV-078"
+  ],
+  "aprendizaje": "Que el estudiante trace los requisitos hasta sus fuentes y compare su trazabilidad con la que propone la IAG. Nivel: Analizar.",
+  "utilidad": "La gestión de requisitos mantiene el acuerdo sobre qué se construirá y controla sus cambios, para lo que la trazabilidad es clave. El mapeo de procesos ayuda a organizar y jerarquizar información. Trazar requisitos a sus fuentes sigue esa lógica de relacionar elementos.",
+  "competencias": "Si la IA traza los requisitos (rol productor), puede reemplazar la especificación y el análisis del estudiante (PR-1). La fuente reporta que ChatGPT no superó a las personas, lo que hace necesaria la verificación.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 parece describir un estudio que compara a ChatGPT con personas, no una actividad de estudiantes; revisar si es una práctica pedagógica.",
+    "PR-1 no construye un mapa de procesos; la técnica podría estar mal asignada."
+  ]
+}

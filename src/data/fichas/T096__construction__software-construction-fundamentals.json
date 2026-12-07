@@ -1,0 +1,20 @@
+{
+  "id": "T096__construction__software-construction-fundamentals",
+  "tecnica": "T096",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-083",
+    "SB-198",
+    "SB-270",
+    "RV-083",
+    "RV-089"
+  ],
+  "aprendizaje": "Que el estudiante desarrolle una aplicación o un juego en un proyecto, usando la IAG para construir, entender y depurar el código, y que sea capaz de explicar lo que construyó. Nivel: Construir.",
+  "utilidad": "Los fundamentos de la construcción se aplican en proyectos reales, donde el código debe funcionar y poder mantenerse. Los proyectos colaborativos permiten trabajar los contenidos de forma integral y comprender distintos enfoques para una meta común. En PR-1 se pide equilibrar que el código funcione con poder explicarlo con las propias palabras.",
+  "competencias": "PR-1 favorece la lectura y comprensión de código y el prompting, porque el estudiante construye con la IA en pasos pequeños y debe explicar el resultado. PR-3 favorece la comprensión de código mediante explicaciones de la IA. En PR-2 y PR-5 la IA genera funcionalidades o diseños de algoritmos (rol productor), lo que puede reemplazar el razonamiento algorítmico; PR-5 conserva los prompts para analizar ese uso.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-3 (Arora et al.) describe un uso individual del LLM, no un trabajo colaborativo."
+  ]
+}

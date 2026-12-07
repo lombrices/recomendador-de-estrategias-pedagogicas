@@ -1,0 +1,21 @@
+{
+  "id": "T019__construction__practical-considerations",
+  "tecnica": "T019",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-008",
+    "SB-010",
+    "SB-038",
+    "SB-115",
+    "RV-168",
+    "RV-232"
+  ],
+  "aprendizaje": "Que el estudiante comprenda cómo se programa con IAG a partir de ejemplos: ejercicios y explicaciones generados, demostraciones en vivo del docente y versiones corregidas de su propio código. Nivel: Explicar.",
+  "utilidad": "Las consideraciones prácticas abarcan la codificación, las pruebas y la calidad bajo restricciones reales. La ejemplificación da sentido al contenido y puede desarrollar un pensamiento crítico. Las demostraciones en vivo (PR-3 y PR-4) muestran tanto los usos productivos de la IAG como sus respuestas incorrectas.",
+  "competencias": "La técnica favorece la evaluación crítica de las salidas de la IA cuando el ejemplo se analiza en clase: en PR-3 se comentan respuestas engañosas y en PR-4 el curso critica el código generado. En PR-1 y PR-2 el estudiante solo recibe material, y en PR-5 y PR-6 la IA corrige el código por él, lo que puede reemplazar la depuración propia.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-5 y PR-6 la IA corrige el código del estudiante; se parecen más a retroalimentación automática que a ejemplificación. La técnica podría estar mal asignada."
+  ]
+}

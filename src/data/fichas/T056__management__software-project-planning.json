@@ -1,0 +1,14 @@
+{
+  "id": "T056__management__software-project-planning",
+  "tecnica": "T056",
+  "area": "management",
+  "subarea": "software-project-planning",
+  "practicas": [
+    "RV-086"
+  ],
+  "aprendizaje": "Que el estudiante comprenda conceptos de metodologías ágiles como Scrum en talleres guiados por el docente con apoyo de la IAG. Nivel: Aplicar.",
+  "utilidad": "La planificación del proyecto incluye elegir y adaptar un modelo de ciclo de vida, y Scrum es uno de los más usados. El taller permite trabajar los conceptos de forma interactiva. La IAG se usa para explicar y ejemplificar esos conceptos.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA explica los conceptos (PR-1) y la práctica no pide verificar sus respuestas.",
+  "estado": "estructurada",
+  "pendientes": []
+}

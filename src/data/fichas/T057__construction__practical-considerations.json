@@ -1,0 +1,21 @@
+{
+  "id": "T057__construction__practical-considerations",
+  "tecnica": "T057",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-009",
+    "SB-122",
+    "RV-053",
+    "RV-054",
+    "RV-178"
+  ],
+  "aprendizaje": "Que el estudiante programe en pareja con apoyo de la IAG o con un agente que hace de compañero, y compare las soluciones y la retroalimentación de la IA con las de sus pares. Nivel: Aplicar.",
+  "utilidad": "La codificación y la calidad del código se benefician de la revisión entre pares. El trabajo cooperativo promueve el contraste de ideas y la búsqueda conjunta de soluciones. Comparar la solución de la pareja con la de la IAG (PR-2) o la retroalimentación automática con la de pares y docente (PR-5) da puntos de contraste.",
+  "competencias": "PR-2 y PR-5 favorecen la evaluación crítica de las salidas de la IA, porque el estudiante compara lo que propone la IA con lo que construye o discute con otros. En PR-4 la IA depura y refactoriza para la pareja, y la fuente reporta poco compromiso cuando la pareja era estudiante e IA (PR-3 y PR-4).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 (learnersourcing de ejercicios con Codex) describe sobre todo la generación de material; revisar el rol del estudiante.",
+    "PR-4 cita a Simaremare et al., igual que SB-221 y SB-222 (ficha T057 × Tecnologías de construcción); ya figura como duplicado, pero quedó en otra subárea."
+  ]
+}

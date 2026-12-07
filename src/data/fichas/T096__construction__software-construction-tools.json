@@ -1,0 +1,17 @@
+{
+  "id": "T096__construction__software-construction-tools",
+  "tecnica": "T096",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "SB-234",
+    "SB-273"
+  ],
+  "aprendizaje": "Que el estudiante desarrolle aplicaciones web en pareja usando la IAG para generar código, depurar, configurar el entorno y definir requisitos, y reflexione sobre ese uso. Nivel: Construir.",
+  "utilidad": "Las herramientas de construcción incluyen los entornos de desarrollo y su configuración. Los proyectos colaborativos conectan el aprendizaje con el ámbito laboral y desarrollan competencias profesionales. En PR-1 los proyectos crecen en complejidad, desde un juego en HTML hasta un sistema full stack.",
+  "competencias": "En PR-1 la IA genera código (rol productor), lo que puede reemplazar el razonamiento propio; la reflexión posterior puede favorecer la evaluación de ese uso. En PR-2 la IA entrega instrucciones y comandos listos para ejecutar, que el estudiante usa sin que se pida verificarlos.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-2 (Arora et al.) describe un uso individual del LLM, no un trabajo colaborativo."
+  ]
+}

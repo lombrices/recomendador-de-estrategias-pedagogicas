@@ -1,0 +1,17 @@
+{
+  "id": "T044__construction__managing-construction",
+  "tecnica": "T044",
+  "area": "construction",
+  "subarea": "managing-construction",
+  "practicas": [
+    "SB-181"
+  ],
+  "aprendizaje": "Que el estudiante trabaje en su proyecto de programación con sugerencias de la IAG alineadas con los objetivos que definió el docente. Nivel: Aplicar.",
+  "utilidad": "La gestión de la construcción incluye planificar y controlar el trabajo. La instrucción personalizada parte de objetivos de aprendizaje claros y acompaña a cada estudiante según sus necesidades. Que el docente fije los objetivos como contexto de la IA mantiene ese acompañamiento dentro del plan del curso.",
+  "competencias": "La técnica puede favorecer la descomposición de problemas, porque la IA orienta como guía y el estudiante resuelve (PR-1). La práctica no pide verificar las sugerencias de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: PR-1 trata de cómo el docente configura la herramienta, no de la gestión de la construcción de software.",
+    "PR-1 proviene del mismo estudio que SB-182 (MindScratch, ficha T004); revisar si es parte de la misma práctica."
+  ]
+}

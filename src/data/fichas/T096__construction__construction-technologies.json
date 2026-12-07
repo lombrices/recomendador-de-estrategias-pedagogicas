@@ -1,0 +1,22 @@
+{
+  "id": "T096__construction__construction-technologies",
+  "tecnica": "T096",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "SB-094",
+    "SB-267",
+    "SB-268",
+    "SB-276",
+    "RV-084",
+    "RV-200"
+  ],
+  "aprendizaje": "Que el estudiante desarrolle aplicaciones en proyectos, integrando modelos de IAG mediante APIs o usando la IAG para generar y combinar partes del código. Nivel: Construir.",
+  "utilidad": "Las tecnologías de construcción incluyen el diseño y uso de APIs y la construcción de sistemas distribuidos y en la nube. Los proyectos colaborativos permiten trabajar los contenidos de forma integral y conectar el aprendizaje con el ámbito laboral. Integrar una API de IAG en una aplicación (PR-1, PR-5 y PR-6) es una tarea profesional concreta.",
+  "competencias": "En PR-1, PR-5 y PR-6 la IAG es el objeto de estudio: el estudiante la integra en una aplicación y gestiona los prompts, lo que favorece el diseño y el prompting. En PR-2, PR-3 y PR-4 la IA genera la solución, los módulos o la combinación del código del equipo (rol productor), lo que puede reemplazar el razonamiento y la integración que debería hacer el estudiante.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1, PR-5 y PR-6 la RACI no registra participación de la IA como apoyo: la IAG es el contenido que se aprende a integrar. Revisar si corresponden al catálogo o si la RACI debe reflejar ese uso.",
+    "PR-2, PR-3 y PR-4 provienen del mismo estudio (Arora et al.) y describen usos individuales del LLM, no un trabajo colaborativo; la técnica podría estar mal asignada."
+  ]
+}

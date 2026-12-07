@@ -1,0 +1,16 @@
+{
+  "id": "T021__design__software-design-strategies-and-methods",
+  "tecnica": "T021",
+  "area": "design",
+  "subarea": "software-design-strategies-and-methods",
+  "practicas": [
+    "RV-222"
+  ],
+  "aprendizaje": "Que el estudiante consolide su comprensión del diseño de algoritmos enseñándole a un agente de IAG que actúa como aprendiz. Nivel: Explicar.",
+  "utilidad": "Las estrategias de diseño estructuran y guían la búsqueda de una solución. La técnica Feynman sirve para comprender y reconstruir ideas al enseñarlas de forma sencilla, y fortalece la resolución de problemas. Instruir a un agente aprendiz obliga a explicitar los pasos del diseño.",
+  "competencias": "La técnica favorece el razonamiento algorítmico, porque el estudiante debe explicar cómo resolver el problema; la IA simula al aprendiz y no entrega la solución (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: PR-1 trata del diseño de algoritmos, más cercano a la construcción o a fundamentos de computación que a las estrategias de diseño de software."
+  ]
+}

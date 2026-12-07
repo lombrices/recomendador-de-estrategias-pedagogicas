@@ -1,0 +1,16 @@
+{
+  "id": "T035__construction__construction-technologies",
+  "tecnica": "T035",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "RV-117"
+  ],
+  "aprendizaje": "Que el estudiante programe recibiendo consejos de sintaxis de la IAG mientras escribe el código. Nivel: Aplicar.",
+  "utilidad": "El ciclo de retroalimentación de la construcción se acorta cuando quien programa recibe indicaciones inmediatas. La demostración silenciosa refuerza la teoría con la práctica y estimula resolver problemas a partir de la observación. Un consejo de sintaxis en el momento puede cumplir ese papel.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA orienta la sintaxis como guía (PR-1), lo que apoya la escritura de código, pero no pide verificar ni razonar sobre el diseño.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no sigue la lógica de la demostración silenciosa, en que el estudiante observa una demostración sin explicación verbal; la técnica podría estar mal asignada."
+  ]
+}

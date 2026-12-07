@@ -1,0 +1,16 @@
+{
+  "id": "T096__testing__test-process",
+  "tecnica": "T096",
+  "area": "testing",
+  "subarea": "test-process",
+  "practicas": [
+    "SB-279"
+  ],
+  "aprendizaje": "Que el estudiante elabore a mano los artefactos de preparación de pruebas, los genere luego con la IAG y compare su precisión y cobertura. Nivel: Construir.",
+  "utilidad": "El proceso de pruebas incluye preparar casos de uso, matrices de trazabilidad y casos y guiones de prueba. Los proyectos colaborativos favorecen la transferencia de conocimientos a la práctica profesional. Comparar los artefactos propios con los de la IAG muestra qué cubre cada uno.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica de las salidas de la IA, la especificación de pruebas y el prompting, porque el estudiante hace primero los artefactos, itera los prompts y compara (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no describe trabajo en equipo; la técnica podría estar mal asignada."
+  ]
+}

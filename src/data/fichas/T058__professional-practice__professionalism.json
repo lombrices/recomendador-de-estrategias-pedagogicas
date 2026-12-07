@@ -1,0 +1,14 @@
+{
+  "id": "T058__professional-practice__professionalism",
+  "tecnica": "T058",
+  "area": "professional-practice",
+  "subarea": "professionalism",
+  "practicas": [
+    "RV-012"
+  ],
+  "aprendizaje": "Que el estudiante analice imágenes producidas por modelos de texto a imagen e identifique estereotipos e injusticias sociales en ellas. Nivel: Analizar.",
+  "utilidad": "El profesionalismo incluye adherir a códigos de ética y considerar el impacto del software en la sociedad. El análisis de contenido fortalece el pensamiento crítico respecto de la información. Examinar los sesgos de un modelo generativo concreta esa reflexión ética.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica de las salidas de la IA, porque el estudiante examina lo que genera el modelo para detectar sesgos (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

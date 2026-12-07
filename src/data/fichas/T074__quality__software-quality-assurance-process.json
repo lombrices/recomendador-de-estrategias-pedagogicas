@@ -1,0 +1,21 @@
+{
+  "id": "T074__quality__software-quality-assurance-process",
+  "tecnica": "T074",
+  "area": "quality",
+  "subarea": "software-quality-assurance-process",
+  "practicas": [
+    "RV-056",
+    "RV-098",
+    "RV-152",
+    "RV-258",
+    "RV-259"
+  ],
+  "aprendizaje": "Que el estudiante analice el código y las respuestas que genera la IAG con criterios explícitos de corrección y calidad, y decida de forma fundamentada si los acepta, los corrige o los rechaza. Nivel: Analizar.",
+  "utilidad": "El aseguramiento de la calidad evalúa si el producto cumple sus requisitos funcionales y de calidad, y la verificación comprueba que se construye según lo especificado. Valorar una salida de la IAG antes de aceptarla es un ejercicio de aseguramiento del producto a pequeña escala: el estudiante fija criterios, contrasta la salida con ellos y decide. La fuente de PR-1 muestra por qué hace falta: el 92 % de los estudiantes aceptó información incorrecta de la IA.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica y la verificación de las salidas de la IA, que es la competencia que más se repite en la revisión terciaria. Esto se cumple cuando el estudiante es quien valora (PR-1, PR-4 y PR-5); en PR-2 la IA evalúa la tarea y en PR-3 la valoración la hacen los docentes.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-2 y PR-3 no valora el estudiante: en PR-2 la IA da retroalimentación que se compara con la de expertos y en PR-3 los docentes intentan identificar tareas hechas por la IA. La técnica o la subárea podrían estar mal asignadas.",
+    "PR-4 tiene como subárea secundaria Consideraciones prácticas (Construcción); revisar cuál corresponde."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "T041__construction__practical-considerations",
+  "tecnica": "T041",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-004",
+    "SB-005",
+    "SB-011",
+    "SB-039",
+    "SB-068",
+    "SB-116",
+    "SB-123",
+    "RV-142",
+    "RV-219"
+  ],
+  "aprendizaje": "Que el estudiante demuestre en tareas y exámenes prácticos que puede escribir, depurar y refactorizar código, con o sin apoyo de la IAG, según lo que permita la evaluación. Nivel: Aplicar.",
+  "utilidad": "Las consideraciones prácticas abarcan la codificación, las pruebas y la calidad bajo restricciones reales. El examen práctico comprueba que el estudiante puede transferir lo aprendido a una tarea concreta. Con la IAG cambian las condiciones de esa comprobación: algunas prácticas la integran al examen (PR-5, PR-6 y PR-7) y otras la excluyen (PR-9) o la usan para generar variantes de las tareas (PR-8).",
+  "competencias": "PR-5 trabaja directamente la evaluación crítica de las salidas de la IA y la lectura de código, porque el estudiante debe encontrar errores insertados en código generado. PR-1, PR-2 y PR-4 piden depurar o refactorizar con la IA como evaluadora, lo que exige comprender el código. En PR-3, PR-4 y PR-6 la IA genera el código (rol productor) y puede reemplazar el razonamiento propio. PR-9 protege esas competencias al evaluar sin acceso a la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1, PR-2 y PR-3 vienen del mismo estudio (Choudhuri et al.) y describen tareas de laboratorio, no exámenes; la técnica podría estar mal asignada.",
+    "PR-7 y PR-8 provienen de Lau y Guo y tratan de que la IA genere problemas o variantes de tareas; revisar si son la misma práctica.",
+    "En PR-9 la IA no participa: es una medida para excluirla de la evaluación. Revisar si se mantiene como práctica con IAG."
+  ]
+}

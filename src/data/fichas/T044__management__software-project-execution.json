@@ -1,0 +1,14 @@
+{
+  "id": "T044__management__software-project-execution",
+  "tecnica": "T044",
+  "area": "management",
+  "subarea": "software-project-execution",
+  "practicas": [
+    "RV-088"
+  ],
+  "aprendizaje": "Que el estudiante se oriente y documente el avance de su proyecto con un asistente de IAG integrado en el tablero Kanban del equipo. Nivel: Aplicar.",
+  "utilidad": "La ejecución del proyecto incluye implementar los planes, monitorear el avance e informar. La instrucción personalizada da un acompañamiento cercano según las necesidades de cada persona. Integrar el asistente en el tablero Kanban lo vincula con el seguimiento del trabajo.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA explica y orienta (PR-1), y la práctica no pide verificar sus respuestas.",
+  "estado": "estructurada",
+  "pendientes": []
+}

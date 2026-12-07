@@ -1,0 +1,20 @@
+{
+  "id": "T051__construction__practical-considerations",
+  "tecnica": "T051",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "RV-052",
+    "RV-157",
+    "RV-173",
+    "RV-179",
+    "RV-187"
+  ],
+  "aprendizaje": "Que el estudiante practique de forma repetida la resolución y depuración de ejercicios con la IAG, con retroalimentación y dificultad ajustadas a su nivel. Nivel: Aplicar.",
+  "utilidad": "La codificación, las pruebas y la calidad del código mejoran con práctica repetida bajo condiciones reales. La práctica distribuida desarrolla una rutina de estudio constante y consolida el aprendizaje. Ajustar la dificultad al nivel del estudiante (PR-4) y revisar el código con análisis estático (PR-5) sostienen esa rutina.",
+  "competencias": "PR-1 muestra el riesgo de que la IA genere la solución (rol productor): según la fuente, solo el 30 % de los estudiantes verificó las soluciones de la IA. Cuando la IA guía o explica los errores (PR-1 y PR-2), el estudiante sigue leyendo y depurando su código. PR-5 favorece la verificación, porque el código se revisa con análisis estático.",
+  "estado": "estructurada",
+  "pendientes": [
+    "Ninguna práctica muestra repetición espaciada en el tiempo; la técnica podría estar mal asignada."
+  ]
+}

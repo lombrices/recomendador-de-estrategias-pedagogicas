@@ -1,0 +1,16 @@
+{
+  "id": "T094__professional-practice__professionalism",
+  "tecnica": "T094",
+  "area": "professional-practice",
+  "subarea": "professionalism",
+  "practicas": [
+    "RV-036"
+  ],
+  "aprendizaje": "Que el estudiante documente en un portafolio digital su proceso de resolución de problemas y valore cuándo la IAG mejoró o dificultó su comprensión. Nivel: Construir.",
+  "utilidad": "El profesionalismo incluye la documentación y el análisis de alternativas. El portafolio de evidencias desarrolla el propio proceso de aprendizaje y fortalece la autocrítica. Registrar cuándo la IAG ayudó o estorbó convierte su uso en objeto de reflexión.",
+  "competencias": "La técnica favorece la evaluación crítica del uso de la IA y las habilidades de orden superior, porque el estudiante valora su efecto en su propia comprensión (PR-1). No se informa qué rol cumple la IA al resolver los problemas.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: PR-1 trata de reflexionar sobre el aprendizaje con IA, no de un aspecto del profesionalismo."
+  ]
+}

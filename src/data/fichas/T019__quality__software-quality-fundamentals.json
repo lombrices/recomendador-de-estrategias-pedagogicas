@@ -1,0 +1,14 @@
+{
+  "id": "T019__quality__software-quality-fundamentals",
+  "tecnica": "T019",
+  "area": "quality",
+  "subarea": "software-quality-fundamentals",
+  "practicas": [
+    "RV-045"
+  ],
+  "aprendizaje": "Que el estudiante distinga código de buena y mala calidad a partir de ejemplos contrastados, y comprenda por qué importa la calidad del software. Nivel: Explicar.",
+  "utilidad": "Los fundamentos de la calidad buscan definir y comunicar qué es calidad para todas las partes interesadas. La ejemplificación favorece la construcción conceptual y da sentido al discurso. Ejemplos elaborados de buen y mal código hacen visible un concepto que, explicado en abstracto, es difícil de captar.",
+  "competencias": "La técnica puede favorecer la lectura y comprensión de código y la evaluación crítica, si el análisis en clase pide justificar por qué un ejemplo es mejor que otro (PR-1). La IA solo genera los ejemplos para el docente.",
+  "estado": "estructurada",
+  "pendientes": []
+}

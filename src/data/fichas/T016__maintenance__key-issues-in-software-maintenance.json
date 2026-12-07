@@ -1,0 +1,16 @@
+{
+  "id": "T016__maintenance__key-issues-in-software-maintenance",
+  "tecnica": "T016",
+  "area": "maintenance",
+  "subarea": "key-issues-in-software-maintenance",
+  "practicas": [
+    "RV-062"
+  ],
+  "aprendizaje": "Que el estudiante prediga y explique la salida de fragmentos de código respondiendo las preguntas de un tutor de IAG, para corregir sus ideas erróneas. Nivel: Explicar.",
+  "utilidad": "Un problema clave del mantenimiento es entender software escrito por otra persona para encontrar sus fallas. La autoexplicación ayuda a integrar lo nuevo con lo que ya se sabe y a asumir un rol activo. Predecir qué hace un código ajeno ejercita esa comprensión.",
+  "competencias": "La técnica favorece la lectura y comprensión de código, porque el estudiante predice la salida y la IA actúa como guía, sin darle la respuesta (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: PR-1 busca corregir concepciones erróneas sobre Java, no resolver un problema de mantenimiento. Podría corresponder a Construcción."
+  ]
+}

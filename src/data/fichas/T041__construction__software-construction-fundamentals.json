@@ -1,0 +1,26 @@
+{
+  "id": "T041__construction__software-construction-fundamentals",
+  "tecnica": "T041",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-042",
+    "SB-087",
+    "SB-150",
+    "SB-151",
+    "SB-166",
+    "SB-224",
+    "SB-250",
+    "RV-020",
+    "RV-069",
+    "RV-123"
+  ],
+  "aprendizaje": "Que el estudiante demuestre en exámenes y desafíos prácticos que puede resolver problemas de programación y analizar código, en evaluaciones rediseñadas para un contexto en que existe la IAG. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos de la construcción, como construir para la verificación, se comprueban mejor resolviendo problemas reales. El examen práctico sirve para comprobar que se cuenta con las competencias del área. La IAG permite adaptar los problemas al nivel o interés de cada estudiante (PR-2 y PR-3) y apoyar la corrección (PR-1 y PR-4).",
+  "competencias": "Las prácticas en que el estudiante analiza código propio de cada examen (PR-2) o recibe retroalimentación sobre su solución (PR-4) favorecen la lectura y comprensión de código. En PR-6, PR-7 y PR-10 la IA genera código o el diseño del algoritmo (rol productor), lo que puede reemplazar el razonamiento algorítmico. En PR-5, PR-8 y PR-9 no se informa el rol de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 es una práctica de corrección docente (la IA califica y el docente ajusta); no es un examen práctico para el estudiante en sentido estricto.",
+    "PR-7 describe ejercicios resueltos con ChatGPT, no un examen; la técnica podría estar mal asignada."
+  ]
+}

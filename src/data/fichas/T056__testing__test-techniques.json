@@ -1,0 +1,16 @@
+{
+  "id": "T056__testing__test-techniques",
+  "tecnica": "T056",
+  "area": "testing",
+  "subarea": "test-techniques",
+  "practicas": [
+    "SB-219"
+  ],
+  "aprendizaje": "Que el estudiante revise y corrija las precondiciones, poscondiciones e invariantes de un programa generado por la IAG, y siga las variables con distintas entradas. Nivel: Aplicar.",
+  "utilidad": "Las técnicas de prueba incluyen las basadas en la especificación y en la estructura del código. El taller permite aprender haciendo. Revisar los comentarios de precondiciones e invariantes y trazar el programa conecta la especificación con la ejecución.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica de las salidas de la IA y la lectura y comprensión de código, porque el estudiante revisa y corrige el programa generado (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: precondiciones, poscondiciones e invariantes corresponden también a Modelado (Modelos y métodos) o a Tecnologías de construcción (diseño por contrato)."
+  ]
+}

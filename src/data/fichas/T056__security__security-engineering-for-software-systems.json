@@ -1,0 +1,16 @@
+{
+  "id": "T056__security__security-engineering-for-software-systems",
+  "tecnica": "T056",
+  "area": "security",
+  "subarea": "security-engineering-for-software-systems",
+  "practicas": [
+    "RV-100"
+  ],
+  "aprendizaje": "Que el estudiante trabaje la detección de ataques XSS, la ingeniería social y el phishing en un curso práctico que usa la IAG para automatizar tareas de programación web. Nivel: Aplicar.",
+  "utilidad": "La ingeniería de seguridad abarca la construcción y las pruebas de seguridad y la gestión de vulnerabilidades. El taller permite adquirir destrezas técnicas haciendo. La propuesta combina programación web con ejercicios de detección de ataques.",
+  "competencias": "No es posible saber si el cruce favorece las competencias menos susceptibles a la IAG: PR-1 es una propuesta no probada y no informa el rol de la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 es un diseño de curso sin implementar; revisar si tiene información suficiente para la ficha."
+  ]
+}

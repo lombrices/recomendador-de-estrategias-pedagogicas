@@ -1,0 +1,16 @@
+{
+  "id": "T044__requirements__requirements-specification",
+  "tecnica": "T044",
+  "area": "requirements",
+  "subarea": "requirements-specification",
+  "practicas": [
+    "RV-076"
+  ],
+  "aprendizaje": "Que el estudiante redacte y refine historias de usuario junto con la IAG. Nivel: Aplicar.",
+  "utilidad": "La especificación registra los requisitos para comunicarlos, por ejemplo en lenguaje natural estructurado o con criterios de aceptación. La instrucción personalizada permite avanzar al propio ritmo con retroalimentación. Refinar historias con la IAG en idas y vueltas da esa retroalimentación sobre cada historia.",
+  "competencias": "La técnica favorece la especificación de requisitos, porque el estudiante construye las historias con la IA como colaboradora (PR-1). La práctica no indica con qué criterios se evalúan las historias.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no muestra acompañamiento personalizado ni avance por etapas; la técnica podría estar mal asignada."
+  ]
+}

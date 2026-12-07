@@ -1,0 +1,16 @@
+{
+  "id": "T099__design__recording-software-designs",
+  "tecnica": "T099",
+  "area": "design",
+  "subarea": "recording-software-designs",
+  "practicas": [
+    "RV-050"
+  ],
+  "aprendizaje": "Que el estudiante genere mockups de interfaz con la IAG a partir de descripciones y los ajuste. Nivel: Construir.",
+  "utilidad": "El registro del diseño documenta los modelos y descripciones que produce el diseño, incluidos los de la interfaz. La simulación permite explorar procedimientos y probar ideas. Un mockup simula la interfaz antes de construirla.",
+  "competencias": "La IA genera el mockup (rol productor), lo que puede reemplazar parte del diseño; el ajuste posterior puede favorecer la evaluación de lo que genera la IA (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no simula una situación profesional; la técnica podría estar mal asignada (un mockup es un prototipo, no una simulación)."
+  ]
+}

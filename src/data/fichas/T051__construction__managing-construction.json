@@ -1,0 +1,16 @@
+{
+  "id": "T051__construction__managing-construction",
+  "tecnica": "T051",
+  "area": "construction",
+  "subarea": "managing-construction",
+  "practicas": [
+    "RV-236"
+  ],
+  "aprendizaje": "Que el estudiante alterne tareas resueltas sin IAG con tareas guiadas por la IAG a lo largo del curso. Nivel: Aplicar.",
+  "utilidad": "La gestión de la construcción incluye planificar el trabajo. La práctica distribuida organiza el estudio en sesiones a lo largo del tiempo, lo que favorece la retención. Alternar tareas con y sin IAG aplica esa organización para preservar la resolución independiente de problemas.",
+  "competencias": "La técnica protege las competencias menos susceptibles a la IAG, porque reserva tareas sin IA para la resolución independiente; en las tareas guiadas la IA orienta sin dar la solución (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: PR-1 trata de cómo se planifica un curso, no de la gestión de la construcción de software."
+  ]
+}

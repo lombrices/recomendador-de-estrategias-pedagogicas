@@ -1,0 +1,17 @@
+{
+  "id": "T100__maintenance__software-maintenance-techniques",
+  "tecnica": "T100",
+  "area": "maintenance",
+  "subarea": "software-maintenance-techniques",
+  "practicas": [
+    "RV-158"
+  ],
+  "aprendizaje": "Que quien programa comprenda el código relacionado con una prueba que falla recorriendo una visita guiada generada por la IAG, con explicaciones paso a paso. Nivel: Construir.",
+  "utilidad": "La comprensión de programas es una técnica central del mantenimiento, sobre todo para encontrar fallas en código ajeno. La visita guiada lleva a recorrer un contenido de forma ordenada y vivencial. Un recorrido por los segmentos de código implicados en una falla aplica esa idea al mantenimiento.",
+  "competencias": "La técnica puede apoyar la lectura y comprensión de código, aunque la IA explica cada segmento y entrega la respuesta (PR-1). La práctica no pide verificar las explicaciones.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no indica que participen estudiantes (habla de quien programa); revisar si es una práctica pedagógica.",
+    "El code tour se parece a una visita guiada solo de forma metafórica; la técnica (visitas virtuales 360) podría estar mal asignada."
+  ]
+}

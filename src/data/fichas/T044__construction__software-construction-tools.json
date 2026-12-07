@@ -1,0 +1,24 @@
+{
+  "id": "T044__construction__software-construction-tools",
+  "tecnica": "T044",
+  "area": "construction",
+  "subarea": "software-construction-tools",
+  "practicas": [
+    "SB-063",
+    "SB-184",
+    "SB-216",
+    "RV-026",
+    "RV-132",
+    "RV-145",
+    "RV-214",
+    "RV-223"
+  ],
+  "aprendizaje": "Que el estudiante resuelva ejercicios de programación y depuración en su entorno de trabajo con un asistente de IAG integrado que lo orienta según sus dudas y errores. Nivel: Aplicar.",
+  "utilidad": "Los entornos de desarrollo y las plataformas visuales son herramientas centrales de la construcción. La instrucción personalizada acompaña a cada estudiante de forma cercana y con retroalimentación oportuna. Integrar el asistente en la herramienta, como Jupyter (PR-6 a PR-8) o Scratch (PR-2), lleva esa ayuda al lugar donde el estudiante programa.",
+  "competencias": "Cuando el asistente explica y orienta sin entregar soluciones (PR-1, PR-4, PR-6 y PR-8), el estudiante sigue depurando y leyendo su código. En PR-2 la IA traduce el seudocódigo a bloques (rol productor), aunque el estudiante revisa y ensambla el resultado; esa revisión favorece la evaluación de lo que genera la IA.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-6, PR-7 y PR-8 describen la misma herramienta (KOGI, Kuramitsu et al.) con usos casi iguales; pueden ser la misma práctica citada por tres revisiones.",
+    "PR-1 usa un asistente basado en CodeHelp y PR-4 cita a Liffiton et al. (autores de CodeHelp); revisar si coinciden con las prácticas de CodeHelp de la ficha T044 × Consideraciones prácticas."
+  ]
+}

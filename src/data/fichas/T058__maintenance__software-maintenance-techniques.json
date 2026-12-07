@@ -1,0 +1,14 @@
+{
+  "id": "T058__maintenance__software-maintenance-techniques",
+  "tecnica": "T058",
+  "area": "maintenance",
+  "subarea": "software-maintenance-techniques",
+  "practicas": [
+    "RV-102"
+  ],
+  "aprendizaje": "Que el estudiante comprenda una base de código heredada analizándola con apoyo de la IAG. Nivel: Analizar.",
+  "utilidad": "La comprensión de programas es una técnica central del mantenimiento, porque antes de modificar un sistema hay que entender lo que hace. El análisis de contenido fortalece el pensamiento crítico respecto de la información que se lee. La IAG puede acelerar la lectura de un código que el estudiante no escribió.",
+  "competencias": "La técnica puede favorecer la lectura y comprensión de código, aunque la IA actúa como explicadora y entrega la respuesta (PR-1). La práctica no pide contrastar las explicaciones con el código.",
+  "estado": "estructurada",
+  "pendientes": []
+}

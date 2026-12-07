@@ -1,0 +1,19 @@
+{
+  "id": "T096__construction__practical-considerations",
+  "tecnica": "T096",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-120",
+    "SB-161",
+    "SB-269",
+    "SB-274"
+  ],
+  "aprendizaje": "Que el estudiante desarrolle proyectos de software en que diseña la solución y usa la IAG para generar código de apoyo, detectar errores y documentar. Nivel: Construir.",
+  "utilidad": "Las consideraciones prácticas abarcan el diseño en la construcción, la codificación y la calidad. Los proyectos colaborativos favorecen la transferencia de conocimientos y el desarrollo de competencias profesionales. En PR-1 el estudiante diseña y la IAG genera el código base, lo que deja el foco en el diseño.",
+  "competencias": "PR-1 favorece la especificación y el diseño, porque el estudiante define lo que la IA debe generar. En PR-3 el estudiante revisa los problemas que identifica la IA, lo que puede favorecer la lectura de código. En PR-4 la IA escribe los comentarios y el README (rol productor), lo que puede reemplazar la comprensión que exige documentar. En PR-2 la IA evalúa el trabajo del grupo para el docente.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-3 y PR-4 (Arora et al.) describen usos individuales del LLM, no un trabajo colaborativo; la técnica podría estar mal asignada."
+  ]
+}

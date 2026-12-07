@@ -1,0 +1,17 @@
+{
+  "id": "T056__construction__construction-technologies",
+  "tecnica": "T056",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "RV-185",
+    "RV-201"
+  ],
+  "aprendizaje": "Que el estudiante programe haciendo, en sesiones prácticas en que escribe código junto con la IAG o resuelve ejercicios generados por ella en contextos cercanos. Nivel: Aplicar.",
+  "utilidad": "Las tecnologías de construcción se aprenden aplicándolas a problemas concretos. El taller permite aprender haciendo y ver la teoría y la práctica como una unidad. La IAG aporta sugerencias en la escritura del código (PR-1) o ejercicios contextualizados que hacen más cercana la práctica (PR-2).",
+  "competencias": "PR-1 puede favorecer el razonamiento propio, porque el estudiante alterna sus aportes con los de la IA como colaboradora y dirige el trabajo. En PR-2 la IA solo genera los ejercicios para el docente, y el estudiante los resuelve.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: las prácticas no tratan de una tecnología de construcción concreta."
+  ]
+}

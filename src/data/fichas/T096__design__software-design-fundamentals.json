@@ -1,0 +1,16 @@
+{
+  "id": "T096__design__software-design-fundamentals",
+  "tecnica": "T096",
+  "area": "design",
+  "subarea": "software-design-fundamentals",
+  "practicas": [
+    "RV-140"
+  ],
+  "aprendizaje": "Que el estudiante se concentre en el diseño creativo y en resolver problemas de alto nivel en un proyecto Arduino, delegando en la IAG el código de bajo nivel. Nivel: Construir.",
+  "utilidad": "Los fundamentos del diseño incluyen el pensamiento de diseño y los problemas clave que debe resolver una solución. Los proyectos colaborativos trabajan los contenidos de forma integral. Delegar el código de bajo nivel deja más tiempo para las decisiones de diseño.",
+  "competencias": "La técnica puede favorecer el diseño y la resolución de problemas de alto nivel. La IA genera el código de bajo nivel (rol productor), lo que reemplaza la construcción de esa parte (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no describe trabajo en equipo; la técnica podría estar mal asignada."
+  ]
+}

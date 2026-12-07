@@ -1,0 +1,16 @@
+{
+  "id": "T066__requirements__requirements-analysis",
+  "tecnica": "T066",
+  "area": "requirements",
+  "subarea": "requirements-analysis",
+  "practicas": [
+    "SB-280"
+  ],
+  "aprendizaje": "Que el estudiante analice un caso de estudio y lo modele en diagramas UML de casos de uso, clases y secuencia, revisando y editando lo que propone la IAG. Nivel: Analizar.",
+  "utilidad": "El análisis de requisitos busca revelar los requisitos reales detrás de lo elicitado, a menudo mediante modelos. El estudio de casos fortalece la capacidad de analizar información. Partir de un caso concreto da al estudiante el contexto para decidir qué modelar.",
+  "competencias": "La técnica favorece la especificación y el modelado cuando el estudiante revisa, edita o dibuja a mano los diagramas. Cuando la IA genera los elementos de modelado o el código PlantUML (rol productor), puede reemplazar ese trabajo (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: modelar diagramas de clases y secuencia se acerca también a Modelado (Modelos y métodos) o a Diseño."
+  ]
+}

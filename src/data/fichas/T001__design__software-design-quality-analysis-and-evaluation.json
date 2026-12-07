@@ -1,0 +1,16 @@
+{
+  "id": "T001__design__software-design-quality-analysis-and-evaluation",
+  "tecnica": "T001",
+  "area": "design",
+  "subarea": "software-design-quality-analysis-and-evaluation",
+  "practicas": [
+    "RV-212"
+  ],
+  "aprendizaje": "Que el estudiante revise sus soluciones de diseño y explique por escrito el razonamiento detrás de sus decisiones. Nivel: Recordar.",
+  "utilidad": "El análisis y la evaluación de la calidad del diseño incluyen revisiones y técnicas para valorar si un diseño cumple atributos de calidad. El diario de aprendizaje permite autoevaluarse y tomar contacto con el propio razonamiento. Escribir por qué se tomó cada decisión de diseño es una revisión hecha por el propio autor.",
+  "competencias": "La técnica favorece el razonamiento de diseño, porque obliga a justificar las decisiones (PR-1). La práctica no indica que la IA participe, así que no trabaja la verificación de sus salidas.",
+  "estado": "estructurada",
+  "pendientes": [
+    "En PR-1 la IA no participa en ningún paso. Revisar si es una práctica con IAG o una recomendación general sobre reflexión."
+  ]
+}

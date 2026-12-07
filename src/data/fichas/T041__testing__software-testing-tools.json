@@ -1,0 +1,16 @@
+{
+  "id": "T041__testing__software-testing-tools",
+  "tecnica": "T041",
+  "area": "testing",
+  "subarea": "software-testing-tools",
+  "practicas": [
+    "SB-190"
+  ],
+  "aprendizaje": "Que el estudiante pruebe APIs con una herramienta de pruebas, usando la IAG para entender la API, elegir estrategias de prueba y resolver errores. Nivel: Aplicar.",
+  "utilidad": "Las herramientas de prueba apoyan la ejecución sistemática de pruebas, y elegirlas y usarlas bien es parte de la subárea. El examen práctico entrena habilidades que deben transferirse a tareas reales. Probar autenticación, autorización y gateway en Postman reproduce un trabajo profesional.",
+  "competencias": "La técnica puede favorecer la especificación de pruebas, porque la IA sugiere estrategias como guía y el estudiante las aplica (PR-1). Cuando la IA propone soluciones a los errores, el estudiante podría aceptarlas sin verificarlas; la práctica no pide comprobarlas.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 describe una actividad práctica de laboratorio, no un examen; la técnica podría estar mal asignada."
+  ]
+}

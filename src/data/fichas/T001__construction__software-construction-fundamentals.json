@@ -1,0 +1,17 @@
+{
+  "id": "T001__construction__software-construction-fundamentals",
+  "tecnica": "T001",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-092",
+    "RV-093"
+  ],
+  "aprendizaje": "Que el estudiante compare su código con el que propone la IAG y registre por escrito qué aprendió, cómo verificó las respuestas y cómo lo aplicaría a otro problema. Nivel: Recordar.",
+  "utilidad": "Los fundamentos de la construcción incluyen minimizar la complejidad y construir para la verificación. El diario de aprendizaje permite comparar los saberes anteriores con los nuevos y monitorear el propio progreso. Al registrar la comparación entre su versión y la de la IAG (PR-1) o cómo verificó las respuestas (PR-2), el estudiante deja explícitos esos criterios.",
+  "competencias": "La técnica favorece la evaluación crítica y la verificación de las salidas de la IA, porque PR-2 pide explicar cómo se comprobó la exactitud de las respuestas. También favorece la lectura y comprensión de código, porque PR-1 pide comparar dos versiones del mismo programa.",
+  "estado": "estructurada",
+  "pendientes": [
+    "Las prácticas piden comparar, verificar y transferir lo aprendido, lo que supera el nivel Recordar de la técnica."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "T057__construction__managing-construction",
+  "tecnica": "T057",
+  "area": "construction",
+  "subarea": "managing-construction",
+  "practicas": [
+    "RV-257"
+  ],
+  "aprendizaje": "Que el estudiante discuta con sus pares las salidas de la IAG y depure el código en conjunto durante actividades grupales de programación. Nivel: Aplicar.",
+  "utilidad": "La gestión de la construcción incluye organizar y controlar el trabajo del equipo. El trabajo cooperativo favorece el intercambio de ideas, la búsqueda conjunta de soluciones y la toma de decisiones. Discutir entre pares lo que entrega la IAG convierte esas salidas en materia de decisión del grupo.",
+  "competencias": "La técnica puede favorecer la evaluación crítica de las salidas de la IA y la lectura de código, porque el grupo las discute y depura (PR-1). Según la RACI, la IA actúa como generadora de insumos, es decir, el grupo trabaja a partir de sus salidas.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: PR-1 trata del trabajo grupal en programación, no de la gestión de la construcción."
+  ]
+}

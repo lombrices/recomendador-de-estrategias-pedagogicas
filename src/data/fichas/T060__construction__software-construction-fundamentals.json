@@ -1,0 +1,16 @@
+{
+  "id": "T060__construction__software-construction-fundamentals",
+  "tecnica": "T060",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-110"
+  ],
+  "aprendizaje": "Que el estudiante reciba una corrección que identifica las fortalezas y debilidades de su trabajo, preparada por el docente con apoyo de la IAG. Nivel: Analizar.",
+  "utilidad": "El análisis de hechos ayuda a entender el origen de un problema y a comprobar si hay datos suficientes antes de concluir. Identificar fortalezas y debilidades de un trabajo de programación aplica esa lógica a la corrección. La relación con los fundamentos de la construcción es indirecta.",
+  "competencias": "El cruce no trabaja las competencias menos susceptibles a la IAG desde el estudiante: la IA evalúa para el docente (PR-1).",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 es una práctica de corrección docente; no muestra al estudiante analizando hechos. La técnica podría estar mal asignada."
+  ]
+}

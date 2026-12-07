@@ -1,0 +1,16 @@
+{
+  "id": "T006__design__software-design-processes",
+  "tecnica": "T006",
+  "area": "design",
+  "subarea": "software-design-processes",
+  "practicas": [
+    "RV-197"
+  ],
+  "aprendizaje": "Que el estudiante recorra de forma iterativa la planificación y el diseño de una solución de software, con un tutor de IAG que orienta su razonamiento. Nivel: Recordar.",
+  "utilidad": "Los procesos de diseño avanzan por etapas, desde el diseño de alto nivel hasta el detallado. El pensamiento de diseño es iterativo: sus etapas se repiten hasta llegar al producto final y ayudan a identificar lo conocido y lo ambiguo de un problema. Esa lógica coincide con un tutor que acompaña el razonamiento por iteraciones.",
+  "competencias": "La técnica puede favorecer el diseño y el razonamiento sobre la solución, porque la IA actúa como guía y no entrega el diseño (PR-1). La práctica no describe qué produce el estudiante ni cómo se evalúa.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 no muestra las etapas propias del pensamiento de diseño, como partir de las necesidades del usuario, idear o prototipar; solo menciona razonamiento iterativo. La técnica podría estar mal asignada."
+  ]
+}

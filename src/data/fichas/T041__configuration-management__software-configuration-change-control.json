@@ -1,0 +1,14 @@
+{
+  "id": "T041__configuration-management__software-configuration-change-control",
+  "tecnica": "T041",
+  "area": "configuration-management",
+  "subarea": "software-configuration-change-control",
+  "practicas": [
+    "SB-006"
+  ],
+  "aprendizaje": "Que el estudiante aplique los comandos y procedimientos de Git y GitHub para registrar cambios, administrar ramas y proponerlos mediante un pull request. Nivel: Aplicar.",
+  "utilidad": "El control de cambios de la configuración define cómo se solicitan, aprueban e implementan los cambios. El examen práctico comprueba que se pueden transferir los aprendizajes a una tarea real. Enviar un pull request a un repositorio protegido reproduce ese flujo de solicitud y aprobación.",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG: la IA explica los comandos (PR-1) y el estudiante los aplica. La práctica no pide verificar si lo que explica la IA es correcto.",
+  "estado": "estructurada",
+  "pendientes": []
+}

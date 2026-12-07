@@ -1,0 +1,18 @@
+{
+  "id": "T099__requirements__requirements-elicitation",
+  "tecnica": "T099",
+  "area": "requirements",
+  "subarea": "requirements-elicitation",
+  "practicas": [
+    "SB-264",
+    "SB-266"
+  ],
+  "aprendizaje": "Que el estudiante elicite requisitos conversando con partes interesadas simuladas por la IAG y los sintetice en historias de usuario o diagramas. Nivel: Construir.",
+  "utilidad": "La elicitación busca hacer surgir los requisitos a partir de las partes interesadas, y una elicitación deficiente produce requisitos incompletos. La simulación permite ensayar situaciones profesionales y tomar decisiones con incertidumbre. Varias partes interesadas simuladas (PR-1 y PR-2) muestran perspectivas distintas sobre un mismo sistema.",
+  "competencias": "La técnica favorece la especificación y descomposición de problemas, porque el estudiante debe preguntar, integrar lo que dicen varias partes interesadas y expresarlo en historias de usuario (PR-1) o diagramas entidad-relación (PR-2). La IA simula a los interlocutores y no entrega los requisitos.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 viene del mismo estudio que SB-265 y RV-002; ya figura como duplicado de RV-002, que está en la ficha T045 × Ciclos de vida. Revisar en qué ficha debe quedar.",
+    "PR-2 termina en diagramas entidad-relación, que corresponden a modelado de datos más que a elicitación."
+  ]
+}

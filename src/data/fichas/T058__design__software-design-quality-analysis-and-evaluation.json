@@ -1,0 +1,14 @@
+{
+  "id": "T058__design__software-design-quality-analysis-and-evaluation",
+  "tecnica": "T058",
+  "area": "design",
+  "subarea": "software-design-quality-analysis-and-evaluation",
+  "practicas": [
+    "RV-024"
+  ],
+  "aprendizaje": "Que el estudiante analice si una solución generada por la IAG respeta principios de diseño, como SOLID, y documente los errores o problemas de diseño en un informe. Nivel: Analizar.",
+  "utilidad": "El análisis de la calidad del diseño usa revisiones y atributos de calidad para evaluar un diseño. El análisis de contenido fortalece el pensamiento crítico y permite contrastar puntos de vista con orden lógico. Revisar una solución de la IAG contra principios explícitos es una revisión de diseño a pequeña escala.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica de las salidas de la IA y el razonamiento de diseño, porque el estudiante juzga la solución contra principios como SOLID (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "T058__requirements__requirements-validation",
+  "tecnica": "T058",
+  "area": "requirements",
+  "subarea": "requirements-validation",
+  "practicas": [
+    "RV-077"
+  ],
+  "aprendizaje": "Que el estudiante identifique inconsistencias en requisitos escritos en lenguaje natural y compare su análisis con el que hace la IAG. Nivel: Analizar.",
+  "utilidad": "La validación de requisitos busca confianza en que estos representan las necesidades reales, mediante revisiones. El análisis de contenido permite contrastar con orden lógico puntos de vista contradictorios o similares. Comparar la detección de la IAG con la manual muestra lo que cada una encuentra.",
+  "competencias": "La técnica favorece la evaluación crítica de las salidas de la IA y la especificación de requisitos, siempre que el estudiante haga también la revisión manual y compare (PR-1). La fuente reporta que ChatGPT no superó a las personas.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-1 parece describir un estudio que compara a ChatGPT con personas, no una actividad de estudiantes; revisar si es una práctica pedagógica."
+  ]
+}

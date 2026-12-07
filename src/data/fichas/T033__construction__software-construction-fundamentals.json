@@ -1,0 +1,14 @@
+{
+  "id": "T033__construction__software-construction-fundamentals",
+  "tecnica": "T033",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-186"
+  ],
+  "aprendizaje": "Que el estudiante defienda y revise sus respuestas sobre conceptos de programación frente a un compañero virtual que las cuestiona. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos de la construcción se apoyan en conceptos que el estudiante debe entender bien para aplicarlos. El debate permite discutir puntos de vista con sustento y aporta elementos de juicio para decidir. Que la IAG cuestione las respuestas ayuda a enfrentar el sesgo de confirmación.",
+  "competencias": "La técnica favorece las habilidades de orden superior, porque el estudiante debe sostener o corregir su respuesta ante objeciones (PR-1). La IA simula al compañero y no entrega la solución.",
+  "estado": "estructurada",
+  "pendientes": []
+}

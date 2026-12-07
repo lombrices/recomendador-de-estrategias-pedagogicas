@@ -1,0 +1,26 @@
+{
+  "id": "T056__construction__practical-considerations",
+  "tecnica": "T056",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "SB-110",
+    "SB-112",
+    "SB-169",
+    "SB-170",
+    "RV-035",
+    "RV-188",
+    "RV-235",
+    "RV-277",
+    "RV-278",
+    "RV-280"
+  ],
+  "aprendizaje": "Que el estudiante depure su código en sesiones prácticas con la IAG y aprenda a formular prompts estructurados para obtener pistas y explicaciones útiles. Nivel: Aplicar.",
+  "utilidad": "La codificación y las pruebas en la construcción exigen encontrar y corregir errores bajo condiciones reales. El taller permite aprender haciendo y adquirir destrezas técnicas. Las prácticas combinan la depuración con la IAG y el aprendizaje explícito de cómo pedirle ayuda (PR-3, PR-5 y PR-6).",
+  "competencias": "La técnica favorece el prompting cuando se enseñan prompts estructurados (PR-3 y PR-6) o se refinan para encontrar errores lógicos (PR-5). Cuando la IA da pistas (PR-1 y PR-10), el estudiante sigue leyendo y depurando su código. Cuando la IA corrige o escribe el código (PR-2, PR-4 y PR-8), puede reemplazar la depuración propia; PR-4 muestra un uso superficial en que el estudiante copia y pega.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-4 se reporta como el uso superficial frente al estructurado de PR-3; revisar si debe marcarse como contraejemplo.",
+    "PR-1 y PR-2 (KOGI) repiten la herramienta de las fichas T044 y T051 × Herramientas de construcción; revisar si son las mismas prácticas."
+  ]
+}

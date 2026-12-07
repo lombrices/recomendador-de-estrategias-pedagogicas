@@ -1,0 +1,14 @@
+{
+  "id": "T044__security__software-security-engineering-and-processes",
+  "tecnica": "T044",
+  "area": "security",
+  "subarea": "software-security-engineering-and-processes",
+  "practicas": [
+    "RV-099"
+  ],
+  "aprendizaje": "Que el estudiante resuelva tareas de seguridad con un tutor de IAG que le da pistas y preguntas sin entregar la respuesta. Nivel: Aplicar.",
+  "utilidad": "La ingeniería de seguridad busca incorporar la seguridad en el proceso de desarrollo. La instrucción personalizada fragmenta el trabajo y da retroalimentación oportuna. Un tutor que usa el contexto del editor y de la terminal puede orientar según lo que hace cada estudiante.",
+  "competencias": "La técnica favorece las habilidades de orden superior y el razonamiento sobre el problema, porque la IA guía con preguntas exploratorias y no da respuestas directas (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

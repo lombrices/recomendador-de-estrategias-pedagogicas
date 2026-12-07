@@ -1,0 +1,23 @@
+{
+  "id": "T019__construction__construction-technologies",
+  "tecnica": "T019",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "SB-079",
+    "RV-143",
+    "RV-150",
+    "RV-246",
+    "RV-269",
+    "RV-271"
+  ],
+  "aprendizaje": "Que el estudiante comprenda conceptos y técnicas de programación a partir de ejemplos y explicaciones de código generados por la IAG, incluidos ejemplos de su propio código corregido. Nivel: Explicar.",
+  "utilidad": "Las tecnologías de construcción incluyen mecanismos concretos, como el manejo de errores o el análisis del rendimiento, que se entienden mejor con casos. La ejemplificación da sentido al discurso y orienta sobre el contenido. La IAG permite producir muchos ejemplos y explicaciones con rapidez, tanto para el docente (PR-2, PR-3 y PR-6) como para el estudiante (PR-1).",
+  "competencias": "El cruce trabaja poco las competencias menos susceptibles a la IAG. En la mayoría de las prácticas la IA explica o genera el material y el estudiante lo recibe (PR-1, PR-2, PR-3 y PR-6), y en PR-5 la IA entrega el código ya corregido. Solo PR-4 trabaja el prompting.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-2 y PR-3 citan a Sarsa et al. y describen lo mismo (Codex genera ejercicios y explicaciones para el docente); pueden ser la misma práctica reportada por dos revisiones.",
+    "PR-4 (aplicar un catálogo de patrones de prompts) no sigue la lógica de la ejemplificación; la técnica podría estar mal asignada.",
+    "La subárea es dudosa: las prácticas tratan de explicaciones de código en general y no de una tecnología de construcción concreta."
+  ]
+}

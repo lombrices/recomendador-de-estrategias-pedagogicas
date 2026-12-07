@@ -1,0 +1,14 @@
+{
+  "id": "T095__construction__construction-technologies",
+  "tecnica": "T095",
+  "area": "construction",
+  "subarea": "construction-technologies",
+  "practicas": [
+    "RV-065"
+  ],
+  "aprendizaje": "Que el estudiante analice un error comparando una solución correcta con una incorrecta, escriba pistas para guiar a otro y las ajuste después de ver las pistas de la IAG. Nivel: Construir.",
+  "utilidad": "El manejo de errores es parte de las tecnologías de construcción. Las preguntas dirigidas desarrollan habilidades de análisis y síntesis y llevan a dejar un rol pasivo. Formular pistas obliga a entender el error lo bastante como para orientar a otro hacia la solución.",
+  "competencias": "La técnica favorece la lectura y comprensión de código y la evaluación crítica de las salidas de la IA, porque el estudiante escribe sus propias pistas y luego las contrasta con las de la IA (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

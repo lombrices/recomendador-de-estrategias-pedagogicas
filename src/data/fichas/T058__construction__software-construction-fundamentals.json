@@ -1,0 +1,14 @@
+{
+  "id": "T058__construction__software-construction-fundamentals",
+  "tecnica": "T058",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "RV-032"
+  ],
+  "aprendizaje": "Que el estudiante analice las soluciones que genera la IAG y compruebe si cumplen los resultados esperados de cada ejercicio. Nivel: Analizar.",
+  "utilidad": "Construir para la verificación supone poder comprobar que el código hace lo que se espera. El análisis de contenido fortalece el pensamiento crítico respecto de la información. Dar los resultados esperados junto con el ejercicio ofrece un criterio claro para validar la solución.",
+  "competencias": "La técnica trabaja directamente la evaluación crítica y la verificación de las salidas de la IA y la lectura de código, porque el estudiante valida la solución contra los resultados esperados (PR-1).",
+  "estado": "estructurada",
+  "pendientes": []
+}

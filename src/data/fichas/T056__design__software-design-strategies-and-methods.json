@@ -1,0 +1,14 @@
+{
+  "id": "T056__design__software-design-strategies-and-methods",
+  "tecnica": "T056",
+  "area": "design",
+  "subarea": "software-design-strategies-and-methods",
+  "practicas": [
+    "RV-025"
+  ],
+  "aprendizaje": "Que el estudiante descomponga problemas complejos de orientación a objetos en pasos y aprenda a dar contexto al formular prompts. Nivel: Aplicar.",
+  "utilidad": "Las estrategias y métodos de diseño, como el diseño orientado a objetos, estructuran la búsqueda de una solución. El taller permite adquirir destrezas haciendo. Descomponer el problema antes de pedir ayuda a la IAG aplica esa estrategia.",
+  "competencias": "La técnica favorece la especificación y descomposición de problemas y el prompting, porque el estudiante divide el problema y da contexto a la IA (PR-1). No se informa qué rol cumple la IA.",
+  "estado": "estructurada",
+  "pendientes": []
+}

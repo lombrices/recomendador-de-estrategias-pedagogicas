@@ -1,0 +1,24 @@
+{
+  "id": "T032__construction__software-construction-fundamentals",
+  "tecnica": "T032",
+  "area": "construction",
+  "subarea": "software-construction-fundamentals",
+  "practicas": [
+    "SB-054",
+    "SB-152",
+    "SB-167",
+    "SB-188",
+    "SB-213",
+    "RV-068",
+    "RV-225"
+  ],
+  "aprendizaje": "Que el estudiante responda cuestionarios sobre sintaxis, lógica y su propio código, para comprobar que entiende lo que programa. Nivel: Aplicar.",
+  "utilidad": "Construir para la verificación supone que el código pueda revisarse y comprenderse. El cuestionario permite recoger información de manera ordenada y concreta. La IAG facilita al docente generar preguntas por tema y nivel (PR-1, PR-5 y PR-7) o sobre el código de cada estudiante (PR-2).",
+  "competencias": "Cuando el estudiante responde por sí mismo, la técnica favorece la lectura y comprensión de código; PR-2 lo hace con preguntas sobre su propio código. En PR-3 y PR-4 el estudiante responde con ChatGPT, que entrega las respuestas (rol productor), lo que puede reemplazar esas competencias. En PR-1, PR-5 y PR-7 la IA solo genera las preguntas para el docente.",
+  "estado": "estructurada",
+  "pendientes": [
+    "PR-5 y PR-7 citan a Doughty et al. y describen lo mismo (GPT-4 genera preguntas de opción múltiple para programación introductoria); pueden ser la misma práctica.",
+    "PR-4 y PR-6 describen lo mismo (responder cuestionarios de un curso de PHP con ChatGPT); revisar si PR-6 es el estudio de Al Hajj y Sah citado por una revisión.",
+    "PR-3 describe un uso que no conviene (responder sin haber estudiado); revisar si debe marcarse como contraejemplo."
+  ]
+}

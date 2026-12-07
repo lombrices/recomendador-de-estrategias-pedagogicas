@@ -1,0 +1,14 @@
+{
+  "id": "T021__construction__practical-considerations",
+  "tecnica": "T021",
+  "area": "construction",
+  "subarea": "practical-considerations",
+  "practicas": [
+    "RV-270"
+  ],
+  "aprendizaje": "Que el estudiante consolide cómo se depura código enseñándole a un agente de IAG que actúa como aprendiz. Nivel: Explicar.",
+  "utilidad": "La depuración es parte de la codificación y de las pruebas en la construcción. La técnica Feynman sirve para comprender y reconstruir ideas al tener que enseñarlas de forma sencilla. Un agente que hace de aprendiz obliga al estudiante a hacer explícito cómo encuentra y corrige errores.",
+  "competencias": "La técnica favorece la lectura y comprensión de código y el razonamiento sobre fallas, porque el estudiante debe explicar cómo depurar (PR-1). La IA simula al aprendiz y no aporta la solución.",
+  "estado": "estructurada",
+  "pendientes": []
+}

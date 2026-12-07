@@ -1,0 +1,17 @@
+{
+  "id": "T044__design__software-design-fundamentals",
+  "tecnica": "T044",
+  "area": "design",
+  "subarea": "software-design-fundamentals",
+  "practicas": [
+    "RV-090",
+    "RV-097"
+  ],
+  "aprendizaje": "Que el estudiante descomponga problemas y aclare conceptos de algoritmos y orientación a objetos con un tutor de IAG que lo orienta paso a paso. Nivel: Aplicar.",
+  "utilidad": "Los fundamentos del diseño incluyen los principios y problemas clave que un diseño debe resolver, como la descomposición. La instrucción personalizada fragmenta el aprendizaje en etapas y atiende las dudas de cada estudiante. Una orientación paso a paso apoya ese avance gradual (PR-1).",
+  "competencias": "PR-1 favorece la especificación y descomposición de problemas, porque la IA guía y el estudiante descompone. PR-2 trabaja poco las competencias menos susceptibles a la IAG, porque la IA explica la teoría y el estudiante recibe la respuesta.",
+  "estado": "estructurada",
+  "pendientes": [
+    "La subárea es dudosa: las prácticas tratan de recursión, estructuras de datos, eficiencia y teoría de orientación a objetos, que se acercan más a Construcción o a fundamentos de computación que a los fundamentos del diseño de software."
+  ]
+}

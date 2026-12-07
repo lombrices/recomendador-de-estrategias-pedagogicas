@@ -1,0 +1,14 @@
+{
+  "id": "T044__models-and-methods__modeling",
+  "tecnica": "T044",
+  "area": "models-and-methods",
+  "subarea": "modeling",
+  "practicas": [
+    "RV-261"
+  ],
+  "aprendizaje": "Que el estudiante diseñe diagramas entidad-relación y los mejore con retroalimentación de la IAG guiada por rúbricas. Nivel: Aplicar.",
+  "utilidad": "El modelado requiere expresar bien los modelos, con su sintaxis y su semántica. La instrucción personalizada mejora la retroalimentación al atender lo que necesita cada estudiante. Una rúbrica da a la IAG criterios explícitos para comentar cada diagrama.",
+  "competencias": "La técnica favorece el diseño y el modelado, porque el estudiante construye el diagrama y la IA solo lo evalúa (PR-1). La práctica no pide contrastar la retroalimentación con la rúbrica.",
+  "estado": "estructurada",
+  "pendientes": []
+}
