@@ -63,6 +63,12 @@
   color: var(--text-2);
 }
 
+.etiquetaEntrevista {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .evitar {
   border-color: #f0c9c1;
   color: #9a2b1a;

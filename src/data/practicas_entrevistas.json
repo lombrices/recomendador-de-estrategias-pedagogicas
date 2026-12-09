@@ -1,0 +1,1283 @@
+{
+  "version": "1.2",
+  "generado": "2026-12-09",
+  "fuente": {
+    "planilla": "Conclusiones_sintesis_entrevistas_1.xlsx",
+    "hojas": {
+      "Entrevistas": "Prácticas"
+    }
+  },
+  "nota": "Prácticas con IAG descritas por académicos en las entrevistas del proyecto FONDECYT, seleccionadas para la herramienta (columna «¿Incluir en la herramienta?» = Incluir). Sigue el formato de practicas.json. El id es EN- seguido del código del fragmento (sesión, participante y número). Por anonimato, la referencia solo usa códigos y no hay citas textuales (cita: null). origen.fila es la fila de la hoja Prácticas. tipo_hallazgo es 'percepcion' porque la práctica la relata la persona entrevistada. La clasificación (técnica, área, subárea y nivel), el nombre, la descripción y la RACI fueron validados por la autora el 2026-12-09. ficha es null cuando la práctica no tiene técnica o cuando su cruce todavía no tiene ficha (ver calidad.observaciones). Cuando dos fragmentos describen la misma práctica se fusionan en una sola entrada; los dos fragmentos aparecen en origen.referencia y evidencia.ubicacion.",
+  "conteos": {
+    "practicas": 14,
+    "con_ficha_existente": 7,
+    "cruce_nuevo": 6,
+    "sin_tecnica": 1
+  },
+  "practicas": [
+    {
+      "id": "EN-S08-P13-13",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 25,
+        "paper_id": null,
+        "referencia": "Entrevista S08 (P13), ND",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T074",
+      "area": "requirements",
+      "subarea": "requirements-specification",
+      "secundaria": null,
+      "ficha": null,
+      "nivel_asignado": null,
+      "descripcion_planilla": "Control de historias de usuario: escriben en papel, la IA evalúa con la rúbrica; eligen 3 observaciones, las aceptan o rechazan y reescriben (70 % sin IA, 30 % con IA).",
+      "nombre": "Aceptar o rechazar las observaciones de la IA sobre historias de usuario",
+      "descripcion": "El estudiante escribe historias de usuario en papel y la IA las evalúa con la rúbrica del docente. El estudiante elige tres observaciones, decide si las acepta o las rechaza, lo justifica y reescribe las historias. La evaluación pondera 70 % el trabajo sin IA y 30 % el trabajo con IA.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Entregar la rúbrica y configurar la evaluación de la IA",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Escribir las historias de usuario en papel",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P3",
+          "actividad": "Evaluar las historias con la rúbrica del docente",
+          "origen_paso": "fuente",
+          "estudiante": null,
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "evaluador",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P4",
+          "actividad": "Elegir tres observaciones, aceptarlas o rechazarlas y justificar",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P5",
+          "actividad": "Reescribir las historias de usuario",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Implementada (experimento de investigación)",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S08-P13-13",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "completa",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": [
+          "Cruce nuevo: falta crear la ficha T074__requirements__requirements-specification."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S04-P07-07",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 17,
+        "paper_id": null,
+        "referencia": "Entrevista S04 (P07), ND",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T058",
+      "area": "requirements",
+      "subarea": "requirements-validation",
+      "secundaria": null,
+      "ficha": "T058__requirements__requirements-validation",
+      "nivel_asignado": null,
+      "descripcion_planilla": "Revisar requisitos con IA para detectar ambigüedades y conflictos, y discutir si la IA acertó.",
+      "nombre": "Revisar requisitos con la IA y discutir si acertó",
+      "descripcion": "El estudiante usa la IA para revisar sus requisitos y detectar ambigüedades y conflictos, y luego discute si las observaciones de la IA son correctas.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Plantear la revisión de requisitos con IA",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Pedir a la IA que detecte ambigüedades y conflictos en los requisitos",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "evaluador",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P3",
+          "actividad": "Discutir si las observaciones de la IA son correctas",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": "C",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "En uso",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S04-P07-07",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "parcial",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": []
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S11-P18-01",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 28,
+        "paper_id": null,
+        "referencia": "Entrevista S11 (P18), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T066",
+      "area": "requirements",
+      "subarea": "requirements-elicitation",
+      "secundaria": null,
+      "ficha": null,
+      "nivel_asignado": null,
+      "descripcion_planilla": "La IA genera una problemática y en clase se discuten los requisitos y cómo obtenerlos y validarlos.",
+      "nombre": "Discutir requisitos a partir de un caso generado por la IA",
+      "descripcion": "La IA genera una problemática y en clase se discuten sus requisitos, cómo obtenerlos y cómo validarlos.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Generar la problemática con la IA",
+          "origen_paso": "fuente",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "generador_insumos",
+              "momento": "antes",
+              "actor": "docente"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": "La fuente no indica si la problemática la genera el docente o los estudiantes."
+        },
+        {
+          "paso": "P2",
+          "actividad": "Discutir los requisitos y cómo obtenerlos y validarlos",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Implementada",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S11-P18-01",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "minima",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": [
+          "Cruce nuevo: falta crear la ficha T066__requirements__requirements-elicitation."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S11-P18-02",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 29,
+        "paper_id": null,
+        "referencia": "Entrevista S11 (P18), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T044",
+      "area": "requirements",
+      "subarea": "requirements-specification",
+      "secundaria": null,
+      "ficha": "T044__requirements__requirements-specification",
+      "nivel_asignado": null,
+      "descripcion_planilla": "La IA evalúa en qué porcentaje las respuestas cumplen la rúbrica docente.",
+      "nombre": "Contrastar la respuesta propia con la evaluación de la IA según la rúbrica",
+      "descripcion": "La IA evalúa en qué porcentaje la respuesta del estudiante cumple la rúbrica del docente, y el estudiante contrasta su respuesta con esa evaluación.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Entregar la rúbrica a la IA",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Evaluar el cumplimiento de la respuesta con la rúbrica",
+          "origen_paso": "fuente",
+          "estudiante": null,
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "evaluador",
+              "momento": "despues",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": "La fuente no indica si la evaluación la solicita el estudiante o el docente."
+        },
+        {
+          "paso": "P3",
+          "actividad": "Contrastar la propia respuesta con la evaluación",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Implementada",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S11-P18-02",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "minima",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": [
+          "La fuente no indica qué actividad de requisitos se evalúa; la subárea es una propuesta con confianza baja."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S07-P12-13",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 23,
+        "paper_id": null,
+        "referencia": "Entrevista S07 (P12), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T058",
+      "area": "requirements",
+      "subarea": "requirements-validation",
+      "secundaria": {
+        "area": "management",
+        "subarea": "software-project-planning"
+      },
+      "ficha": "T058__requirements__requirements-validation",
+      "nivel_asignado": null,
+      "descripcion_planilla": "IA como juez de requisitos e historias de usuario y para dividir tareas en Scrum.",
+      "nombre": "Contrastar requisitos e historias de usuario con el juicio de la IA",
+      "descripcion": "El estudiante contrasta sus requisitos e historias de usuario con el juicio de la IA, y usa la IA para dividir las tareas en Scrum.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Incorporar la IA como juez de requisitos en el curso",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Pedir a la IA que juzgue los requisitos y las historias de usuario",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "evaluador",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P3",
+          "actividad": "Contrastar el propio trabajo con el juicio de la IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P4",
+          "actividad": "Dividir las tareas en Scrum con apoyo de la IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "colaborador",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "En incorporación",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S07-P12-13",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "parcial",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": []
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S10-P17-01",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 26,
+        "paper_id": null,
+        "referencia": "Entrevistas S10 (P17) y S11 (P18), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T099",
+      "area": "requirements",
+      "subarea": "requirements-validation",
+      "secundaria": {
+        "area": "design",
+        "subarea": "recording-software-designs"
+      },
+      "ficha": null,
+      "nivel_asignado": null,
+      "descripcion_planilla": "Prototipos y mockups rápidos para comunicarse con el cliente en la captura de requisitos. | S11-P18-03: Resumir textos y generar wireframes y mockups para validar requisitos.",
+      "nombre": "Prototipos y mockups generados para validar requisitos",
+      "descripcion": "El estudiante usa la IA para generar prototipos, wireframes y mockups, y en algunos casos para resumir los textos del caso, y con esas vistas se comunica con el cliente y valida los requisitos durante su captura.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Plantear la captura y validación de requisitos con un cliente",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Resumir los textos del caso con la IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "explicador",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": "Este paso solo aparece en S11-P18-03."
+        },
+        {
+          "paso": "P3",
+          "actividad": "Generar prototipos, wireframes y mockups con la IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "productor",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P4",
+          "actividad": "Validar los requisitos con el cliente usando las vistas generadas",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Implementada",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmentos S10-P17-01 y S11-P18-03",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "parcial",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": [
+          "Cruce nuevo: falta crear la ficha T099__requirements__requirements-validation.",
+          "Fusionada con S11-P18-03 (fila 30 de la hoja Prácticas), que describe la misma práctica en otra sesión. origen.fila corresponde a S10-P17-01."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S02-P03-12",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 6,
+        "paper_id": null,
+        "referencia": "Entrevista S02 (P03), ND",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": null,
+      "area": "requirements",
+      "subarea": "requirements-elicitation",
+      "secundaria": null,
+      "ficha": null,
+      "nivel_asignado": 3,
+      "descripcion_planilla": "Canvas de alcance más IA para refinar requisitos y sugerir qué preguntarle al usuario.",
+      "nombre": "Canvas de alcance con la IA para refinar requisitos",
+      "descripcion": "Se usa un canvas de alcance junto con la IA para refinar los requisitos y obtener sugerencias de qué preguntarle al usuario.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Completar el canvas de alcance",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": "Todavía no se usa con estudiantes; el actor es una propuesta."
+        },
+        {
+          "paso": "P2",
+          "actividad": "Refinar los requisitos y obtener sugerencias de preguntas para el usuario",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "colaborador",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Probada en investigación, no en el curso",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S02-P03-12",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "minima",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": {
+          "tecnica": "no-determinable",
+          "subarea": null
+        },
+        "observaciones": [
+          "Probada en investigación, todavía no con estudiantes."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S02-P03-09",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 5,
+        "paper_id": null,
+        "referencia": "Entrevista S02 (P03), ND",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T019",
+      "area": "construction",
+      "subarea": "software-construction-tools",
+      "secundaria": {
+        "area": "design",
+        "subarea": "software-design-processes"
+      },
+      "ficha": "T019__construction__software-construction-tools",
+      "nivel_asignado": null,
+      "descripcion_planilla": "Clase final sobre IA en IS: demostración de una herramienta que genera el MVP, después de que lo construyeron sin IA.",
+      "nombre": "Construir sin IA y después ver cómo la IA genera el producto",
+      "descripcion": "En la última clase sobre IA en ingeniería de software, el docente demuestra una herramienta que genera el producto mínimo viable, después de que los estudiantes lo construyeron sin IA con lo visto en el curso.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Construir el producto mínimo viable sin IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": "I",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Demostrar la herramienta que genera el producto mínimo viable",
+          "origen_paso": "fuente",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "productor",
+              "momento": "despues",
+              "actor": "docente"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P3",
+          "actividad": "Observar la demostración y comparar con lo construido",
+          "origen_paso": "inferido",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Práctica actual (no indicado)",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S02-P03-09",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "parcial",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": []
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S13-P20-04",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 32,
+        "paper_id": null,
+        "referencia": "Entrevista S13 (P20), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T056",
+      "area": "construction",
+      "subarea": "practical-considerations",
+      "secundaria": null,
+      "ficha": "T056__construction__practical-considerations",
+      "nivel_asignado": null,
+      "descripcion_planilla": "Taller: generar un sitio web con IA y luego hacer ellos las mejoras necesarias.",
+      "nombre": "Taller: mejorar un sitio web generado por la IA",
+      "descripcion": "En un taller, los estudiantes generan un sitio web con la IA y luego hacen ellos mismos las mejoras necesarias.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Plantear el taller",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Generar el sitio web con la IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "productor",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P3",
+          "actividad": "Hacer las mejoras necesarias al sitio",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Implementada",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S13-P20-04",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "minima",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": []
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S07-P12-05",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 21,
+        "paper_id": null,
+        "referencia": "Entrevista S07 (P12), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T096",
+      "area": "construction",
+      "subarea": "software-construction-tools",
+      "secundaria": {
+        "area": "process",
+        "subarea": "life-cycles"
+      },
+      "ficha": "T096__construction__software-construction-tools",
+      "nivel_asignado": null,
+      "descripcion_planilla": "Uso libre de IA, incluida la agéntica, en el proyecto de IS, con tutoriales por herramienta.",
+      "nombre": "Desarrollar el proyecto con IA agéntica y evaluar el proceso",
+      "descripcion": "En el proyecto de ingeniería de software se permite el uso libre de IA, incluida la agéntica, con tutoriales por herramienta, y se evalúa el proceso de desarrollo.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Entregar tutoriales de cada herramienta",
+          "origen_paso": "fuente",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Desarrollar el proyecto con agentes de IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "productor",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": "La fuente no precisa qué hace el agente; se usa productor porque genera parte del desarrollo."
+        },
+        {
+          "paso": "P3",
+          "actividad": "Evaluar el proceso de desarrollo",
+          "origen_paso": "fuente",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Implementada",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S07-P12-05",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "parcial",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": []
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S07-P12-06",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 22,
+        "paper_id": null,
+        "referencia": "Entrevista S07 (P12), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T096",
+      "area": "testing",
+      "subarea": "testing-of-and-testing-through-emerging-technologies",
+      "secundaria": null,
+      "ficha": null,
+      "nivel_asignado": null,
+      "descripcion_planilla": "Construir agentes que generen tests con LLM de baja capacidad (RAG, memoria, prompts iterativos).",
+      "nombre": "Construir agentes que generen pruebas con modelos pequeños",
+      "descripcion": "El estudiante diseña y construye agentes que generan tests con LLM de baja capacidad, usando RAG, memoria y prompts iterativos.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Plantear el proyecto de construcción del agente",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Diseñar y construir el agente con RAG, memoria y prompts iterativos",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P3",
+          "actividad": "Generar tests con el agente",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "productor",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Implementada",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S07-P12-06",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "parcial",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": [
+          "Cruce nuevo: falta crear la ficha T096__testing__testing-of-and-testing-through-emerging-technologies."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S03-P06-07",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 14,
+        "paper_id": null,
+        "referencia": "Entrevista S03 (P06), ND",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T045",
+      "area": "testing",
+      "subarea": "test-techniques",
+      "secundaria": null,
+      "ficha": "T045__testing__test-techniques",
+      "nivel_asignado": null,
+      "descripcion_planilla": "Generar casos de prueba pidiéndole a la IA que asuma un tipo de usuario.",
+      "nombre": "Casos de prueba con la IA en el rol de un tipo de usuario",
+      "descripcion": "El estudiante define un tipo de usuario y le pide a la IA que asuma ese rol para generar casos de prueba, que luego usa.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Sugerir pedir casos de prueba desde el rol de un usuario",
+          "origen_paso": "fuente",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Definir el rol de usuario y pedir los casos de prueba",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "simulador",
+              "momento": "durante",
+              "actor": "estudiante"
+            },
+            {
+              "letra": "R",
+              "rol": "generador_insumos",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P3",
+          "actividad": "Usar los casos de prueba generados",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Sugerencia a los estudiantes",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S03-P06-07",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "minima",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": []
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S01-P01-13",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 9,
+        "paper_id": null,
+        "referencia": "Entrevista S01 (P01), NC",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T056",
+      "area": "operations",
+      "subarea": "software-engineering-operations-delivery",
+      "secundaria": {
+        "area": "configuration-management",
+        "subarea": "software-release-management-and-delivery"
+      },
+      "ficha": null,
+      "nivel_asignado": null,
+      "descripcion_planilla": "Enseñar integración y despliegue continuos con IA en las últimas semanas del curso.",
+      "nombre": "Configurar integración y despliegue continuos con apoyo de la IA",
+      "descripcion": "En las últimas semanas del curso se enseña integración y despliegue continuos, y el estudiante configura la automatización con apoyo de la IA.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Enseñar integración y despliegue continuos",
+          "origen_paso": "fuente",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Configurar la automatización con apoyo de la IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "colaborador",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Planificada",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S01-P01-13",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "minima",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": [
+          "Planificada para este semestre; no implementada al momento de la entrevista.",
+          "Cruce nuevo: falta crear la ficha T056__operations__software-engineering-operations-delivery."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    },
+    {
+      "id": "EN-S04-P07-09",
+      "origen": {
+        "hoja": "Entrevistas",
+        "fila": 18,
+        "paper_id": null,
+        "referencia": "Entrevista S04 (P07), ND",
+        "estudio_primario": null,
+        "tipo_fuente": "entrevista"
+      },
+      "tecnica": "T074",
+      "area": "process",
+      "subarea": "life-cycles",
+      "secundaria": {
+        "area": "models-and-methods",
+        "subarea": "types-of-models"
+      },
+      "ficha": null,
+      "nivel_asignado": null,
+      "descripcion_planilla": "Consejero para justificar decisiones: modelo de proceso, prácticas ágiles, diagramas UML.",
+      "nombre": "La IA como consejera para justificar decisiones de ingeniería",
+      "descripcion": "El estudiante justifica sus decisiones sobre el modelo de proceso, las prácticas ágiles y los diagramas UML con una IA que actúa como consejera.",
+      "raci": [
+        {
+          "paso": "P1",
+          "actividad": "Plantear las decisiones que deben justificarse",
+          "origen_paso": "inferido",
+          "estudiante": "I",
+          "docente": "A/R",
+          "ia": [],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        },
+        {
+          "paso": "P2",
+          "actividad": "Justificar las decisiones consultando a la IA",
+          "origen_paso": "fuente",
+          "estudiante": "A/R",
+          "docente": null,
+          "ia": [
+            {
+              "letra": "R",
+              "rol": "guia",
+              "momento": "durante",
+              "actor": "estudiante"
+            }
+          ],
+          "herramienta": null,
+          "recomendaciones": [],
+          "observacion": null
+        }
+      ],
+      "advertencias": [],
+      "contraejemplo": false,
+      "evidencia": {
+        "estado": "Idea",
+        "tipo_hallazgo": [
+          "percepcion"
+        ],
+        "cita": null,
+        "ubicacion": "Fragmento S04-P07-09",
+        "solidez": "baja"
+      },
+      "calidad": {
+        "nivel_descripcion": "minima",
+        "cuenta_en_matriz": true,
+        "duplicados": [],
+        "cita_verificada": null,
+        "sin_clasificar": null,
+        "observaciones": [
+          "Es una idea de la entrevistada o el entrevistado; no está implementada.",
+          "Cruce nuevo: falta crear la ficha T074__process__life-cycles."
+        ]
+      },
+      "validacion": {
+        "raci": "validada",
+        "taxonomia": "3.1",
+        "lote": "entrevistas-1"
+      }
+    }
+  ]
+}

@@ -29,6 +29,15 @@ export function PillCompletitud({ comp }: { comp: Completitud }) {
   );
 }
 
+/** Distingue las prácticas de las entrevistas a académicos de las de la literatura. */
+export function EtiquetaEntrevista({ grande = false }: { grande?: boolean }) {
+  return (
+    <span className={styles.entrevista} data-grande={grande}>
+      Entrevista a docente
+    </span>
+  );
+}
+
 /** Descripción, advertencias, tabla de quién hace qué y fuente. */
 export function PracticaContenido({ p }: { p: Practica }) {
   return (

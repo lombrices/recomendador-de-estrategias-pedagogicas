@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
+import { EtiquetaEntrevista } from "@/components/Practica";
 import { NIVELES, plural, rutaFicha, rutaPractica } from "@/lib/catalogo";
 import type { PracticaSinFichaItem, SubareaDetalle } from "@/lib/data";
 
@@ -27,7 +28,10 @@ function ListaSinFicha({ items }: { items: PracticaSinFichaItem[] }) {
         {items.map((p) => (
           <li key={p.id}>
             <Link href={rutaPractica(p.id)} className={styles.fichaLink}>
-              <span className={styles.subrayado}>{p.nombre}</span>
+              <span className={styles.conEtiqueta}>
+                <span className={styles.subrayado}>{p.nombre}</span>
+                {p.entrevista && <EtiquetaEntrevista />}
+              </span>
               <span className={styles.fichaN}>{NIVELES[p.nivel - 1]}</span>
             </Link>
           </li>

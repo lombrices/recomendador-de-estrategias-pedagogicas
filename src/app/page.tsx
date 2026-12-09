@@ -184,6 +184,13 @@ export default function Inicio() {
                 <span>Una revisión de 33 revisiones sistemáticas sobre IA generativa en la enseñanza de la ingeniería de software, más los estudios primarios que citan.</span>
               </li>
               <li>
+                <strong>Prácticas de entrevistas</strong>
+                <span>
+                  {totales.practicasEntrevistas} prácticas que relataron académicos de ingeniería de software de universidades chilenas en entrevistas del
+                  proyecto. Llevan la etiqueta «Entrevista a docente» y se identifican solo con códigos, para resguardar el anonimato.
+                </span>
+              </li>
+              <li>
                 <strong>Técnicas didácticas</strong>
                 <span>
                   <em>100 Técnicas Didácticas de Enseñanza y Aprendizaje</em> (UnADM, 2023). Resúmenes usados con autorización.

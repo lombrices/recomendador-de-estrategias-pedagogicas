@@ -17,11 +17,20 @@ import {
   referenciaCorta,
   sinNivel,
 } from "./data";
-import { FICHAS_FUENTE, PRACTICAS_FUENTE, ROLES_FUENTE, TECNICAS_FUENTE } from "./fuente";
+import { FICHAS_FUENTE, PRACTICAS_ENTREVISTAS, PRACTICAS_FUENTE, PRACTICAS_LITERATURA, ROLES_FUENTE, TECNICAS_FUENTE } from "./fuente";
 
 describe("totales", () => {
   it("coinciden con el conjunto de datos", () => {
-    expect(getTotales()).toEqual({ practicas: 473, practicasSinFicha: 94, fichas: 140, tecnicas: 100, tecnicasConFichas: 42, areas: 15 });
+    // 473 de la literatura (379 en guías y 94 fuera) más 14 de entrevistas (7 en guías y 7 fuera).
+    expect(getTotales()).toEqual({
+      practicas: 487,
+      practicasSinFicha: 101,
+      practicasEntrevistas: 14,
+      fichas: 140,
+      tecnicas: 100,
+      tecnicasConFichas: 42,
+      areas: 15,
+    });
   });
 });
 
@@ -42,8 +51,8 @@ describe("fichas", () => {
 
   it("cada práctica de ficha pertenece a una sola ficha", () => {
     const ids = getFichaRefs().flatMap((ref) => getFichaDetalle(ref)!.practicas.map((p) => p.id));
-    expect(ids).toHaveLength(379);
-    expect(new Set(ids).size).toBe(379);
+    expect(ids).toHaveLength(386);
+    expect(new Set(ids).size).toBe(386);
   });
 });
 
@@ -69,16 +78,22 @@ describe("mapa", () => {
     const { cruces, areas } = getMapa();
     expect(cruces).toHaveLength(140);
     expect(areas).toHaveLength(15);
-    expect(cruces.reduce((x, c) => x + c.n, 0)).toBe(379);
-    for (const c of cruces) expect(c.comp[0] + c.comp[1] + c.comp[2]).toBe(c.n);
+    expect(cruces.reduce((x, c) => x + c.n, 0)).toBe(386);
+    expect(cruces.reduce((x, c) => x + c.nEntrevistas, 0)).toBe(7);
+    for (const c of cruces) {
+      expect(c.comp[0] + c.comp[1] + c.comp[2]).toBe(c.n);
+      expect(c.compEntrevistas[0] + c.compEntrevistas[1] + c.compEntrevistas[2]).toBe(c.nEntrevistas);
+      // Sin las entrevistas, toda guía conserva prácticas de la literatura.
+      expect(c.n - c.nEntrevistas).toBeGreaterThan(0);
+    }
   });
 });
 
 describe("técnicas y áreas", () => {
   it("las prácticas por técnica y por área suman el total", () => {
     // Las técnicas solo cuentan las prácticas de sus fichas; las áreas, todas.
-    expect(getTecnicasLista().reduce((x, t) => x + t.nPracticas, 0)).toBe(379);
-    expect(getAreasLista().reduce((x, a) => x + a.nPracticas, 0)).toBe(473);
+    expect(getTecnicasLista().reduce((x, t) => x + t.nPracticas, 0)).toBe(386);
+    expect(getAreasLista().reduce((x, a) => x + a.nPracticas, 0)).toBe(487);
   });
 
   it("las fichas de una técnica vienen ordenadas por número de prácticas", () => {
@@ -99,9 +114,11 @@ describe("prácticas sin ficha", () => {
   const sinFicha = getPracticaSinFichaIds();
   const visibles = new Set([...enFichas, ...sinFicha]);
 
-  it("aparecen las 94 que cuentan en la matriz, no tienen ficha y ya tienen nombre y pasos", () => {
-    const esperadas = PRACTICAS_FUENTE.filter((p) => p.calidad.cuenta_en_matriz && !p.ficha && p.nombre && p.raci.length > 0).map((p) => p.id);
-    expect(esperadas).toHaveLength(94);
+  it("aparecen las 94 de la literatura y las 7 de entrevistas que cuentan en la matriz, no tienen ficha y ya tienen nombre y pasos", () => {
+    const sinFichaListas = (p: (typeof PRACTICAS_FUENTE)[number]) => p.calidad.cuenta_en_matriz && !p.ficha && !!p.nombre && p.raci.length > 0;
+    expect(PRACTICAS_LITERATURA.filter(sinFichaListas)).toHaveLength(94);
+    expect(PRACTICAS_ENTREVISTAS.filter(sinFichaListas)).toHaveLength(7);
+    const esperadas = PRACTICAS_FUENTE.filter(sinFichaListas).map((p) => p.id);
     expect([...sinFicha].sort()).toEqual(esperadas.sort());
     for (const id of sinFicha) expect(enFichas.has(id), id).toBe(false);
   });
@@ -123,11 +140,11 @@ describe("prácticas sin ficha", () => {
     }
   });
 
-  it("toman el nivel de nivel_asignado, y área y subárea de swebok.json", () => {
+  it("toman el nivel de su técnica o de nivel_asignado, y área y subárea de swebok.json", () => {
     for (const id of sinFicha) {
       const d = getPracticaSinFicha(id)!;
       const f = fuente.get(id)!;
-      expect(d.practica.nivel, id).toBe(f.nivel_asignado);
+      expect(d.practica.nivel, id).toBe(d.tecnica ? d.tecnica.nv : f.nivel_asignado);
       expect(d.area.id).toBe(f.area);
       expect(d.subarea?.id ?? null).toBe(f.subarea);
       expect(d.practica.pasos.length).toBeGreaterThan(0);
@@ -138,8 +155,8 @@ describe("prácticas sin ficha", () => {
   it("todo motivo de sin_clasificar tiene texto", () => {
     for (const id of sinFicha) {
       const p = getPracticaSinFicha(id)!.practica;
-      expect(p.motivoTecnica, id).not.toBeNull();
-      expect(MOTIVOS_SIN_CLASIFICAR[p.motivoTecnica!], p.motivoTecnica!).toBeDefined();
+      if (p.tecnica === null) expect(p.motivoTecnica, id).not.toBeNull();
+      if (p.motivoTecnica) expect(MOTIVOS_SIN_CLASIFICAR[p.motivoTecnica], p.motivoTecnica).toBeDefined();
       if (p.motivoSubarea) expect(MOTIVOS_SIN_CLASIFICAR[p.motivoSubarea], p.motivoSubarea).toBeDefined();
     }
   });
@@ -162,7 +179,7 @@ describe("prácticas sin ficha", () => {
 
 describe("conteoCompletitud", () => {
   it("cuenta completas, parciales y mínimas", () => {
-    const base = { nombre: "", desc: "", hallazgos: [], contra: false, advertencias: [], ref: "", pasos: [] };
+    const base = { nombre: "", desc: "", hallazgos: [], contra: false, advertencias: [], ref: "", pasos: [], entrevista: false };
     expect(
       conteoCompletitud([
         { ...base, comp: "completa" },
@@ -184,8 +201,17 @@ describe("archivos originales", () => {
         expect([p!.tecnica, p!.area, p!.subarea]).toEqual([f.tecnica, f.area, f.subarea]);
       }
     }
+    // Las fichas solo listan prácticas de la literatura; las de entrevistas se unen por su campo ficha.
     const enFichas = new Set(FICHAS_FUENTE.flatMap((f) => f.practicas));
-    for (const p of PRACTICAS_FUENTE) expect(enFichas.has(p.id), p.id).toBe(p.ficha !== null);
+    for (const p of PRACTICAS_LITERATURA) expect(enFichas.has(p.id), p.id).toBe(p.ficha !== null);
+    const fichaPorId = new Map(FICHAS_FUENTE.map((f) => [f.id, f]));
+    for (const p of PRACTICAS_ENTREVISTAS) {
+      expect(enFichas.has(p.id), p.id).toBe(false);
+      if (!p.ficha) continue;
+      const f = fichaPorId.get(p.ficha);
+      expect(f, p.id).toBeDefined();
+      expect([p.tecnica, p.area, p.subarea]).toEqual([f!.tecnica, f!.area, f!.subarea]);
+    }
   });
 
   it("nivel_asignado es null si y solo si la práctica tiene técnica", () => {
@@ -216,10 +242,45 @@ describe("conversión", () => {
   it("referenciaCorta: estudio primario por autores y año; revisión por el estudio citado", () => {
     expect(referenciaCorta({ tipo_fuente: "primario", referencia: 'Lau & Guo (2023) — "From Ban It" — ICER', estudio_primario: "Este estudio", paper_id: "p08-1" })).toBe("Lau & Guo (2023)");
     expect(referenciaCorta({ tipo_fuente: "revision", referencia: null, estudio_primario: "[96]", paper_id: "P10" })).toBe("[96] (citado en P10)");
+    expect(referenciaCorta({ tipo_fuente: "entrevista", referencia: "Entrevista S08 (P13), ND", estudio_primario: null, paper_id: null })).toBe("Entrevista S08 (P13)");
+    expect(referenciaCorta({ tipo_fuente: "entrevista", referencia: "Entrevistas S10 (P17) y S11 (P18), NC", estudio_primario: null, paper_id: null })).toBe(
+      "Entrevistas S10 (P17) y S11 (P18)",
+    );
   });
 
   it("sinNivel quita el nivel del final del objetivo de aprendizaje", () => {
     expect(sinNivel("Que el estudiante reflexione. Nivel: Recordar.")).toBe("Que el estudiante reflexione.");
     expect(sinNivel("Sin nivel al final.")).toBe("Sin nivel al final.");
+  });
+});
+
+describe("prácticas de entrevistas", () => {
+  const ids = PRACTICAS_ENTREVISTAS.map((p) => p.id);
+  const enFichas = getFichaRefs().flatMap((ref) => getFichaDetalle(ref)!.practicas);
+  const sinFicha = getPracticaSinFichaIds().map((id) => getPracticaSinFicha(id)!.practica);
+
+  it("se muestran las 14, una vez cada una, y solo ellas llevan la marca de entrevista", () => {
+    expect(ids).toHaveLength(14);
+    const visibles = [...enFichas, ...sinFicha];
+    for (const id of ids) expect(visibles.filter((p) => p.id === id), id).toHaveLength(1);
+    expect(visibles.filter((p) => p.entrevista).map((p) => p.id).sort()).toEqual([...ids].sort());
+    expect(enFichas.filter((p) => p.entrevista)).toHaveLength(7);
+    // La práctica fusionada no aparece aparte.
+    expect(visibles.some((p) => p.id === "EN-S11-P18-03")).toBe(false);
+  });
+
+  it("las prácticas de la literatura de cada guía siguen igual, y las de entrevistas van al final", () => {
+    const excluidas = new Set(PRACTICAS_LITERATURA.filter((p) => !p.calidad.cuenta_en_matriz).map((p) => p.id));
+    for (const f of FICHAS_FUENTE) {
+      const d = getFichaDetalle(f);
+      const literatura = f.practicas.filter((id) => !excluidas.has(id));
+      if (!d) {
+        expect(literatura, f.id).toHaveLength(0);
+        continue;
+      }
+      const mostradas = d.practicas.map((p) => p.id);
+      expect(mostradas.slice(0, literatura.length), f.id).toEqual(literatura);
+      for (const p of d.practicas.slice(literatura.length)) expect(p.entrevista, p.id).toBe(true);
+    }
   });
 });

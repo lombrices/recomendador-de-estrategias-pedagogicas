@@ -75,6 +75,8 @@ export interface Practica {
   ref: string;
   comp: Completitud;
   pasos: PasoPractica[];
+  /** true si viene de las entrevistas a académicos y no de la literatura. */
+  entrevista: boolean;
 }
 
 /** Una técnica aplicada a una subárea de SWEBOK, con sus prácticas con IA. */

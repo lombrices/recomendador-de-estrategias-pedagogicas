@@ -62,6 +62,8 @@ export const AYUDAS = {
     "Qué tan detallada está la práctica en la fuente. Completa: se puede aplicar tal cual. Parcial: faltan detalles. Mínima: la fuente solo la menciona.",
   rolesIA: "El papel que cumple la IA en la práctica, por ejemplo explicar, evaluar o producir contenido. Cada ícono es un rol.",
   marca: "La celda incluye prácticas que no corresponden a ninguna técnica del catálogo. Aparecen al final del panel.",
+  entrevista:
+    "Prácticas que relataron académicos de ingeniería de software de universidades chilenas en las entrevistas del proyecto. Se identifican solo con códigos, para resguardar el anonimato.",
 } as const;
 
 /** Por qué una práctica no tiene técnica o subárea (valores de calidad.sin_clasificar). */

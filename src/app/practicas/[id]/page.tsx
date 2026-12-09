@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { Ayuda } from "@/components/Ayuda";
 import { Cargando } from "@/components/Cargando";
-import { ComoLeerPractica, PillCompletitud, PracticaContenido } from "@/components/Practica";
+import { ComoLeerPractica, EtiquetaEntrevista, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge } from "@/components/RoleIcon";
 import { AYUDAS, MOTIVOS_SIN_CLASIFICAR, NIVELES, nombreNivel, ROLES, rolesDePractica, rutaArea, rutaTecnica } from "@/lib/catalogo";
 import { getPracticaSinFicha, getPracticaSinFichaIds } from "@/lib/data";
@@ -62,6 +62,12 @@ async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">
           </p>
           <h1 className={styles.h1}>{p.nombre}</h1>
           <ul className={styles.etiquetas} aria-label="Clasificación">
+            {p.entrevista && (
+              <li className={styles.etiquetaEntrevista}>
+                <EtiquetaEntrevista grande />
+                <Ayuda texto={AYUDAS.entrevista} etiqueta="Entrevistas a docentes" />
+              </li>
+            )}
             {motivos.map((m) => (
               <li key={m.titulo} className={styles.etiqueta}>
                 {m.titulo}
@@ -115,7 +121,8 @@ async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">
         <aside className={styles.aviso}>
           <p>
             <strong>Esta práctica no forma parte de una guía.</strong> Las guías reúnen las prácticas de una técnica didáctica del catálogo en un
-            tema de SWEBOK, y a esta le falta alguno de esos datos.
+            tema de SWEBOK
+            {tecnica && subarea ? ", y la técnica y el tema de esta práctica todavía no tienen una guía." : ", y a esta le falta alguno de esos datos."}
             {!tecnica && " Por eso su nivel de aprendizaje se asignó directamente, sin pasar por una técnica."}
           </p>
           {(motivos.some((m) => m.texto) || tecnica) && (

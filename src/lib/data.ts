@@ -17,8 +17,10 @@ import type { Area, Completitud, ConteoCompletitud, Ficha, FichaRef, Nivel, Prac
  * se deriva todo lo demás (conteos del mapa, fichas por tema o por técnica).
  *
  * Se muestran las prácticas que cuentan en la matriz (calidad.cuenta_en_matriz):
- * las de las fichas y, aparte, las que no tienen técnica del catálogo o
- * subárea, si ya tienen nombre, descripción y pasos.
+ * las de las fichas y, aparte, las que no tienen ficha (sin técnica del
+ * catálogo, sin subárea o con un cruce que aún no tiene ficha), si ya tienen
+ * nombre, descripción y pasos. Las prácticas de la literatura y las de las
+ * entrevistas se tratan igual; Practica.entrevista las distingue.
  *
  * Las subáreas se identifican por área + subárea: SWEBOK repite algunos
  * identificadores entre áreas (p. ej. "practical-considerations" está en
@@ -46,6 +48,8 @@ function limpiar(texto: string): string {
  * una revisión, por el estudio que esa revisión cita y la revisión.
  */
 export function referenciaCorta(o: PracticaFuente["origen"]): string {
+  // Entrevistas: solo los códigos de sesión y participante, sin la nota final (", ND" o ", NC").
+  if (o.tipo_fuente === "entrevista") return (o.referencia ?? "Entrevista").replace(/,\s*N[A-Z]$/, "");
   if (o.tipo_fuente === "primario" && o.referencia) return o.referencia.split(" — ")[0];
   return `${o.estudio_primario} (citado en ${o.paper_id})`;
 }
@@ -82,6 +86,7 @@ function aPractica(p: PracticaFuente): Practica {
     advertencias: p.advertencias,
     ref: referenciaCorta(p.origen),
     comp: p.calidad.nivel_descripcion,
+    entrevista: p.origen.tipo_fuente === "entrevista",
     pasos: p.raci.map((s) => ({
       accion: s.actividad,
       estudiante: s.estudiante ?? "",
@@ -117,6 +122,17 @@ const EXCLUIDAS = new Set(PRACTICAS_FUENTE.filter((p) => !p.calidad.cuenta_en_ma
 /** Prácticas de las fichas. */
 const PRACTICAS: Record<string, Practica> = Object.fromEntries(EN_MATRIZ.filter((p) => p.ficha).map((p) => [p.id, aPractica(p)]));
 
+/**
+ * Las fichas listan sus prácticas de la literatura. Las de entrevistas indican
+ * su ficha en el campo ficha y se agregan al final, después de las de la literatura.
+ */
+const ENTREVISTAS_POR_FICHA = new Map<string, string[]>();
+for (const p of EN_MATRIZ) {
+  if (p.origen.tipo_fuente !== "entrevista" || !p.ficha) continue;
+  if (!FICHAS_FUENTE.some((f) => f.id === p.ficha)) throw new Error(`La práctica ${p.id} apunta a la ficha ${p.ficha}, que no existe`);
+  ENTREVISTAS_POR_FICHA.set(p.ficha, [...(ENTREVISTAS_POR_FICHA.get(p.ficha) ?? []), p.id]);
+}
+
 const FICHAS: Ficha[] = FICHAS_FUENTE.map((f) => ({
   tecnica: f.tecnica,
   area: f.area,
@@ -125,7 +141,7 @@ const FICHAS: Ficha[] = FICHAS_FUENTE.map((f) => ({
   uti: f.utilidad,
   comp: f.competencias,
   // Una práctica que se excluya de la matriz sale también de su ficha.
-  practicas: f.practicas.filter((id) => !EXCLUIDAS.has(id)),
+  practicas: [...f.practicas.filter((id) => !EXCLUIDAS.has(id)), ...(ENTREVISTAS_POR_FICHA.get(f.id) ?? [])],
 })).filter((f) => f.practicas.length > 0);
 
 const AREA_POR_ID = new Map(AREAS.map((a) => [a.id, a]));
@@ -220,6 +236,7 @@ export function getTotales() {
   return {
     practicas: Object.keys(PRACTICAS).length + SIN_FICHA.length,
     practicasSinFicha: SIN_FICHA.length,
+    practicasEntrevistas: EN_MATRIZ.filter((p) => p.origen.tipo_fuente === "entrevista").length,
     fichas: FICHAS.length,
     tecnicas: TECNICAS.length,
     tecnicasConFichas: new Set(FICHAS.map((f) => f.tecnica)).size,
@@ -236,6 +253,9 @@ export interface CruceMapa extends FichaRef {
   nivel: Nivel;
   n: number;
   comp: ConteoCompletitud;
+  /** Cuántas de sus prácticas vienen de entrevistas, y su completitud (para poder ocultarlas). */
+  nEntrevistas: number;
+  compEntrevistas: ConteoCompletitud;
 }
 
 export interface AreaMapa {
@@ -257,6 +277,7 @@ export interface PracticaMapa {
   nivel: Nivel;
   comp: Completitud;
   sinTecnica: boolean;
+  entrevista: boolean;
 }
 
 function nombreSub(area: string, sub: string | null): string | null {
@@ -273,6 +294,7 @@ export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: P
     })),
     cruces: FICHAS.map((f) => {
       const t = tecnica(f.tecnica);
+      const entrevistas = practicasDe(f).filter((p) => p.entrevista);
       return {
         tecnica: f.tecnica,
         area: f.area,
@@ -283,6 +305,8 @@ export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: P
         nivel: t.nv,
         n: f.practicas.length,
         comp: conteoCompletitud(practicasDe(f)),
+        nEntrevistas: entrevistas.length,
+        compEntrevistas: conteoCompletitud(entrevistas),
       };
     }),
     sinFicha: SIN_FICHA.map((p) => ({
@@ -296,6 +320,7 @@ export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: P
       nivel: p.nivel,
       comp: p.comp,
       sinTecnica: p.motivoTecnica !== null,
+      entrevista: p.entrevista,
     })),
   };
 }
@@ -380,6 +405,7 @@ export interface PracticaSinFichaItem {
   comp: Completitud;
   sinTecnica: boolean;
   tecnicaNombre: string | null;
+  entrevista: boolean;
 }
 
 export interface SubareaDetalle extends Subarea {
@@ -407,6 +433,7 @@ function itemsSinFicha(filtro: (p: PracticaSinFicha) => boolean): PracticaSinFic
       comp: p.comp,
       sinTecnica: p.motivoTecnica !== null,
       tecnicaNombre: p.tecnica ? tecnica(p.tecnica).nombre : null,
+      entrevista: p.entrevista,
     }));
 }
 

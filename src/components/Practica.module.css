@@ -218,3 +218,22 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+/* Etiqueta de las prácticas que vienen de entrevistas a académicos. */
+.entrevista {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid #d9cfee;
+  border-radius: 999px;
+  background: #f3effa;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #4b3a78;
+  white-space: nowrap;
+}
+
+.entrevista[data-grande="true"] {
+  padding: 2px 12px;
+  font-size: 14px;
+}

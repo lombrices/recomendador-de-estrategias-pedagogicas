@@ -5,10 +5,10 @@ import { useMemo, useState } from "react";
 
 import { BarraCompletitud, LeyendaCompletitud } from "@/components/BarraCompletitud";
 import { Ayuda } from "@/components/Ayuda";
-import { PillCompletitud } from "@/components/Practica";
+import { EtiquetaEntrevista, PillCompletitud } from "@/components/Practica";
 import { AYUDAS, NIVELES, plural, rutaFicha, rutaPractica } from "@/lib/catalogo";
 import type { AreaMapa, CruceMapa, PracticaMapa } from "@/lib/data";
-import type { Nivel } from "@/lib/types";
+import type { ConteoCompletitud, Nivel } from "@/lib/types";
 
 import styles from "./mapa.module.css";
 
@@ -38,17 +38,47 @@ function mismaFila(a: Fila, b: Fila): boolean {
 }
 
 
-export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: PracticaMapa[] }) {
+export function MapaPracticas({
+  areas,
+  cruces: todosCruces,
+  sinFicha: todasSinFicha,
+}: {
+  areas: AreaMapa[];
+  cruces: CruceMapa[];
+  sinFicha: PracticaMapa[];
+}) {
   const [abiertas, setAbiertas] = useState<Record<string, boolean>>({ construction: true });
   /** Lo que muestra el panel: una fila y un nivel. Sin ambos, el panel indica cómo empezar. */
   const [selFila, setSelFila] = useState<Fila | null>(null);
   const [selNivel, setSelNivel] = useState<Nivel | null>(null);
   const [incluir, setIncluir] = useState(true);
+  const [incluirEntrevistas, setIncluirEntrevistas] = useState(true);
   /** Filtros de arriba del mapa; vacíos equivalen a "todas" o "todos". */
   const [filtroAreas, setFiltroAreas] = useState<string[]>([]);
   const [filtroNiveles, setFiltroNiveles] = useState<Nivel[]>([]);
 
   const areaPorId = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
+  const nEntrevistas = todosCruces.reduce((x, c) => x + c.nEntrevistas, 0) + todasSinFicha.filter((p) => p.entrevista).length;
+
+  /** Guías y prácticas sin guía según el interruptor de entrevistas: sin ellas, se descuentan de cada guía. */
+  const cruces = useMemo(
+    () =>
+      incluirEntrevistas
+        ? todosCruces
+        : todosCruces
+            .map((c) => ({
+              ...c,
+              n: c.n - c.nEntrevistas,
+              comp: c.comp.map((v, i) => v - c.compEntrevistas[i]) as ConteoCompletitud,
+              nEntrevistas: 0,
+            }))
+            .filter((c) => c.n > 0),
+    [todosCruces, incluirEntrevistas],
+  );
+  const sinFicha = useMemo(
+    () => (incluirEntrevistas ? todasSinFicha : todasSinFicha.filter((p) => !p.entrevista)),
+    [todasSinFicha, incluirEntrevistas],
+  );
   /** Prácticas sin ficha que cuentan en el mapa según el interruptor. */
   const sueltas = incluir ? sinFicha : [];
 
@@ -94,6 +124,17 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
   const conPracticas = useMemo(() => new Set(cruces.map((c) => `${c.area}/${c.subarea}`)), [cruces]);
 
   const conSueltas = useMemo(() => new Set(sinFicha.map((p) => `${p.area}/${p.subarea ?? ""}`)), [sinFicha]);
+
+  function cambiarIncluirEntrevistas(valor: boolean) {
+    setIncluirEntrevistas(valor);
+    // Si la fila elegida solo tenía prácticas de entrevistas, el panel vuelve al área.
+    if (!valor && selFila?.tipo !== "area" && selFila) {
+      const quedan =
+        todosCruces.some((c) => c.n > c.nEntrevistas && cruceEnFila(c, selFila)) ||
+        todasSinFicha.some((p) => !p.entrevista && practicaEnFila(p, selFila));
+      if (!quedan) setSelFila({ area: selFila.area, tipo: "area" });
+    }
+  }
 
   function cambiarIncluir(valor: boolean) {
     setIncluir(valor);
@@ -154,7 +195,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
             [
               (lista.length > 0 || listaSueltas.length === 0) &&
                 `${lista.length} ${plural(lista.length, "técnica", "técnicas")} con ${n} ${plural(n, "práctica", "prácticas")}`,
-              listaSueltas.length > 0 && `${listaSueltas.length} ${plural(listaSueltas.length, "práctica más", "prácticas más")} sin técnica del catálogo`,
+              listaSueltas.length > 0 && `${listaSueltas.length} ${plural(listaSueltas.length, "práctica más", "prácticas más")} fuera de una guía`,
             ]
               .filter(Boolean)
               .join(", y ") + ".",
@@ -242,6 +283,13 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
                 <input type="checkbox" checked={incluir} onChange={(e) => cambiarIncluir(e.target.checked)} />
                 Incluir las {sinFicha.length} prácticas que no están en una guía
               </label>
+              <span className={styles.interruptorFila}>
+                <label className={styles.interruptor}>
+                  <input type="checkbox" checked={incluirEntrevistas} onChange={(e) => cambiarIncluirEntrevistas(e.target.checked)} />
+                  Incluir las {nEntrevistas} prácticas de entrevistas a docentes
+                </label>
+                <Ayuda texto={AYUDAS.entrevista} etiqueta="Entrevistas a docentes" />
+              </span>
             </div>
             <div className={styles.escala}>
               <span>Menos</span>
@@ -374,6 +422,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
                     </div>
                     <span className={styles.itemSub}>
                       {c.subNombre} · <span>{NIVELES[c.nivel - 1]}</span>
+                      {c.nEntrevistas > 0 && ` · ${c.nEntrevistas} de ${plural(c.nEntrevistas, "entrevista", "entrevistas")}`}
                     </span>
                     <div className={styles.itemBarra}>
                       <BarraCompletitud conteo={c.comp} className={styles.barra} />
@@ -392,7 +441,9 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
               <h4 id="sueltas-h" className={styles.sueltasTitulo}>
                 Otras prácticas en esta área ({listaSueltas.length})
               </h4>
-              <p className={styles.sueltasNota}>No corresponden a ninguna técnica del catálogo, así que no forman parte de una guía.</p>
+              <p className={styles.sueltasNota}>
+                No forman parte de una guía: les falta la técnica del catálogo o la subárea, o su técnica y su subárea todavía no tienen guía.
+              </p>
               <ul className={styles.items}>
                 {listaSueltas.map((p) => (
                   <li key={p.id} className={styles.item}>
@@ -405,6 +456,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
                     </span>
                     <div className={styles.itemBarra}>
                       <span className={styles.etiquetas}>
+                        {p.entrevista && <EtiquetaEntrevista />}
                         {p.sinTecnica ? <span className={styles.etiqueta}>Sin técnica del catálogo</span> : p.tecnicaNombre && <span className={styles.etiqueta}>{p.tecnicaNombre}</span>}
                         {!p.subarea && <span className={styles.etiqueta}>Sin subárea</span>}
                       </span>

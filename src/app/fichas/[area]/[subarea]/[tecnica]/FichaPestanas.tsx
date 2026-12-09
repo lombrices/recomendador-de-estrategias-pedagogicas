@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 
 import { PuntoCompletitud } from "@/components/BarraCompletitud";
 import { Ayuda } from "@/components/Ayuda";
-import { ComoLeerPractica, PillCompletitud, PracticaContenido } from "@/components/Practica";
+import { ComoLeerPractica, EtiquetaEntrevista, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge, RoleIcon } from "@/components/RoleIcon";
 import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, ROL_ORDEN, ROLES, rolesDePractica as rolesDe } from "@/lib/catalogo";
 import type { PracticaFicha } from "@/lib/data";
@@ -190,6 +190,7 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
                             <RoleBadge key={r} rol={r} box={24} size={14} title={ROLES[r].nombre} />
                           ))}
                         </span>
+                        {p.entrevista && <EtiquetaEntrevista />}
                         {p.contra && <span className={styles.evitar}>Uso a evitar</span>}
                       </span>
                       <span className={styles.compCelda}>

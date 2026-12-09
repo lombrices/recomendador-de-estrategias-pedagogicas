@@ -36,6 +36,7 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
   if (!d) notFound();
   const { tecnica: t, subarea: sub, practicas } = d;
   const conteo = conteoCompletitud(practicas);
+  const nEntrevistas = practicas.filter((p) => p.entrevista).length;
 
   const panelTecnica = (
     <div className={styles.columnas}>
@@ -141,6 +142,12 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
             <dt>Prácticas con IA</dt>
             <dd className={styles.cifra}>{practicas.length}</dd>
             <dd className={styles.gris}>de {d.nFuentes} fuentes</dd>
+            {nEntrevistas > 0 && (
+              <dd className={styles.gris}>
+                {nEntrevistas} {nEntrevistas === 1 ? "es de una entrevista a docente" : "son de entrevistas a docentes"}
+                <Ayuda texto={AYUDAS.entrevista} etiqueta="Entrevistas a docentes" />
+              </dd>
+            )}
           </div>
           <div className={styles.resumenComp}>
             <dt>

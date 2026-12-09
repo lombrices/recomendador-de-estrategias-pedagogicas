@@ -97,11 +97,15 @@ export interface PasoFuente {
 export interface PracticaFuente {
   id: string;
   origen: {
-    paper_id: string;
-    /** Referencia completa del estudio primario; null en prácticas que vienen de una revisión. */
+    /** null en las prácticas de entrevistas. */
+    paper_id: string | null;
+    /**
+     * Referencia completa del estudio primario; null en prácticas que vienen de una revisión.
+     * En las de entrevistas, los códigos de la entrevista (p. ej. "Entrevista S08 (P13), ND").
+     */
     referencia: string | null;
-    estudio_primario: string;
-    tipo_fuente: "primario" | "revision";
+    estudio_primario: string | null;
+    tipo_fuente: "primario" | "revision" | "entrevista";
   };
   tecnica: string | null;
   area: string | null;
@@ -148,7 +152,12 @@ export interface FichaFuente {
 
 export const SWEBOK = leer<{ areas: AreaFuente[] }>("swebok.json");
 export const TECNICAS_FUENTE = leer<{ tecnicas: TecnicaFuente[] }>("tecnicas.json").tecnicas;
-export const PRACTICAS_FUENTE = leer<{ practicas: PracticaFuente[] }>("practicas.json").practicas;
+/** Prácticas de la literatura (practicas.json). */
+export const PRACTICAS_LITERATURA = leer<{ practicas: PracticaFuente[] }>("practicas.json").practicas;
+/** Prácticas de las entrevistas a académicos (practicas_entrevistas.json), con el mismo formato. */
+export const PRACTICAS_ENTREVISTAS = leer<{ practicas: PracticaFuente[] }>("practicas_entrevistas.json").practicas;
+/** Todas las prácticas, primero las de la literatura. */
+export const PRACTICAS_FUENTE = [...PRACTICAS_LITERATURA, ...PRACTICAS_ENTREVISTAS];
 export const ROLES_FUENTE = leer<{ roles: RolFuente[] }>("roles-ia.json").roles;
 export const FICHAS_FUENTE = readdirSync(path.join(DIR, "fichas"))
   .filter((f) => f.endsWith(".json"))

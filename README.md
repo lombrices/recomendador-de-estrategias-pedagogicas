@@ -45,7 +45,8 @@ Todas las rutas se generan estáticamente con `generateStaticParams`.
 `src/data` contiene los **archivos originales del proyecto, sin modificar**, tal como se exportan de la
 planilla de la tesis. Para actualizar los datos, basta con reemplazarlos:
 
-- `practicas.json`: catálogo de prácticas (541, versión 1.2), con origen, clasificación, RACI, evidencia y calidad
+- `practicas.json`: catálogo de prácticas de la literatura (541, versión 1.2), con origen, clasificación, RACI, evidencia y calidad
+- `practicas_entrevistas.json`: prácticas de las entrevistas a académicos (14, versión 1.2), con el mismo formato
 - `fichas/*.json`: una ficha por cruce técnica × subárea (140), con sus prácticas en orden
 - `tecnicas.json`: las 100 técnicas didácticas de la UnADM
 - `swebok.json`: áreas, subáreas y temas de SWEBOK v4
@@ -58,15 +59,22 @@ componentes de cliente reciben solo lo que muestran.
 La herramienta muestra solo las prácticas que cuentan en la matriz (`calidad.cuenta_en_matriz`); las
 excluidas (60) no aparecen en ninguna parte. De las que cuentan:
 
-- **Prácticas de fichas (379):** tienen técnica y subárea, y se muestran en su ficha.
-- **Prácticas sin ficha (94):** no tienen técnica del catálogo o subárea (`calidad.sin_clasificar`). Se
+- **Prácticas de fichas (379 de la literatura y 7 de entrevistas):** tienen técnica y subárea, y se
+  muestran en su ficha. Las fichas listan solo las de la literatura; las de entrevistas se unen por su
+  campo `ficha` y van al final.
+- **Prácticas sin ficha (94 de la literatura y 7 de entrevistas):** no tienen técnica del catálogo o
+  subárea (`calidad.sin_clasificar`), o su cruce todavía no tiene ficha. Se
   ubican por área y por nivel (`nivel_asignado`, o el de la técnica si la tienen): en el mapa (con un
   interruptor y una fila "Sin subárea" en cada área), en la página del área y en `/practicas/[id]`.
   Se muestran cuando ya tienen nombre, descripción y pasos; las que aún no los tienen quedan fuera.
 
 Las pruebas (`npm test`) verifican esas cifras, que fichas y prácticas se apunten entre sí, que todo
 tipo de hallazgo y motivo de `sin_clasificar` tenga texto y que los roles y niveles coincidan con los
-archivos. La planilla Excel de origen no está en el repositorio: el sitio solo lee los JSON.
+archivos. Las planillas Excel de origen no están en el repositorio: el sitio solo lee los JSON.
+
+Las prácticas de entrevistas (`origen.tipo_fuente: "entrevista"`) llevan la etiqueta «Entrevista a
+docente» en todo el sitio, y su fuente se muestra solo con los códigos de la entrevista. El mapa tiene
+un interruptor para incluirlas o no.
 
 Las subáreas se identifican por **área + subárea**, porque SWEBOK repite identificadores entre áreas
 (por ejemplo, `practical-considerations` existe en Construcción y en Economía).

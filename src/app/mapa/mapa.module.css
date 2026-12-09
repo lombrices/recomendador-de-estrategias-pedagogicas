@@ -150,6 +150,12 @@
   color: var(--muted);
 }
 
+.interruptorFila {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .interruptor {
   margin-top: 10px;
   display: inline-flex;
@@ -556,4 +562,12 @@
   .panel {
     max-width: none;
   }
+}
+
+.interruptorFila .interruptor {
+  margin-top: 0;
+}
+
+.interruptorFila {
+  margin-top: 2px;
 }
