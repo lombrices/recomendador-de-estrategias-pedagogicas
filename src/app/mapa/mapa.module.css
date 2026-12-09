@@ -27,60 +27,167 @@
 
 .filtros {
   margin-bottom: -8px;
-  padding: 20px 24px;
+  padding: 12px 16px;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Menú de cada filtro ---------- */
+
+.menu {
   position: relative;
 }
 
-.filtro {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.filtroLabel {
+.menuBoton {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menuBoton:hover {
+  border-color: var(--brand);
+}
+
+.menuBoton[data-activo="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft, #e6f1ee);
+}
+
+.menuEtiqueta {
+  color: var(--muted);
+}
+
+.menuResumen {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.menuChev {
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.menuChev[data-abierto="true"] {
+  transform: rotate(180deg);
+}
+
+.menuPanel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  min-width: 280px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--line-control);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(27, 42, 49, 0.16);
+}
+
+.menuGrupo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.menuPregunta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
   font-size: 15px;
   font-weight: 700;
   color: var(--ink);
 }
 
-.filtroNota {
-  margin-left: 10px;
+.menuNota {
+  margin: 2px 0 10px;
   font-size: 13px;
-  font-weight: 400;
   color: var(--muted);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.menuOpciones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 340px;
+  overflow-y: auto;
 }
 
-.chip {
-  display: inline-flex;
+.menuOpcion {
+  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menuOpcion:hover {
+  background: var(--surface-soft);
+}
+
+.menuOpcion input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--brand);
+  flex-shrink: 0;
+}
+
+.menuPie {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.menuLimpiar,
+.menuListo {
   min-height: 36px;
   padding: 4px 12px;
-  border: 1px solid var(--line-control);
   border-radius: 6px;
-  background: var(--surface);
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-body);
+  cursor: pointer;
 }
 
-.chip:hover {
-  border-color: var(--brand);
+.menuLimpiar {
+  border: 0;
+  background: transparent;
+  color: var(--brand);
 }
 
-.chip[aria-pressed="true"] {
-  border-color: var(--brand);
+.menuLimpiar:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.menuListo {
+  border: 1px solid var(--brand);
   background: var(--brand);
   color: #ffffff;
 }
@@ -93,9 +200,7 @@
 }
 
 .quitar {
-  position: absolute;
-  top: 16px;
-  right: 20px;
+  margin-left: auto;
   min-height: 32px;
   padding: 4px 8px;
   border: 0;
@@ -554,6 +659,20 @@
   }
 
   .panel {
+    max-width: none;
+  }
+}
+/* En pantallas angostas el menú ocupa el ancho de la barra de filtros. */
+@media (max-width: 640px) {
+  .menu {
+    position: static;
+  }
+
+  .menuPanel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    min-width: 0;
     max-width: none;
   }
 }

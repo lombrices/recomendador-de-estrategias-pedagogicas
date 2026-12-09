@@ -10,6 +10,7 @@ import { AYUDAS, NIVELES, ORIGEN_ORDEN, ORIGENES, plural, rutaFicha, rutaPractic
 import type { AreaMapa, CruceMapa, PracticaMapa } from "@/lib/data";
 import type { ConteoCompletitud, Nivel, Origen } from "@/lib/types";
 
+import { MenuFiltro } from "./MenuFiltro";
 import styles from "./mapa.module.css";
 
 /** Escala de color del mapa, de vacío a más prácticas. */
@@ -225,64 +226,51 @@ export function MapaPracticas({
   return (
     <>
       <section aria-label="Filtros del mapa" className={`${styles.tarjeta} ${styles.filtros}`}>
-        <div className={styles.filtro}>
-          <span id="filtro-area" className={styles.filtroLabel}>
-            ¿Qué área enseñas?
-            <span className={styles.filtroNota}>Puedes elegir más de una</span>
-          </span>
-          <div role="group" aria-labelledby="filtro-area" className={styles.chips}>
-            <button type="button" className={styles.chip} aria-pressed={filtroAreas.length === 0} onClick={() => {
-              // Igual que desmarcar la última área: el panel vuelve a pedir un área.
-              if (filtroAreas.length > 0) setSelFila(null);
-              setFiltroAreas([]);
-            }}>
-              Todas
-            </button>
-            {areasConPracticas.map((a) => (
-              <button key={a.id} type="button" className={styles.chip} aria-pressed={filtroAreas.includes(a.id)} onClick={() => alternarArea(a.id)}>
-                {a.nombre}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className={styles.filtro}>
-          <span className={styles.filtroLabel}>
-            <span id="filtro-nivel">¿Qué quieres que logren tus estudiantes?</span>
-            <Ayuda texto={AYUDAS.nivel} etiqueta="Nivel de aprendizaje" />
-            <span className={styles.filtroNota}>Puedes elegir más de uno</span>
-          </span>
-          <div role="group" aria-labelledby="filtro-nivel" className={styles.chips}>
-            <button type="button" className={styles.chip} aria-pressed={filtroNiveles.length === 0} onClick={() => {
-              if (filtroNiveles.length > 0) setSelNivel(null);
-              setFiltroNiveles([]);
-            }}>
-              Todos los niveles
-            </button>
-            {NIVELES_NUM.map((nv) => (
-              <button key={nv} type="button" className={styles.chip} aria-pressed={filtroNiveles.includes(nv)} onClick={() => alternarNivel(nv)}>
+        <MenuFiltro
+          etiqueta="Área"
+          pregunta="¿Qué área enseñas?"
+          femenino
+          opciones={areasConPracticas.map((a) => ({ valor: a.id, nombre: a.nombre }))}
+          elegidos={filtroAreas}
+          alAlternar={alternarArea}
+          alLimpiar={() => {
+            // Igual que desmarcar la última área: el panel vuelve a pedir un área.
+            setSelFila(null);
+            setFiltroAreas([]);
+          }}
+        />
+        <MenuFiltro
+          etiqueta="Nivel"
+          pregunta="¿Qué quieres que logren tus estudiantes?"
+          ayuda={{ texto: AYUDAS.nivel, etiqueta: "Nivel de aprendizaje" }}
+          femenino={false}
+          opciones={NIVELES_NUM.map((nv) => ({
+            valor: nv,
+            nombre: NIVELES[nv - 1],
+            contenido: (
+              <>
                 <span className={styles.chipNum}>{nv}</span>
                 {NIVELES[nv - 1]}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className={styles.filtro}>
-          <span className={styles.filtroLabel}>
-            <span id="filtro-origen">¿De dónde viene la práctica?</span>
-            <Ayuda texto={AYUDAS.origen} etiqueta="De dónde viene la práctica" />
-            <span className={styles.filtroNota}>Puedes elegir más de uno</span>
-          </span>
-          <div role="group" aria-labelledby="filtro-origen" className={styles.chips}>
-            <button type="button" className={styles.chip} aria-pressed={filtroOrigenes.length === 0} onClick={() => setFiltroOrigenes([])}>
-              Todas
-            </button>
-            {origenesPresentes.map((o) => (
-              <button key={o} type="button" className={styles.chip} aria-pressed={filtroOrigenes.includes(o)} onClick={() => alternarOrigen(o)}>
-                {ORIGENES[o].plural}
-              </button>
-            ))}
-          </div>
-        </div>
+              </>
+            ),
+          }))}
+          elegidos={filtroNiveles}
+          alAlternar={alternarNivel}
+          alLimpiar={() => {
+            setSelNivel(null);
+            setFiltroNiveles([]);
+          }}
+        />
+        <MenuFiltro
+          etiqueta="Origen"
+          pregunta="¿De dónde viene la práctica?"
+          ayuda={{ texto: AYUDAS.origen, etiqueta: "De dónde viene la práctica" }}
+          femenino
+          opciones={origenesPresentes.map((o) => ({ valor: o, nombre: ORIGENES[o].plural }))}
+          elegidos={filtroOrigenes}
+          alAlternar={alternarOrigen}
+          alLimpiar={() => setFiltroOrigenes([])}
+        />
         {(filtroAreas.length > 0 || filtroNiveles.length > 0 || filtroOrigenes.length > 0) && (
           <button
             type="button"
