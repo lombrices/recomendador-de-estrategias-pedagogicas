@@ -6,8 +6,9 @@ import { Suspense } from "react";
 import { Ayuda } from "@/components/Ayuda";
 import { BarraCompletitud, PuntoCompletitud } from "@/components/BarraCompletitud";
 import { Cargando } from "@/components/Cargando";
+import { Observacion } from "@/components/Observacion";
 import { PasosTecnica } from "@/components/PasosTecnica";
-import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, NIVELES, nombreNivel, ORIGEN_ORDEN, ORIGENES, rutaTecnica } from "@/lib/catalogo";
+import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, NIVELES, nombreNivel, ORIGEN_ORDEN, ORIGENES, rutaFicha, rutaTecnica } from "@/lib/catalogo";
 import { conteoCompletitud, getFichaDetalle, getFichaRefs } from "@/lib/data";
 
 import { FichaPestanas } from "./FichaPestanas";
@@ -36,6 +37,8 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
   if (!d) notFound();
   const { tecnica: t, subarea: sub, practicas } = d;
   const conteo = conteoCompletitud(practicas);
+  /** Lo que se envía al formulario de observaciones. */
+  const guia = { pagina: `Guía: ${t.nombre} en ${sub.nombre} (${t.id})`, ruta: rutaFicha(d.ficha) };
   const porOrigen = ORIGEN_ORDEN.map((o) => [o, practicas.filter((p) => p.origen === o).length] as const).filter(([, n]) => n > 0);
 
   const panelTecnica = (
@@ -121,6 +124,7 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
           </p>
           <h1 className={styles.h1}>{t.nombre}</h1>
           <p className={styles.en}>en {sub.nombre}</p>
+          <Observacion pagina={guia.pagina} ruta={guia.ruta} />
         </div>
 
         <dl className={styles.resumen}>
@@ -170,6 +174,7 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
           practicas={practicas}
           resumen={{ apr: d.ficha.apr, uti: d.ficha.uti, comp: d.ficha.comp, subDesc: sub.desc, subCod: sub.cod }}
           panelTecnica={panelTecnica}
+          guia={guia}
         />
       </main>
     </>

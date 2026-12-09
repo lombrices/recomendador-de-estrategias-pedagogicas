@@ -66,6 +66,22 @@ export const AYUDAS = {
     "Revisión sistemática: la práctica la describe una revisión de la literatura, citando el estudio original. Estudio primario: la práctica viene del estudio que la aplicó, encontrado siguiendo las referencias de las revisiones. Entrevista a docente: la relató un académico de ingeniería de software de una universidad chilena en las entrevistas del proyecto; se identifica solo con códigos, para resguardar el anonimato.",
 } as const;
 
+/**
+ * Formulario de Google para las observaciones de los docentes. El sitio solo
+ * arma el enlace prellenado: la página comentada y su dirección.
+ */
+const FORMULARIO = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSecbjThH-rKKgo8Pq0RKYcCfNVIq7sAKUYfeLjPM3bWiPvxCA/viewform",
+  pagina: "entry.1567973116",
+  enlace: "entry.637385836",
+};
+
+/** Enlace al formulario de observaciones con la página y su dirección ya completadas. */
+export function enlaceObservacion(pagina: string, direccion: string): string {
+  const q = new URLSearchParams({ usp: "pp_url", [FORMULARIO.pagina]: pagina, [FORMULARIO.enlace]: direccion });
+  return `${FORMULARIO.url}?${q}`;
+}
+
 /** Nombres de cada origen de las prácticas, en el orden en que se muestran. */
 export const ORIGENES: Record<Origen, { nombre: string; plural: string }> = {
   revision: { nombre: "Revisión sistemática", plural: "Revisiones sistemáticas" },

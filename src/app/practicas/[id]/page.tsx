@@ -5,9 +5,10 @@ import { Suspense } from "react";
 
 import { Ayuda } from "@/components/Ayuda";
 import { Cargando } from "@/components/Cargando";
+import { Observacion } from "@/components/Observacion";
 import { ComoLeerPractica, EtiquetaOrigen, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge } from "@/components/RoleIcon";
-import { AYUDAS, MOTIVOS_SIN_CLASIFICAR, NIVELES, nombreNivel, ROLES, rolesDePractica, rutaArea, rutaTecnica } from "@/lib/catalogo";
+import { AYUDAS, MOTIVOS_SIN_CLASIFICAR, NIVELES, nombreNivel, ROLES, rolesDePractica, rutaArea, rutaPractica, rutaTecnica } from "@/lib/catalogo";
 import { getPracticaSinFicha, getPracticaSinFichaIds } from "@/lib/data";
 
 import styles from "./practica.module.css";
@@ -61,6 +62,7 @@ async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">
             Práctica {p.id} · {area.nombre}
           </p>
           <h1 className={styles.h1}>{p.nombre}</h1>
+          <Observacion pagina={`Práctica ${p.id}: ${p.nombre}`} ruta={rutaPractica(p.id)} />
           <ul className={styles.etiquetas} aria-label="Clasificación">
             <li className={styles.etiquetaOrigen}>
               <EtiquetaOrigen origen={p.origen} grande />

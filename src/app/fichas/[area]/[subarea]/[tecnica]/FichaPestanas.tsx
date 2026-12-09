@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { PuntoCompletitud } from "@/components/BarraCompletitud";
 import { Ayuda } from "@/components/Ayuda";
+import { Observacion } from "@/components/Observacion";
 import { ComoLeerPractica, EtiquetaOrigen, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge, RoleIcon } from "@/components/RoleIcon";
 import {
@@ -51,7 +52,18 @@ interface Resumen {
   subCod: string;
 }
 
-export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas: PracticaFicha[]; resumen: Resumen; panelTecnica: ReactNode }) {
+export function FichaPestanas({
+  practicas,
+  resumen,
+  panelTecnica,
+  guia,
+}: {
+  practicas: PracticaFicha[];
+  resumen: Resumen;
+  panelTecnica: ReactNode;
+  /** Guía, tal como se identifica en el formulario de observaciones. */
+  guia: { pagina: string; ruta: string };
+}) {
   const origenesUrl = useOrigenesDeUrl();
   /** null mientras la persona no elija: entonces valen lo que venga en la URL. */
   const [pestanaElegida, setPestana] = useState<Pestana | null>(null);
@@ -265,6 +277,14 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
                     {abierta && (
                       <div id={panelId} className={styles.practicaPanel}>
                         <PracticaContenido p={p} />
+                        <p className={styles.observacion}>
+                          <Observacion
+                            discreto
+                            texto="Dejar una observación sobre esta práctica"
+                            pagina={`Práctica ${p.id} (PR-${p.n}) · ${guia.pagina}: ${p.nombre}`}
+                            ruta={guia.ruta}
+                          />
+                        </p>
                       </div>
                     )}
                   </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { nombreNivel, normalizar, origenesDeTexto, plural, rutaArea, rutaFicha, rutaTecnica } from "./catalogo";
+import { enlaceObservacion, nombreNivel, normalizar, origenesDeTexto, plural, rutaArea, rutaFicha, rutaTecnica } from "./catalogo";
 
 describe("catálogo", () => {
   it("arma las rutas", () => {
@@ -26,5 +26,13 @@ describe("catálogo", () => {
     expect(origenesDeTexto("entrevista,revision")).toEqual(["revision", "entrevista"]);
     expect(origenesDeTexto("x,primario")).toEqual(["primario"]);
     expect(origenesDeTexto(null)).toEqual([]);
+  });
+
+  it("arma el enlace prellenado del formulario de observaciones", () => {
+    const url = new URL(enlaceObservacion("Guía: Taller en Pruebas (T056)", "https://ejemplo.cl/fichas/a/b/T056"));
+    expect(url.origin + url.pathname).toBe("https://docs.google.com/forms/d/e/1FAIpQLSecbjThH-rKKgo8Pq0RKYcCfNVIq7sAKUYfeLjPM3bWiPvxCA/viewform");
+    expect(url.searchParams.get("usp")).toBe("pp_url");
+    expect(url.searchParams.get("entry.1567973116")).toBe("Guía: Taller en Pruebas (T056)");
+    expect(url.searchParams.get("entry.637385836")).toBe("https://ejemplo.cl/fichas/a/b/T056");
   });
 });
