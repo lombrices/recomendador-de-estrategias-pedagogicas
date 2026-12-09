@@ -12,7 +12,7 @@ export default function MapaPage() {
   const { areas, cruces, sinFicha } = getMapa();
   const totales = getTotales();
   const cifras = [
-    { label: "Fichas", valor: totales.fichas },
+    { label: "Guías", valor: totales.fichas },
     { label: "Prácticas", valor: totales.practicas },
     { label: "Técnicas", valor: totales.tecnicasConFichas },
   ];
@@ -21,7 +21,7 @@ export default function MapaPage() {
     <main className={styles.main}>
       <PageIntro
         titulo="¿Cómo están usando otros docentes la IA generativa para enseñar lo que tú enseñas?"
-        bajada="Elige el área que enseñas y el nivel de aprendizaje que buscas. Verás qué técnicas didácticas se han combinado con IA en ese tema y podrás abrir su ficha."
+        bajada="Elige el área que enseñas y el nivel de aprendizaje que buscas. Verás qué técnicas didácticas se han combinado con IA en ese tema y podrás abrir su guía."
         extra={
           <dl className={styles.cifras}>
             {cifras.map((c) => (

@@ -1,6 +1,6 @@
 import { PuntoCompletitud } from "@/components/BarraCompletitud";
 import { RoleIcon } from "@/components/RoleIcon";
-import { COMPLETITUD, COMPLETITUD_ORDEN, LETRAS_RACI, ROLES } from "@/lib/catalogo";
+import { COMPLETITUD, COMPLETITUD_ORDEN, LETRAS_RACI, LETRAS_RACI_CORTO, ROLES } from "@/lib/catalogo";
 import type { Completitud, LetraRaci, Practica } from "@/lib/types";
 
 import styles from "./Practica.module.css";
@@ -92,6 +92,14 @@ export function PracticaContenido({ p }: { p: Practica }) {
           </tbody>
         </table>
       </div>
+      <p className={styles.letras}>
+        {LETRAS_RACI_CORTO.map(([letra, texto], i) => (
+          <span key={letra}>
+            {i > 0 && <span aria-hidden="true"> · </span>}
+            <strong>{letra}</strong>: {texto}
+          </span>
+        ))}
+      </p>
       <p className={styles.fuente}>
         Fuente: {p.ref} · Resultados: {p.hallazgos.length ? p.hallazgos.join(", ").toLowerCase() : "no reportados"}
       </p>

@@ -7,6 +7,16 @@
   color: var(--text-body);
 }
 
+.letras {
+  margin-top: -6px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.letras strong {
+  color: var(--ink-strong);
+}
+
 .fuente {
   font-size: 13px;
   color: var(--muted);

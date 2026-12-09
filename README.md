@@ -28,11 +28,15 @@ npm run build      # build de producción; prerenderiza todas las páginas
 | Ruta | Contenido |
 | --- | --- |
 | `/` | Portada: qué es la herramienta y cómo usarla |
-| `/mapa` | Mapa de prácticas por área de SWEBOK y nivel de aprendizaje, con buscador |
+| `/mapa` | Mapa de prácticas por área de SWEBOK y nivel de aprendizaje, con filtros por área y por nivel |
 | `/tecnicas`, `/tecnicas/[id]` | Las 100 técnicas didácticas, filtrables por nivel |
 | `/areas`, `/areas/[id]` | Las 15 áreas de SWEBOK y sus temas |
-| `/fichas/[area]/[subarea]/[tecnica]` | Ficha de una técnica aplicada a un tema: resumen, la técnica y las prácticas paso a paso |
-| `/practicas/[id]` | Práctica que no forma parte de una ficha (sin técnica del catálogo o sin subárea) |
+| `/fichas/[area]/[subarea]/[tecnica]` | Guía de una técnica aplicada a una subárea: resumen, la técnica y las prácticas paso a paso |
+| `/practicas/[id]` | Práctica que no forma parte de una guía (sin técnica del catálogo o sin subárea) |
+
+En la interfaz, lo que en los datos y el código se llama **ficha** se muestra como **guía**; las
+direcciones (`/fichas/...`) se mantienen. Los textos del ícono de ayuda "?" están en
+`AYUDAS` (`src/lib/catalogo.ts`).
 
 Todas las rutas se generan estáticamente con `generateStaticParams`.
 

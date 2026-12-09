@@ -3,9 +3,10 @@
 import { useState, type ReactNode } from "react";
 
 import { PuntoCompletitud } from "@/components/BarraCompletitud";
+import { Ayuda } from "@/components/Ayuda";
 import { ComoLeerPractica, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge, RoleIcon } from "@/components/RoleIcon";
-import { COMPLETITUD, COMPLETITUD_ORDEN, ROL_ORDEN, ROLES, rolesDePractica as rolesDe } from "@/lib/catalogo";
+import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, ROL_ORDEN, ROLES, rolesDePractica as rolesDe } from "@/lib/catalogo";
 import type { PracticaFicha } from "@/lib/data";
 import type { Completitud, RolIA } from "@/lib/types";
 
@@ -42,7 +43,7 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
 
   return (
     <>
-      <div role="tablist" aria-label="Secciones de la ficha" className={styles.tabs}>
+      <div role="tablist" aria-label="Secciones de la guía" className={styles.tabs}>
         {pestanas.map((t) => (
           <button
             key={t.id}
@@ -78,7 +79,10 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
             </div>
             <aside className={styles.lateral}>
               <section className={styles.caja}>
-                <h2 className={styles.h2Caja}>Qué hace la IA en estas prácticas</h2>
+                <h2 className={styles.h2Caja}>
+                  Qué hace la IA en estas prácticas
+                  <Ayuda texto={AYUDAS.rolesIA} etiqueta="Qué hace la IA" alinear="derecha" />
+                </h2>
                 <p className={styles.cajaNota}>Elige un rol para ver sus prácticas.</p>
                 <ul className={styles.roles}>
                   {roles.map((r) => (

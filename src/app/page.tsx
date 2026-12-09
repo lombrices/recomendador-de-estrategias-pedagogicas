@@ -6,7 +6,7 @@ import { getTotales } from "@/lib/data";
 
 import styles from "./page.module.css";
 
-/** Ficha que se muestra como ejemplo desde la portada. */
+/** Guía que se muestra como ejemplo desde la portada. */
 const FICHA_EJEMPLO = { tecnica: "T044", area: "construction", subarea: "software-construction-fundamentals" };
 
 const ICONOS = {
@@ -46,14 +46,14 @@ export default function Inicio() {
 
   const contenido = [
     { href: "/mapa", icono: ICONOS.mapa, titulo: "Mapa de prácticas", texto: "Cruza el área que enseñas con el nivel de aprendizaje que buscas y muestra qué técnicas se han usado con IA." },
-    { href: rutaFicha(FICHA_EJEMPLO), icono: ICONOS.fichas, titulo: "Fichas", texto: "Una por cada técnica aplicada a un tema: qué se aprende, por qué sirve y las prácticas paso a paso, con quién hace qué." },
+    { href: rutaFicha(FICHA_EJEMPLO), icono: ICONOS.fichas, titulo: "Guías", texto: "Una por cada técnica aplicada a un tema: qué se aprende, por qué sirve y las prácticas paso a paso, con quién hace qué." },
     { href: "/tecnicas", icono: ICONOS.tecnicas, titulo: "Técnicas didácticas", texto: `Las ${totales.tecnicas} técnicas de la colección de la UnADM, explicadas en detalle y ordenadas por nivel.` },
     { href: "/areas", icono: ICONOS.areas, titulo: "Áreas de SWEBOK", texto: "Los temas de la ingeniería de software según la guía SWEBOK v4, con lo que incluye cada uno." },
   ];
 
   const cifras = [
     { valor: totales.practicas, label: "prácticas con IA" },
-    { valor: totales.fichas, label: "fichas por técnica y tema" },
+    { valor: totales.fichas, label: "guías por técnica y tema" },
     { valor: totales.tecnicas, label: "técnicas didácticas" },
     { valor: totales.areas, label: "áreas de SWEBOK" },
   ];
@@ -132,7 +132,7 @@ export default function Inicio() {
               </li>
               <li>
                 <span className={styles.pasoNum}>Paso 3</span>
-                <strong>Lee la ficha y adáptala</strong>
+                <strong>Lee la guía y adáptala</strong>
                 <span className={styles.gris}>Cada práctica indica qué hace el estudiante, el docente y la IA en cada paso, y en qué fijarse antes de aplicarla.</span>
               </li>
             </ol>
@@ -141,7 +141,7 @@ export default function Inicio() {
           <section aria-labelledby="leer-h" className={`${styles.seccionFila} ${styles.recuadro}`}>
             <div className={styles.lateral}>
               <h2 id="leer-h" className={styles.h2Chico}>
-                Antes de leer una ficha
+                Antes de leer una guía
               </h2>
               <p className={styles.gris}>Las prácticas vienen de publicaciones, no son recetas probadas en tu curso. Estas marcas te ayudan a juzgarlas.</p>
             </div>

@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { Ayuda } from "@/components/Ayuda";
 import { Cargando } from "@/components/Cargando";
 import { ComoLeerPractica, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge } from "@/components/RoleIcon";
-import { MOTIVOS_SIN_CLASIFICAR, NIVELES, nombreNivel, ROLES, rolesDePractica, rutaArea, rutaTecnica } from "@/lib/catalogo";
+import { AYUDAS, MOTIVOS_SIN_CLASIFICAR, NIVELES, nombreNivel, ROLES, rolesDePractica, rutaArea, rutaTecnica } from "@/lib/catalogo";
 import { getPracticaSinFicha, getPracticaSinFichaIds } from "@/lib/data";
 
 import styles from "./practica.module.css";
@@ -72,7 +73,10 @@ async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">
 
         <dl className={styles.resumen}>
           <div className={styles.resumenNivel}>
-            <dt>Nivel de aprendizaje</dt>
+            <dt>
+              Nivel de aprendizaje
+              <Ayuda texto={AYUDAS.nivel} etiqueta="Nivel de aprendizaje" />
+            </dt>
             <dd className={styles.valor}>
               {nombreNivel(p.nivel)} <span>· {p.nivel} de 6</span>
             </dd>
@@ -88,7 +92,10 @@ async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">
             <dd className={styles.gris}>{area.nombre}</dd>
           </div>
           <div className={styles.resumenIA}>
-            <dt>Qué hace la IA</dt>
+            <dt>
+              Qué hace la IA
+              <Ayuda texto={AYUDAS.rolesIA} etiqueta="Qué hace la IA" alinear="derecha" />
+            </dt>
             <dd className={styles.roles}>
               {roles.map((r) => (
                 <span key={r} className={styles.rol}>
@@ -98,14 +105,16 @@ async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">
               ))}
             </dd>
             <dd className={styles.comp}>
-              Completitud <PillCompletitud comp={p.comp} />
+              Nivel de completitud
+              <Ayuda texto={AYUDAS.completitud} etiqueta="Nivel de completitud" alinear="derecha" />
+              <PillCompletitud comp={p.comp} />
             </dd>
           </div>
         </dl>
 
         <aside className={styles.aviso}>
           <p>
-            <strong>Esta práctica no forma parte de una ficha.</strong> Las fichas reúnen las prácticas de una técnica didáctica del catálogo en un
+            <strong>Esta práctica no forma parte de una guía.</strong> Las guías reúnen las prácticas de una técnica didáctica del catálogo en un
             tema de SWEBOK, y a esta le falta alguno de esos datos.
             {!tecnica && " Por eso su nivel de aprendizaje se asignó directamente, sin pasar por una técnica."}
           </p>

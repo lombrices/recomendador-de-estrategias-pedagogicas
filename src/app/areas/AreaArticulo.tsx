@@ -25,7 +25,7 @@ export function AreaArticulo({ id }: { id: string }) {
             <dd>{a.subs.length}</dd>
           </div>
           <div>
-            <dt>Fichas</dt>
+            <dt>Guías</dt>
             <dd>{a.nFichas}</dd>
           </div>
           <div>

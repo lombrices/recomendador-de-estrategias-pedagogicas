@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { Ayuda } from "@/components/Ayuda";
 import { BarraCompletitud, PuntoCompletitud } from "@/components/BarraCompletitud";
 import { Cargando } from "@/components/Cargando";
 import { PasosTecnica } from "@/components/PasosTecnica";
-import { COMPLETITUD, COMPLETITUD_ORDEN, NIVELES, nombreNivel, rutaTecnica } from "@/lib/catalogo";
+import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, NIVELES, nombreNivel, rutaTecnica } from "@/lib/catalogo";
 import { conteoCompletitud, getFichaDetalle, getFichaRefs } from "@/lib/data";
 
 import { FichaPestanas } from "./FichaPestanas";
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/fichas/[area]/[subarea]/[tecnica]">): Promise<Metadata> {
   const d = getFichaDetalle(await params);
-  return { title: d ? `${d.tecnica.nombre} en ${d.subarea.nombre}` : "Ficha" };
+  return { title: d ? `${d.tecnica.nombre} en ${d.subarea.nombre}` : "Guía" };
 }
 
 // Lo que depende de la URL va dentro de <Suspense>, para que la navegación sea instantánea.
@@ -115,7 +116,7 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
       <main className={styles.main}>
         <div className={styles.titulares}>
           <p className={styles.gris}>
-            Técnica didáctica {t.id} · {d.area.nombre}
+            Guía · Técnica didáctica {t.id} · {d.area.nombre}
           </p>
           <h1 className={styles.h1}>{t.nombre}</h1>
           <p className={styles.en}>en {sub.nombre}</p>
@@ -123,7 +124,10 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
 
         <dl className={styles.resumen}>
           <div className={styles.resumenNivel}>
-            <dt>Nivel de aprendizaje</dt>
+            <dt>
+              Nivel de aprendizaje
+              <Ayuda texto={AYUDAS.nivel} etiqueta="Nivel de aprendizaje" />
+            </dt>
             <dd className={styles.nivelValor}>
               {nombreNivel(t.nv)} <span>· {t.nv} de 6</span>
             </dd>
@@ -139,7 +143,10 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
             <dd className={styles.gris}>de {d.nFuentes} fuentes</dd>
           </div>
           <div className={styles.resumenComp}>
-            <dt>Nivel de completitud de las prácticas</dt>
+            <dt>
+              Nivel de completitud de las prácticas
+              <Ayuda texto={AYUDAS.completitud} etiqueta="Nivel de completitud" alinear="derecha" />
+            </dt>
             <dd className={styles.compBarra}>
               <BarraCompletitud conteo={conteo} alto={10} />
             </dd>

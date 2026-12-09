@@ -23,6 +23,88 @@
   font-weight: 600;
 }
 
+/* ---------- Filtros ---------- */
+
+.filtros {
+  margin-bottom: -8px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filtroLabel {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-control);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.chip:hover {
+  border-color: var(--brand);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.chipNum {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.quitar {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.celdaTd[data-atenuada="true"],
+.thNivel[data-atenuada="true"] {
+  opacity: 0.35;
+}
+
 .cuerpo {
   display: flex;
   flex-wrap: wrap;
@@ -314,29 +396,6 @@
   max-width: 460px;
   display: flex;
   flex-direction: column;
-}
-
-.buscar {
-  padding: 20px 24px 16px;
-  border-bottom: 1px solid var(--line-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.buscar label {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.buscar input {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--line-input);
-  border-radius: 8px;
-  font: inherit;
-  color: var(--ink);
-  background: var(--surface);
 }
 
 .panelCabecera {

@@ -22,7 +22,7 @@ function badge(n: number) {
 function ListaSinFicha({ items }: { items: PracticaSinFichaItem[] }) {
   return (
     <div>
-      <p className={`${styles.rotulo} ${styles.rotuloMarca}`}>Prácticas sin ficha</p>
+      <p className={`${styles.rotulo} ${styles.rotuloMarca}`}>Otras prácticas en esta área</p>
       <ul className={styles.fichas}>
         {items.map((p) => (
           <li key={p.id}>

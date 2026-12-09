@@ -45,6 +45,25 @@ export const LETRAS_RACI: readonly { letra: Exclude<LetraRaci, "A/R">; desc: str
   { letra: "I", desc: "Se le informa" },
 ];
 
+/** Línea bajo la tabla de cada práctica: qué significa cada letra, en palabras simples. */
+export const LETRAS_RACI_CORTO: readonly [LetraRaci, string][] = [
+  ["A", "responde por el resultado"],
+  ["R", "lo hace"],
+  ["A/R", "responde y lo hace"],
+  ["C", "opina"],
+  ["I", "se entera"],
+];
+
+/** Textos del ícono de ayuda "?", que aparece una vez por pantalla junto a cada rótulo. */
+export const AYUDAS = {
+  nivel:
+    "Lo que se espera que logre el estudiante, de lo más simple (Recordar) a lo más complejo (Construir), según la clasificación de la UnADM.",
+  completitud:
+    "Qué tan detallada está la práctica en la fuente. Completa: se puede aplicar tal cual. Parcial: faltan detalles. Mínima: la fuente solo la menciona.",
+  rolesIA: "El papel que cumple la IA en la práctica, por ejemplo explicar, evaluar o producir contenido. Cada ícono es un rol.",
+  marca: "La celda incluye prácticas que no corresponden a ninguna técnica del catálogo. Aparecen al final del panel.",
+} as const;
+
 /** Por qué una práctica no tiene técnica o subárea (valores de calidad.sin_clasificar). */
 export const MOTIVOS_SIN_CLASIFICAR: Record<string, string> = {
   "sin-equivalente": "ninguna técnica del catálogo corresponde a lo que describe la fuente",
