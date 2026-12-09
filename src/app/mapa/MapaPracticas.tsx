@@ -166,7 +166,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
           : {
               eyebrow: "Cómo empezar",
               titulo: "Elige qué quieres ver",
-              sub: "Elige un área y un nivel en los filtros de arriba, o haz clic en cualquier casillero de color de la tabla. Aquí verás sus guías y prácticas.",
+              sub: "Elige un área y un nivel en los filtros de arriba, o haz clic en cualquier casillero de color del mapa. Aquí verás sus guías y prácticas.",
             };
   lista = [...lista].sort((x, y) => y.n - x.n);
 
