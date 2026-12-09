@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { BarraCompletitud, PuntoCompletitud } from "@/components/BarraCompletitud";
+import { Cargando } from "@/components/Cargando";
 import { PasosTecnica } from "@/components/PasosTecnica";
 import { COMPLETITUD, COMPLETITUD_ORDEN, NIVELES, nombreNivel, rutaTecnica } from "@/lib/catalogo";
 import { conteoCompletitud, getFichaDetalle, getFichaRefs } from "@/lib/data";
@@ -19,7 +21,16 @@ export async function generateMetadata({ params }: PageProps<"/fichas/[area]/[su
   return { title: d ? `${d.tecnica.nombre} en ${d.subarea.nombre}` : "Ficha" };
 }
 
-export default async function FichaPage({ params }: PageProps<"/fichas/[area]/[subarea]/[tecnica]">) {
+// Lo que depende de la URL va dentro de <Suspense>, para que la navegación sea instantánea.
+export default function FichaPage({ params }: PageProps<"/fichas/[area]/[subarea]/[tecnica]">) {
+  return (
+    <Suspense fallback={<Cargando />}>
+      <Ficha params={params} />
+    </Suspense>
+  );
+}
+
+async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecnica]">, "params">) {
   const d = getFichaDetalle(await params);
   if (!d) notFound();
   const { tecnica: t, subarea: sub, practicas } = d;

@@ -1,0 +1,8 @@
+.cargando {
+  min-height: 60vh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  font-size: 15px;
+  color: var(--muted);
+}

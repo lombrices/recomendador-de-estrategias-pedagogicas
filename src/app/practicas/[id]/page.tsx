@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
+import { Cargando } from "@/components/Cargando";
 import { ComoLeerPractica, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge } from "@/components/RoleIcon";
 import { MOTIVOS_SIN_CLASIFICAR, NIVELES, nombreNivel, ROLES, rolesDePractica, rutaArea, rutaTecnica } from "@/lib/catalogo";
@@ -18,7 +20,16 @@ export async function generateMetadata({ params }: PageProps<"/practicas/[id]">)
   return { title: d ? d.practica.nombre : "Práctica" };
 }
 
-export default async function PracticaPage({ params }: PageProps<"/practicas/[id]">) {
+// Lo que depende de la URL va dentro de <Suspense>, para que la navegación sea instantánea.
+export default function PracticaPage({ params }: PageProps<"/practicas/[id]">) {
+  return (
+    <Suspense fallback={<Cargando />}>
+      <Practica params={params} />
+    </Suspense>
+  );
+}
+
+async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">) {
   const d = getPracticaSinFicha((await params).id);
   if (!d) notFound();
   const { practica: p, area, subarea, tecnica } = d;

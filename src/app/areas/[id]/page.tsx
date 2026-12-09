@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
+import { Cargando } from "@/components/Cargando";
 import { getAreaDetalle, getAreaIds } from "@/lib/data";
 
 import { AreaArticulo } from "../AreaArticulo";
@@ -14,7 +16,16 @@ export async function generateMetadata({ params }: PageProps<"/areas/[id]">): Pr
   return { title: area ? `${area.nombre} · Áreas de SWEBOK` : "Áreas de SWEBOK" };
 }
 
-export default async function AreaPage({ params }: PageProps<"/areas/[id]">) {
+// Lo que depende de la URL va dentro de <Suspense>, para que la navegación sea instantánea.
+export default function AreaPage({ params }: PageProps<"/areas/[id]">) {
+  return (
+    <Suspense fallback={<Cargando />}>
+      <Area params={params} />
+    </Suspense>
+  );
+}
+
+async function Area({ params }: Pick<PageProps<"/areas/[id]">, "params">) {
   const { id } = await params;
   return <AreaArticulo id={id} />;
 }
