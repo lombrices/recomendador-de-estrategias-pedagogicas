@@ -53,14 +53,16 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
   /** Prácticas sin ficha que cuentan en el mapa según el interruptor. */
   const sueltas = incluir ? sinFicha : [];
 
-  function suma(f: Fila, nivel: Nivel): number {
+  /** Total de prácticas de la celda y cuántas de ellas no tienen técnica del catálogo. */
+  function suma(f: Fila, nivel: Nivel): { total: number; sinTecnica: number } {
     const deFichas = cruces.reduce((x, c) => (cruceEnFila(c, f) && c.nivel === nivel ? x + c.n : x), 0);
-    return deFichas + sueltas.filter((p) => practicaEnFila(p, f) && p.nivel === nivel).length;
+    const delNivel = sueltas.filter((p) => practicaEnFila(p, f) && p.nivel === nivel);
+    return { total: deFichas + delNivel.length, sinTecnica: delNivel.filter((p) => p.sinTecnica).length };
   }
 
   function celdas(f: Fila) {
     return NIVELES_NUM.map((nivel) => {
-      const v = suma(f, nivel);
+      const { total: v, sinTecnica } = suma(f, nivel);
       const k = pasoEscala(v);
       const activa = !q && sel.nivel === nivel && mismaFila(sel.fila, f);
       return (
@@ -72,7 +74,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
               type="button"
               className={`${styles.celda} ${styles.celdaBtn}`}
               aria-pressed={activa}
-              aria-label={`${v} prácticas, nivel ${NIVELES[nivel - 1]}`}
+              aria-label={`${v} ${plural(v, "práctica", "prácticas")}${sinTecnica ? `, ${sinTecnica} sin técnica del catálogo` : ""}, nivel ${NIVELES[nivel - 1]}`}
               onClick={() => {
                 setSel({ fila: f, nivel });
                 setQ("");
@@ -80,6 +82,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
               style={{ background: ESCALA[k], color: ESCALA_TEXTO[k] }}
             >
               {v}
+              {sinTecnica > 0 && <span aria-hidden="true" className={styles.marca} />}
             </button>
           )}
         </td>
@@ -152,6 +155,12 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
               ))}
             </span>
             <span>Más</span>
+            {incluir && (
+              <span className={styles.escalaMarca}>
+                <span aria-hidden="true" className={styles.marcaMuestra} />
+                Incluye prácticas sin técnica del catálogo
+              </span>
+            )}
           </div>
         </div>
 

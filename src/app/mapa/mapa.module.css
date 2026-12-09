@@ -81,10 +81,40 @@
 
 .escala {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   font-size: 13px;
   color: var(--muted);
+}
+
+.escalaMarca {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+}
+
+.marcaMuestra {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  background: #a9d0c6;
+  color: #1b2a31;
+  overflow: hidden;
+}
+
+.marcaMuestra::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-style: solid;
+  border-width: 0 7px 7px 0;
+  border-color: transparent currentColor transparent transparent;
+  opacity: 0.55;
 }
 
 .escalaMuestras {
@@ -242,6 +272,24 @@
   font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.celdaBtn {
+  position: relative;
+}
+
+/* Esquina doblada: la celda incluye prácticas sin técnica del catálogo. */
+.marca {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 9px 9px 0;
+  border-color: transparent currentColor transparent transparent;
+  border-top-right-radius: 6px;
+  opacity: 0.55;
 }
 
 .celdaBtn:hover {
