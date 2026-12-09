@@ -37,16 +37,12 @@ function mismaFila(a: Fila, b: Fila): boolean {
   return a.area === b.area && a.tipo === b.tipo && (a.tipo !== "sub" || (b.tipo === "sub" && a.sub === b.sub));
 }
 
-interface Seleccion {
-  fila: Fila;
-  nivel: Nivel;
-}
-
-const SELECCION_INICIAL: Seleccion = { fila: { area: "construction", tipo: "area" }, nivel: 3 };
 
 export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: PracticaMapa[] }) {
-  const [abiertas, setAbiertas] = useState<Record<string, boolean>>({ [SELECCION_INICIAL.fila.area]: true });
-  const [sel, setSel] = useState<Seleccion>(SELECCION_INICIAL);
+  const [abiertas, setAbiertas] = useState<Record<string, boolean>>({ construction: true });
+  /** Lo que muestra el panel: una fila y un nivel. Sin ambos, el panel indica cómo empezar. */
+  const [selFila, setSelFila] = useState<Fila | null>(null);
+  const [selNivel, setSelNivel] = useState<Nivel | null>(null);
   const [incluir, setIncluir] = useState(true);
   /** Filtros de arriba del mapa; vacíos equivalen a "todas" o "todos". */
   const [filtroAreas, setFiltroAreas] = useState<string[]>([]);
@@ -67,7 +63,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
     return NIVELES_NUM.map((nivel) => {
       const { total: v, sinTecnica } = suma(f, nivel);
       const k = pasoEscala(v);
-      const activa = sel.nivel === nivel && mismaFila(sel.fila, f);
+      const activa = selNivel === nivel && selFila !== null && mismaFila(selFila, f);
       return (
         <td key={nivel} className={styles.celdaTd} data-atenuada={atenuado(nivel)}>
           {v === 0 ? (
@@ -79,7 +75,8 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
               aria-pressed={activa}
               aria-label={`${v} ${plural(v, "práctica", "prácticas")}${sinTecnica ? `, ${sinTecnica} sin técnica del catálogo` : ""}, nivel ${NIVELES[nivel - 1]}`}
               onClick={() => {
-                setSel({ fila: f, nivel });
+                setSelFila(f);
+                setSelNivel(nivel);
                 // Si hay niveles filtrados, el nivel de la celda elegida se suma al resaltado.
                 if (atenuado(nivel)) setFiltroNiveles((x) => [...x, nivel]);
               }}
@@ -101,7 +98,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
   function cambiarIncluir(valor: boolean) {
     setIncluir(valor);
     // La fila "Sin subárea" solo existe con las prácticas sin ficha.
-    if (!valor && sel.fila.tipo === "sinSub") setSel({ ...sel, fila: { area: sel.fila.area, tipo: "area" } });
+    if (!valor && selFila?.tipo === "sinSub") setSelFila({ area: selFila.area, tipo: "area" });
   }
 
   /** Un clic activa el área; otro clic la quita. El panel pasa a la última área activada. */
@@ -109,11 +106,11 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
     if (filtroAreas.includes(id)) {
       const resto = filtroAreas.filter((x) => x !== id);
       setFiltroAreas(resto);
-      if (sel.fila.area === id && resto.length > 0) setSel({ ...sel, fila: { area: resto[resto.length - 1], tipo: "area" } });
+      if (selFila?.area === id) setSelFila(resto.length > 0 ? { area: resto[resto.length - 1], tipo: "area" } : null);
     } else {
       setFiltroAreas([...filtroAreas, id]);
       setAbiertas((o) => ({ ...o, [id]: true }));
-      setSel({ ...sel, fila: { area: id, tipo: "area" } });
+      setSelFila({ area: id, tipo: "area" });
     }
   }
 
@@ -122,10 +119,10 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
     if (filtroNiveles.includes(nivel)) {
       const resto = filtroNiveles.filter((x) => x !== nivel);
       setFiltroNiveles(resto);
-      if (sel.nivel === nivel && resto.length > 0) setSel({ ...sel, nivel: resto[resto.length - 1] });
+      if (selNivel === nivel) setSelNivel(resto.length > 0 ? resto[resto.length - 1] : null);
     } else {
       setFiltroNiveles([...filtroNiveles, nivel]);
-      setSel({ ...sel, nivel });
+      setSelNivel(nivel);
     }
   }
 
@@ -136,23 +133,41 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
   const areasConPracticas = areas.filter((a) => cruces.some((c) => c.area === a.id) || sueltas.some((p) => p.area === a.id));
   const areasVisibles = filtroAreas.length > 0 ? areas.filter((a) => filtroAreas.includes(a.id)) : areas;
 
-  const f = sel.fila;
-  let lista = cruces.filter((c) => c.nivel === sel.nivel && cruceEnFila(c, f));
-  const listaSueltas = sueltas.filter((p) => p.nivel === sel.nivel && practicaEnFila(p, f));
+  let lista = selFila && selNivel ? cruces.filter((c) => c.nivel === selNivel && cruceEnFila(c, selFila)) : [];
+  const listaSueltas = selFila && selNivel ? sueltas.filter((p) => p.nivel === selNivel && practicaEnFila(p, selFila)) : [];
   const n = lista.reduce((x, c) => x + c.n, 0);
-  const areaSel = areaPorId.get(f.area)!;
-  const panel = {
-    eyebrow: `Nivel ${sel.nivel} · ${NIVELES[sel.nivel - 1]}`,
-    titulo: f.tipo === "sub" ? areaSel.subs.find((s) => s.id === f.sub)!.nombre : f.tipo === "sinSub" ? `${areaSel.nombre}: sin subárea` : areaSel.nombre,
-    sub:
-      [
-        (lista.length > 0 || listaSueltas.length === 0) &&
-          `${lista.length} ${plural(lista.length, "técnica", "técnicas")} con ${n} ${plural(n, "práctica", "prácticas")}`,
-        listaSueltas.length > 0 && `${listaSueltas.length} ${plural(listaSueltas.length, "práctica más", "prácticas más")} sin técnica del catálogo`,
-      ]
-        .filter(Boolean)
-        .join(", y ") + ".",
-  };
+  const areaSel = selFila ? areaPorId.get(selFila.area)! : null;
+  const tituloFila =
+    selFila && areaSel
+      ? selFila.tipo === "sub"
+        ? areaSel.subs.find((s) => s.id === selFila.sub)!.nombre
+        : selFila.tipo === "sinSub"
+          ? `${areaSel.nombre}: sin subárea`
+          : areaSel.nombre
+      : null;
+  const panel =
+    tituloFila && selNivel
+      ? {
+          eyebrow: `Nivel ${selNivel} · ${NIVELES[selNivel - 1]}`,
+          titulo: tituloFila,
+          sub:
+            [
+              (lista.length > 0 || listaSueltas.length === 0) &&
+                `${lista.length} ${plural(lista.length, "técnica", "técnicas")} con ${n} ${plural(n, "práctica", "prácticas")}`,
+              listaSueltas.length > 0 && `${listaSueltas.length} ${plural(listaSueltas.length, "práctica más", "prácticas más")} sin técnica del catálogo`,
+            ]
+              .filter(Boolean)
+              .join(", y ") + ".",
+        }
+      : tituloFila
+        ? { eyebrow: "Falta el nivel", titulo: tituloFila, sub: "Ahora elige un nivel en «¿Qué quieres que logren tus estudiantes?» para ver sus guías y prácticas." }
+        : selNivel
+          ? { eyebrow: `Nivel ${selNivel} · ${NIVELES[selNivel - 1]}`, titulo: "Falta el área", sub: "Ahora elige un área en «¿Qué área enseñas?» para ver sus guías y prácticas." }
+          : {
+              eyebrow: "Cómo empezar",
+              titulo: "Elige qué quieres ver",
+              sub: "Elige un área y un nivel en los filtros de arriba, o haz clic en cualquier casillero de color de la tabla. Aquí verás sus guías y prácticas.",
+            };
   lista = [...lista].sort((x, y) => y.n - x.n);
 
   return (
@@ -164,7 +179,11 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
             <span className={styles.filtroNota}>Puedes elegir más de una</span>
           </span>
           <div role="group" aria-labelledby="filtro-area" className={styles.chips}>
-            <button type="button" className={styles.chip} aria-pressed={filtroAreas.length === 0} onClick={() => setFiltroAreas([])}>
+            <button type="button" className={styles.chip} aria-pressed={filtroAreas.length === 0} onClick={() => {
+              // Igual que desmarcar la última área: el panel vuelve a pedir un área.
+              if (filtroAreas.length > 0) setSelFila(null);
+              setFiltroAreas([]);
+            }}>
               Todas
             </button>
             {areasConPracticas.map((a) => (
@@ -181,7 +200,10 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
             <span className={styles.filtroNota}>Puedes elegir más de uno</span>
           </span>
           <div role="group" aria-labelledby="filtro-nivel" className={styles.chips}>
-            <button type="button" className={styles.chip} aria-pressed={filtroNiveles.length === 0} onClick={() => setFiltroNiveles([])}>
+            <button type="button" className={styles.chip} aria-pressed={filtroNiveles.length === 0} onClick={() => {
+              if (filtroNiveles.length > 0) setSelNivel(null);
+              setFiltroNiveles([]);
+            }}>
               Todos los niveles
             </button>
             {NIVELES_NUM.map((nv) => (
@@ -199,6 +221,8 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
             onClick={() => {
               setFiltroAreas([]);
               setFiltroNiveles([]);
+              setSelFila(null);
+              setSelNivel(null);
             }}
           >
             Quitar filtros
@@ -334,7 +358,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
             <h3 className={styles.panelTitulo}>{panel.titulo}</h3>
             <p className={styles.panelSub}>{panel.sub}</p>
           </div>
-          {(lista.length > 0 || listaSueltas.length === 0) && (
+          {selFila && selNivel && (lista.length > 0 || listaSueltas.length === 0) && (
             <ul className={styles.items}>
               {lista.map((c) => {
                 const href = rutaFicha(c);
