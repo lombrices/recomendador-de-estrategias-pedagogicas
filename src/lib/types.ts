@@ -97,3 +97,20 @@ export interface FichaRef {
   area: string;
   subarea: string;
 }
+
+/**
+ * Práctica que cuenta en la matriz pero no forma parte de una ficha, porque
+ * no tiene técnica del catálogo o subárea. Se ubica por área y nivel.
+ */
+export interface PracticaSinFicha extends Practica {
+  id: string;
+  area: string;
+  /** null si no tiene subárea. */
+  subarea: string | null;
+  /** Técnica, si la tiene (entonces el nivel es el de la técnica). */
+  tecnica: string | null;
+  nivel: Nivel;
+  /** Por qué no tiene técnica o subárea, de calidad.sin_clasificar ("sin-equivalente", "no-determinable"). */
+  motivoTecnica: string | null;
+  motivoSubarea: string | null;
+}

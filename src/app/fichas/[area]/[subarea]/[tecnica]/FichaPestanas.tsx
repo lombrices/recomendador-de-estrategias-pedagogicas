@@ -3,10 +3,11 @@
 import { useState, type ReactNode } from "react";
 
 import { PuntoCompletitud } from "@/components/BarraCompletitud";
+import { ComoLeerPractica, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge, RoleIcon } from "@/components/RoleIcon";
-import { COMPLETITUD, COMPLETITUD_ORDEN, LETRAS_RACI, ROL_ORDEN, ROLES } from "@/lib/catalogo";
+import { COMPLETITUD, COMPLETITUD_ORDEN, ROL_ORDEN, ROLES, rolesDePractica as rolesDe } from "@/lib/catalogo";
 import type { PracticaFicha } from "@/lib/data";
-import type { Completitud, LetraRaci, RolIA } from "@/lib/types";
+import type { Completitud, RolIA } from "@/lib/types";
 
 import styles from "./ficha.module.css";
 
@@ -18,25 +19,6 @@ interface Resumen {
   comp: string;
   subDesc: string;
   subCod: string;
-}
-
-function rolesDe(p: PracticaFicha): RolIA[] {
-  const roles: RolIA[] = [];
-  for (const paso of p.pasos) {
-    for (const x of paso.ia) {
-      if (!roles.includes(x.rol)) roles.push(x.rol);
-    }
-  }
-  return roles;
-}
-
-function Letra({ letra }: { letra: LetraRaci | "" }) {
-  if (!letra) return <span className={styles.sinLetra}>—</span>;
-  return (
-    <span className={styles.letra} data-letra={letra}>
-      {letra}
-    </span>
-  );
 }
 
 export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas: PracticaFicha[]; resumen: Resumen; panelTecnica: ReactNode }) {
@@ -180,36 +162,12 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
               <span className={styles.gris}>
                 {visibles.length} de {practicas.length} prácticas
               </span>
-              <details className={styles.comoLeer}>
-                <summary>Cómo leer una práctica</summary>
-                <div className={styles.comoLeerCaja}>
-                  <div className={styles.comoLeerQuien}>
-                    <p className={styles.negrita}>Quién hace qué</p>
-                    <div className={styles.raci}>
-                      {LETRAS_RACI.map((l) => [
-                        <span key={l.letra} className={styles.letra} data-letra={l.letra}>
-                          {l.letra}
-                        </span>,
-                        <span key={`${l.letra}-d`}>{l.desc}</span>,
-                      ])}
-                    </div>
-                  </div>
-                  <div className={styles.comoLeerComp}>
-                    <p className={styles.negrita}>Completitud</p>
-                    {COMPLETITUD_ORDEN.map((k) => (
-                      <p key={k} className={styles.texto}>
-                        <PuntoCompletitud color={COMPLETITUD[k].dot} /> {COMPLETITUD[k].nombre}: {COMPLETITUD[k].desc}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </details>
+              <ComoLeerPractica />
             </div>
 
             <div className={styles.listaPracticas}>
               {visibles.map((p) => {
                 const abierta = !!abiertas[p.n];
-                const c = COMPLETITUD[p.comp];
                 const panelId = `practica-${p.n}`;
                 return (
                   <div key={p.id} className={styles.practica} data-abierta={abierta}>
@@ -230,9 +188,8 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
                         </span>
                         {p.contra && <span className={styles.evitar}>Uso a evitar</span>}
                       </span>
-                      <span className={styles.compPill} style={{ background: c.bg, color: c.fg }}>
-                        <PuntoCompletitud color={c.dot} tam={7} />
-                        {c.nombre}
+                      <span className={styles.compCelda}>
+                        <PillCompletitud comp={p.comp} />
                       </span>
                       <span aria-hidden="true" className={styles.chev}>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -243,68 +200,7 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
 
                     {abierta && (
                       <div id={panelId} className={styles.practicaPanel}>
-                        <p className={styles.practicaDesc}>{p.desc}</p>
-                        {p.advertencias.length > 0 && (
-                          <p className={styles.atencion}>
-                            <strong>Atención:</strong> {p.advertencias.join(" ")}
-                          </p>
-                        )}
-                        <div className={styles.tablaScroll}>
-                          <table className={styles.tabla}>
-                            <caption>Quién hace qué en cada paso</caption>
-                            <thead>
-                              <tr>
-                                <th scope="col">Paso</th>
-                                <th scope="col" className={styles.colLetra}>
-                                  Estudiante
-                                </th>
-                                <th scope="col" className={styles.colLetra}>
-                                  Docente
-                                </th>
-                                <th scope="col" className={styles.colIA}>
-                                  IA
-                                </th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {p.pasos.map((s, i) => (
-                                <tr key={i}>
-                                  <td>
-                                    <span className={styles.pasoNum}>{i + 1}.</span>
-                                    {s.accion}
-                                    {s.herramienta && <span className={styles.herramienta}>Herramienta: {s.herramienta}</span>}
-                                  </td>
-                                  <td className={styles.colLetra}>
-                                    <Letra letra={s.estudiante} />
-                                  </td>
-                                  <td className={styles.colLetra}>
-                                    <Letra letra={s.docente} />
-                                  </td>
-                                  <td className={styles.colIA}>
-                                    {s.ia.length === 0 ? (
-                                      <span className={styles.sinLetra}>—</span>
-                                    ) : (
-                                      <div className={styles.iaLista}>
-                                        {s.ia.map((x) => (
-                                          <span key={`${x.letra}-${x.rol}`} className={styles.iaItem}>
-                                            <Letra letra={x.letra} />
-                                            <span className={styles.iaRol} style={{ color: ROLES[x.rol].fg }}>
-                                              <RoleIcon rol={x.rol} size={15} decorativo />
-                                              {ROLES[x.rol].nombre}
-                                            </span>
-                                          </span>
-                                        ))}
-                                      </div>
-                                    )}
-                                  </td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                        <p className={styles.fuente}>
-                          Fuente: {p.ref} · Resultados: {p.hallazgos.length ? p.hallazgos.join(", ").toLowerCase() : "no reportados"}
-                        </p>
+                        <PracticaContenido p={p} />
                       </div>
                     )}
                   </div>

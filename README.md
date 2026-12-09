@@ -32,6 +32,7 @@ npm run build      # build de producción; prerenderiza todas las páginas
 | `/tecnicas`, `/tecnicas/[id]` | Las 100 técnicas didácticas, filtrables por nivel |
 | `/areas`, `/areas/[id]` | Las 15 áreas de SWEBOK y sus temas |
 | `/fichas/[area]/[subarea]/[tecnica]` | Ficha de una técnica aplicada a un tema: resumen, la técnica y las prácticas paso a paso |
+| `/practicas/[id]` | Práctica que no forma parte de una ficha (sin técnica del catálogo o sin subárea) |
 
 Todas las rutas se generan estáticamente con `generateStaticParams`.
 
@@ -40,7 +41,7 @@ Todas las rutas se generan estáticamente con `generateStaticParams`.
 `src/data` contiene los **archivos originales del proyecto, sin modificar**, tal como se exportan de la
 planilla de la tesis. Para actualizar los datos, basta con reemplazarlos:
 
-- `practicas.json`: catálogo de prácticas (541), con origen, clasificación, RACI, evidencia y calidad
+- `practicas.json`: catálogo de prácticas (541, versión 1.2), con origen, clasificación, RACI, evidencia y calidad
 - `fichas/*.json`: una ficha por cruce técnica × subárea (140), con sus prácticas en orden
 - `tecnicas.json`: las 100 técnicas didácticas de la UnADM
 - `swebok.json`: áreas, subáreas y temas de SWEBOK v4
@@ -50,9 +51,18 @@ planilla de la tesis. Para actualizar los datos, basta con reemplazarlos:
 la herramienta y deriva todo lo demás: conteos del mapa, fichas por tema y por técnica, totales. Los
 componentes de cliente reciben solo lo que muestran.
 
-La herramienta muestra las prácticas que pertenecen a una ficha (379); las demás no tienen técnica o
-subárea asignada. Las pruebas (`npm test`) verifican que fichas y prácticas se apunten entre sí, que
-todo tipo de hallazgo tenga etiqueta y que los roles y niveles coincidan con los archivos.
+La herramienta muestra solo las prácticas que cuentan en la matriz (`calidad.cuenta_en_matriz`); las
+excluidas (60) no aparecen en ninguna parte. De las que cuentan:
+
+- **Prácticas de fichas (379):** tienen técnica y subárea, y se muestran en su ficha.
+- **Prácticas sin ficha (94):** no tienen técnica del catálogo o subárea (`calidad.sin_clasificar`). Se
+  ubican por área y por nivel (`nivel_asignado`, o el de la técnica si la tienen): en el mapa (con un
+  interruptor y una fila "Sin subárea" en cada área), en la página del área y en `/practicas/[id]`.
+  Se muestran cuando ya tienen nombre, descripción y pasos; las que aún no los tienen quedan fuera.
+
+Las pruebas (`npm test`) verifican esas cifras, que fichas y prácticas se apunten entre sí, que todo
+tipo de hallazgo y motivo de `sin_clasificar` tenga texto y que los roles y niveles coincidan con los
+archivos. La planilla Excel de origen no está en el repositorio: el sitio solo lee los JSON.
 
 Las subáreas se identifican por **área + subárea**, porque SWEBOK repite identificadores entre áreas
 (por ejemplo, `practical-considerations` existe en Construcción y en Economía).
@@ -62,7 +72,7 @@ Las subáreas se identifican por **área + subárea**, porque SWEBOK repite iden
 ```
 src/
   app/            rutas (cada una con su .module.css)
-  components/     piezas compartidas: encabezado, ícono de rol, barra de completitud, pasos
+  components/     piezas compartidas: encabezado, ícono de rol, barra de completitud, pasos, práctica con RACI
   data/           archivos originales en JSON
   lib/
     catalogo.ts   niveles, roles de la IA, completitud, rutas (usable en cliente)

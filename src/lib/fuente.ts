@@ -108,13 +108,21 @@ export interface PracticaFuente {
   subarea: string | null;
   /** Id de la ficha a la que pertenece, o null si no tiene técnica y subárea. */
   ficha: string | null;
+  /** Nivel (1 a 6) de las prácticas sin técnica; null si tiene técnica, porque el nivel es el de la técnica. */
+  nivel_asignado: Nivel | null;
   nombre: string | null;
   descripcion: string | null;
   raci: PasoFuente[];
   advertencias: string[];
   contraejemplo: boolean;
   evidencia: { tipo_hallazgo: string[] };
-  calidad: { nivel_descripcion: Completitud };
+  calidad: {
+    nivel_descripcion: Completitud;
+    /** false: la práctica quedó excluida de la matriz y no se muestra. */
+    cuenta_en_matriz: boolean;
+    /** Por qué no tiene técnica o subárea ("sin-equivalente", "no-determinable"); null si no aplica. */
+    sin_clasificar: { tecnica: string | null; subarea: string | null } | null;
+  };
 }
 
 /* ---------- roles-ia.json ---------- */

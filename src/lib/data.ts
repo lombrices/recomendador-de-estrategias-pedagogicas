@@ -9,12 +9,16 @@ import {
   type PracticaFuente,
   type TecnicaFuente,
 } from "./fuente";
-import type { Area, ConteoCompletitud, Ficha, FichaRef, Nivel, Practica, Subarea, Tecnica } from "./types";
+import type { Area, Completitud, ConteoCompletitud, Ficha, FichaRef, Nivel, Practica, PracticaSinFicha, Subarea, Tecnica } from "./types";
 
 /*
  * Capa de datos. Los archivos originales de src/data (leídos en fuente.ts)
  * son la única fuente; aquí se convierten a lo que muestra la herramienta y
  * se deriva todo lo demás (conteos del mapa, fichas por tema o por técnica).
+ *
+ * Se muestran las prácticas que cuentan en la matriz (calidad.cuenta_en_matriz):
+ * las de las fichas y, aparte, las que no tienen técnica del catálogo o
+ * subárea, si ya tienen nombre, descripción y pasos.
  *
  * Las subáreas se identifican por área + subárea: SWEBOK repite algunos
  * identificadores entre áreas (p. ej. "practical-considerations" está en
@@ -69,7 +73,7 @@ function aTecnica(t: TecnicaFuente): Tecnica {
 }
 
 function aPractica(p: PracticaFuente): Practica {
-  if (!p.nombre || !p.descripcion) throw new Error(`La práctica ${p.id} está en una ficha pero no tiene nombre o descripción`);
+  if (!p.nombre || !p.descripcion) throw new Error(`La práctica ${p.id} se muestra pero no tiene nombre o descripción`);
   return {
     nombre: p.nombre,
     desc: p.descripcion,
@@ -106,6 +110,13 @@ const AREAS: Area[] = SWEBOK.areas.map((a) => ({
 
 const TECNICAS: Tecnica[] = TECNICAS_FUENTE.map(aTecnica);
 
+/** Las prácticas excluidas de la matriz no se muestran en ninguna parte. */
+const EN_MATRIZ = PRACTICAS_FUENTE.filter((p) => p.calidad.cuenta_en_matriz);
+const EXCLUIDAS = new Set(PRACTICAS_FUENTE.filter((p) => !p.calidad.cuenta_en_matriz).map((p) => p.id));
+
+/** Prácticas de las fichas. */
+const PRACTICAS: Record<string, Practica> = Object.fromEntries(EN_MATRIZ.filter((p) => p.ficha).map((p) => [p.id, aPractica(p)]));
+
 const FICHAS: Ficha[] = FICHAS_FUENTE.map((f) => ({
   tecnica: f.tecnica,
   area: f.area,
@@ -113,16 +124,13 @@ const FICHAS: Ficha[] = FICHAS_FUENTE.map((f) => ({
   apr: sinNivel(f.aprendizaje),
   uti: f.utilidad,
   comp: f.competencias,
-  practicas: f.practicas,
-}));
-
-/** Solo las prácticas que forman parte de una ficha; las demás no tienen técnica o subárea. */
-const PRACTICAS: Record<string, Practica> = Object.fromEntries(
-  PRACTICAS_FUENTE.filter((p) => p.ficha).map((p) => [p.id, aPractica(p)]),
-);
+  // Una práctica que se excluya de la matriz sale también de su ficha.
+  practicas: f.practicas.filter((id) => !EXCLUIDAS.has(id)),
+})).filter((f) => f.practicas.length > 0);
 
 const AREA_POR_ID = new Map(AREAS.map((a) => [a.id, a]));
 const TECNICA_POR_ID = new Map(TECNICAS.map((t) => [t.id, t]));
+
 
 function claveSub(area: string, subarea: string): string {
   return `${area}/${subarea}`;
@@ -142,6 +150,32 @@ function claveFicha(f: FichaRef): string {
 }
 
 const FICHA_POR_CLAVE = new Map(FICHAS.map((f) => [claveFicha(f), f]));
+
+/** Se muestra una práctica sin ficha cuando ya tiene nombre, descripción y pasos; las demás están pendientes. */
+function estaCompleta(p: PracticaFuente): boolean {
+  return !!p.nombre && !!p.descripcion && p.raci.length > 0;
+}
+
+function aPracticaSinFicha(p: PracticaFuente): PracticaSinFicha {
+  if (!p.area || !AREA_POR_ID.has(p.area)) throw new Error(`La práctica ${p.id} no tiene un área válida`);
+  if (p.subarea) subarea(p.area, p.subarea); // falla si la subárea no es de esa área
+  const nivel = p.tecnica ? TECNICA_POR_ID.get(p.tecnica)?.nv : p.nivel_asignado;
+  if (!nivel) throw new Error(`La práctica ${p.id} no tiene nivel (ni técnica ni nivel_asignado)`);
+  return {
+    ...aPractica(p),
+    id: p.id,
+    area: p.area,
+    subarea: p.subarea,
+    tecnica: p.tecnica,
+    nivel,
+    motivoTecnica: p.calidad.sin_clasificar?.tecnica ?? null,
+    motivoSubarea: p.calidad.sin_clasificar?.subarea ?? null,
+  };
+}
+
+/** Prácticas que cuentan en la matriz pero no tienen técnica del catálogo o subárea, en el orden del catálogo. */
+const SIN_FICHA: PracticaSinFicha[] = EN_MATRIZ.filter((p) => !p.ficha && estaCompleta(p)).map(aPracticaSinFicha);
+const SIN_FICHA_POR_ID = new Map(SIN_FICHA.map((p) => [p.id, p]));
 
 function practicasDe(f: Ficha): Practica[] {
   return f.practicas.map((id) => {
@@ -184,7 +218,8 @@ function porRelevancia(a: Ficha, b: Ficha): number {
 
 export function getTotales() {
   return {
-    practicas: Object.keys(PRACTICAS).length,
+    practicas: Object.keys(PRACTICAS).length + SIN_FICHA.length,
+    practicasSinFicha: SIN_FICHA.length,
     fichas: FICHAS.length,
     tecnicas: TECNICAS.length,
     tecnicasConFichas: new Set(FICHAS.map((f) => f.tecnica)).size,
@@ -210,7 +245,25 @@ export interface AreaMapa {
   subs: { id: string; cod: string; nombre: string }[];
 }
 
-export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[] } {
+/** Lo que el mapa necesita de una práctica sin ficha. */
+export interface PracticaMapa {
+  id: string;
+  nombre: string;
+  area: string;
+  areaNombre: string;
+  subarea: string | null;
+  subNombre: string | null;
+  tecnicaNombre: string | null;
+  nivel: Nivel;
+  comp: Completitud;
+  sinTecnica: boolean;
+}
+
+function nombreSub(area: string, sub: string | null): string | null {
+  return sub ? subarea(area, sub).nombre : null;
+}
+
+export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: PracticaMapa[] } {
   return {
     areas: AREAS.map((a) => ({
       id: a.id,
@@ -232,6 +285,18 @@ export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[] } {
         comp: conteoCompletitud(practicasDe(f)),
       };
     }),
+    sinFicha: SIN_FICHA.map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      area: p.area,
+      areaNombre: AREA_POR_ID.get(p.area)!.nombre,
+      subarea: p.subarea,
+      subNombre: nombreSub(p.area, p.subarea),
+      tecnicaNombre: p.tecnica ? tecnica(p.tecnica).nombre : null,
+      nivel: p.nivel,
+      comp: p.comp,
+      sinTecnica: p.motivoTecnica !== null,
+    })),
   };
 }
 
@@ -298,7 +363,8 @@ export function getAreasLista(): AreaLista[] {
     id: a.id,
     cap: a.cap,
     nombre: a.nombre,
-    nPracticas: FICHAS.filter((f) => f.area === a.id).reduce((x, f) => x + f.practicas.length, 0),
+    nPracticas:
+      FICHAS.filter((f) => f.area === a.id).reduce((x, f) => x + f.practicas.length, 0) + SIN_FICHA.filter((p) => p.area === a.id).length,
   }));
 }
 
@@ -306,15 +372,42 @@ export function getAreaIds(): string[] {
   return AREAS.map((a) => a.id);
 }
 
+/** Práctica sin ficha tal como se lista en un área o en el mapa. */
+export interface PracticaSinFichaItem {
+  id: string;
+  nombre: string;
+  nivel: Nivel;
+  comp: Completitud;
+  sinTecnica: boolean;
+  tecnicaNombre: string | null;
+}
+
 export interface SubareaDetalle extends Subarea {
   nPracticas: number;
   fichas: (FichaRef & { tecnicaNombre: string; n: number })[];
+  sinFicha: PracticaSinFichaItem[];
 }
 
 export interface AreaDetalle extends Omit<Area, "subs"> {
   subs: SubareaDetalle[];
+  /** Prácticas del área que no tienen subárea. */
+  sinSubarea: PracticaSinFichaItem[];
   nFichas: number;
   nPracticas: number;
+}
+
+/** Por nivel y luego en el orden del catálogo. */
+function itemsSinFicha(filtro: (p: PracticaSinFicha) => boolean): PracticaSinFichaItem[] {
+  return SIN_FICHA.filter(filtro)
+    .sort((a, b) => a.nivel - b.nivel)
+    .map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      nivel: p.nivel,
+      comp: p.comp,
+      sinTecnica: p.motivoTecnica !== null,
+      tecnicaNombre: p.tecnica ? tecnica(p.tecnica).nombre : null,
+    }));
 }
 
 export function getAreaDetalle(id: string): AreaDetalle | null {
@@ -328,13 +421,16 @@ export function getAreaDetalle(id: string): AreaDetalle | null {
       tecnicaNombre: tecnica(f.tecnica).nombre,
       n: f.practicas.length,
     }));
-    return { ...s, fichas, nPracticas: fichas.reduce((x, f) => x + f.n, 0) };
+    const sinFicha = itemsSinFicha((p) => p.area === a.id && p.subarea === s.id);
+    return { ...s, fichas, sinFicha, nPracticas: fichas.reduce((x, f) => x + f.n, 0) + sinFicha.length };
   });
+  const sinSubarea = itemsSinFicha((p) => p.area === a.id && p.subarea === null);
   return {
     ...a,
     subs,
+    sinSubarea,
     nFichas: subs.reduce((x, s) => x + s.fichas.length, 0),
-    nPracticas: subs.reduce((x, s) => x + s.nPracticas, 0),
+    nPracticas: subs.reduce((x, s) => x + s.nPracticas, 0) + sinSubarea.length,
   };
 }
 
@@ -370,5 +466,29 @@ export function getFichaDetalle(ref: FichaRef): FichaDetalle | null {
     tecnica: tecnica(f.tecnica),
     practicas,
     nFuentes: new Set(practicas.map((p) => p.ref)).size,
+  };
+}
+
+/* ---------- Prácticas sin ficha ---------- */
+
+export function getPracticaSinFichaIds(): string[] {
+  return SIN_FICHA.map((p) => p.id);
+}
+
+export interface PracticaSinFichaDetalle {
+  practica: PracticaSinFicha;
+  area: { id: string; nombre: string };
+  subarea: Subarea | null;
+  tecnica: Tecnica | null;
+}
+
+export function getPracticaSinFicha(id: string): PracticaSinFichaDetalle | null {
+  const p = SIN_FICHA_POR_ID.get(id);
+  if (!p) return null;
+  return {
+    practica: p,
+    area: { id: p.area, nombre: AREA_POR_ID.get(p.area)!.nombre },
+    subarea: p.subarea ? subarea(p.area, p.subarea) : null,
+    tecnica: p.tecnica ? tecnica(p.tecnica) : null,
   };
 }

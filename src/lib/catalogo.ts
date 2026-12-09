@@ -1,4 +1,4 @@
-import type { Completitud, FichaRef, LetraRaci, Nivel, RolIA } from "./types";
+import type { Completitud, FichaRef, LetraRaci, Nivel, Practica, RolIA } from "./types";
 
 export const NIVELES = ["Recordar", "Explicar", "Aplicar", "Analizar", "Sintetizar", "Construir"] as const;
 
@@ -45,12 +45,33 @@ export const LETRAS_RACI: readonly { letra: Exclude<LetraRaci, "A/R">; desc: str
   { letra: "I", desc: "Se le informa" },
 ];
 
+/** Por qué una práctica no tiene técnica o subárea (valores de calidad.sin_clasificar). */
+export const MOTIVOS_SIN_CLASIFICAR: Record<string, string> = {
+  "sin-equivalente": "ninguna técnica del catálogo corresponde a lo que describe la fuente",
+  "no-determinable": "la fuente no da información suficiente para determinarla",
+};
+
+/** Roles de la IA en una práctica, sin repetir y en el orden en que aparecen. */
+export function rolesDePractica(p: Pick<Practica, "pasos">): RolIA[] {
+  const roles: RolIA[] = [];
+  for (const paso of p.pasos) {
+    for (const x of paso.ia) {
+      if (!roles.includes(x.rol)) roles.push(x.rol);
+    }
+  }
+  return roles;
+}
+
 export function rutaFicha(f: FichaRef): string {
   return `/fichas/${f.area}/${f.subarea}/${f.tecnica}`;
 }
 
 export function rutaTecnica(id: string): string {
   return `/tecnicas/${id}`;
+}
+
+export function rutaPractica(id: string): string {
+  return `/practicas/${id}`;
 }
 
 export function rutaArea(id: string): string {

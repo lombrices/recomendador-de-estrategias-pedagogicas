@@ -9,7 +9,7 @@ export function AreaArticulo({ id }: { id: string }) {
   const a = getAreaDetalle(id);
   if (!a) notFound();
 
-  const inicial = (a.subs.find((s) => s.fichas.length > 0) ?? a.subs[0])?.id ?? null;
+  const inicial = (a.subs.find((s) => s.nPracticas > 0) ?? a.subs[0])?.id ?? null;
 
   return (
     <article className={`${styles.tarjeta} ${styles.articulo}`}>
@@ -38,7 +38,7 @@ export function AreaArticulo({ id }: { id: string }) {
       <section className={styles.temas}>
         <h3 className={styles.h3}>Temas del área</h3>
         {/* key: al cambiar de área se reinicia el tema abierto */}
-        <TemasArea key={a.id} subs={a.subs} inicial={inicial} />
+        <TemasArea key={a.id} subs={a.subs} sinSubarea={a.sinSubarea} inicial={inicial} />
       </section>
 
       <p className={styles.fuente}>

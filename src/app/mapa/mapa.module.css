@@ -61,6 +61,24 @@
   color: var(--muted);
 }
 
+.interruptor {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.interruptor input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+}
+
 .escala {
   display: flex;
   align-items: center;
@@ -195,6 +213,11 @@
   margin-right: 8px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
+}
+
+.sinSub {
+  font-style: italic;
+  color: var(--muted);
 }
 
 .resto {
@@ -361,6 +384,38 @@
   flex: none;
   font-size: 14px;
   font-weight: 700;
+}
+
+.sueltas {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 16px;
+}
+
+.sueltasTitulo {
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.sueltasNota {
+  padding: 2px 24px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.etiquetas {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.etiqueta {
+  padding: 1px 8px;
+  border: 1px solid var(--line-control);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
 }
 
 .vacio {

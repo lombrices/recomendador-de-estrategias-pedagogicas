@@ -9,7 +9,7 @@ import styles from "./mapa.module.css";
 export const metadata: Metadata = { title: "Mapa de prácticas" };
 
 export default function MapaPage() {
-  const { areas, cruces } = getMapa();
+  const { areas, cruces, sinFicha } = getMapa();
   const totales = getTotales();
   const cifras = [
     { label: "Fichas", valor: totales.fichas },
@@ -33,7 +33,7 @@ export default function MapaPage() {
           </dl>
         }
       />
-      <MapaPracticas areas={areas} cruces={cruces} />
+      <MapaPracticas areas={areas} cruces={cruces} sinFicha={sinFicha} />
     </main>
   );
 }
