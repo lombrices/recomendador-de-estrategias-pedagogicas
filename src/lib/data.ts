@@ -1,6 +1,6 @@
 import "server-only";
 
-import { COMPLETITUD_ORDEN } from "./catalogo";
+import { COMPLETITUD_ORDEN, ORIGEN_ORDEN } from "./catalogo";
 import {
   FICHAS_FUENTE,
   PRACTICAS_FUENTE,
@@ -9,7 +9,7 @@ import {
   type PracticaFuente,
   type TecnicaFuente,
 } from "./fuente";
-import type { Area, Completitud, ConteoCompletitud, Ficha, FichaRef, Nivel, Practica, PracticaSinFicha, Subarea, Tecnica } from "./types";
+import type { Area, Completitud, ConteoCompletitud, Ficha, FichaRef, Nivel, Origen, Practica, PracticaSinFicha, Subarea, Tecnica } from "./types";
 
 /*
  * Capa de datos. Los archivos originales de src/data (leídos en fuente.ts)
@@ -20,7 +20,7 @@ import type { Area, Completitud, ConteoCompletitud, Ficha, FichaRef, Nivel, Prac
  * las de las fichas y, aparte, las que no tienen ficha (sin técnica del
  * catálogo, sin subárea o con un cruce que aún no tiene ficha), si ya tienen
  * nombre, descripción y pasos. Las prácticas de la literatura y las de las
- * entrevistas se tratan igual; Practica.entrevista las distingue.
+ * entrevistas se tratan igual; Practica.origen las distingue.
  *
  * Las subáreas se identifican por área + subárea: SWEBOK repite algunos
  * identificadores entre áreas (p. ej. "practical-considerations" está en
@@ -86,7 +86,7 @@ function aPractica(p: PracticaFuente): Practica {
     advertencias: p.advertencias,
     ref: referenciaCorta(p.origen),
     comp: p.calidad.nivel_descripcion,
-    entrevista: p.origen.tipo_fuente === "entrevista",
+    origen: p.origen.tipo_fuente,
     pasos: p.raci.map((s) => ({
       accion: s.actividad,
       estudiante: s.estudiante ?? "",
@@ -253,9 +253,8 @@ export interface CruceMapa extends FichaRef {
   nivel: Nivel;
   n: number;
   comp: ConteoCompletitud;
-  /** Cuántas de sus prácticas vienen de entrevistas, y su completitud (para poder ocultarlas). */
-  nEntrevistas: number;
-  compEntrevistas: ConteoCompletitud;
+  /** Completitud de sus prácticas por origen, para filtrar por origen (la suma de cada conteo es el número de prácticas). */
+  porOrigen: Record<Origen, ConteoCompletitud>;
 }
 
 export interface AreaMapa {
@@ -277,7 +276,7 @@ export interface PracticaMapa {
   nivel: Nivel;
   comp: Completitud;
   sinTecnica: boolean;
-  entrevista: boolean;
+  origen: Origen;
 }
 
 function nombreSub(area: string, sub: string | null): string | null {
@@ -294,7 +293,7 @@ export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: P
     })),
     cruces: FICHAS.map((f) => {
       const t = tecnica(f.tecnica);
-      const entrevistas = practicasDe(f).filter((p) => p.entrevista);
+      const practicas = practicasDe(f);
       return {
         tecnica: f.tecnica,
         area: f.area,
@@ -304,9 +303,10 @@ export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: P
         areaNombre: AREA_POR_ID.get(f.area)!.nombre,
         nivel: t.nv,
         n: f.practicas.length,
-        comp: conteoCompletitud(practicasDe(f)),
-        nEntrevistas: entrevistas.length,
-        compEntrevistas: conteoCompletitud(entrevistas),
+        comp: conteoCompletitud(practicas),
+        porOrigen: Object.fromEntries(
+          ORIGEN_ORDEN.map((o) => [o, conteoCompletitud(practicas.filter((p) => p.origen === o))]),
+        ) as Record<Origen, ConteoCompletitud>,
       };
     }),
     sinFicha: SIN_FICHA.map((p) => ({
@@ -320,7 +320,7 @@ export function getMapa(): { areas: AreaMapa[]; cruces: CruceMapa[]; sinFicha: P
       nivel: p.nivel,
       comp: p.comp,
       sinTecnica: p.motivoTecnica !== null,
-      entrevista: p.entrevista,
+      origen: p.origen,
     })),
   };
 }
@@ -405,7 +405,7 @@ export interface PracticaSinFichaItem {
   comp: Completitud;
   sinTecnica: boolean;
   tecnicaNombre: string | null;
-  entrevista: boolean;
+  origen: Origen;
 }
 
 export interface SubareaDetalle extends Subarea {
@@ -433,7 +433,7 @@ function itemsSinFicha(filtro: (p: PracticaSinFicha) => boolean): PracticaSinFic
       comp: p.comp,
       sinTecnica: p.motivoTecnica !== null,
       tecnicaNombre: p.tecnica ? tecnica(p.tecnica).nombre : null,
-      entrevista: p.entrevista,
+      origen: p.origen,
     }));
 }
 

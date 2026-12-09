@@ -7,7 +7,7 @@ import { Ayuda } from "@/components/Ayuda";
 import { BarraCompletitud, PuntoCompletitud } from "@/components/BarraCompletitud";
 import { Cargando } from "@/components/Cargando";
 import { PasosTecnica } from "@/components/PasosTecnica";
-import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, NIVELES, nombreNivel, rutaTecnica } from "@/lib/catalogo";
+import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, NIVELES, nombreNivel, ORIGEN_ORDEN, ORIGENES, rutaTecnica } from "@/lib/catalogo";
 import { conteoCompletitud, getFichaDetalle, getFichaRefs } from "@/lib/data";
 
 import { FichaPestanas } from "./FichaPestanas";
@@ -36,7 +36,7 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
   if (!d) notFound();
   const { tecnica: t, subarea: sub, practicas } = d;
   const conteo = conteoCompletitud(practicas);
-  const nEntrevistas = practicas.filter((p) => p.entrevista).length;
+  const porOrigen = ORIGEN_ORDEN.map((o) => [o, practicas.filter((p) => p.origen === o).length] as const).filter(([, n]) => n > 0);
 
   const panelTecnica = (
     <div className={styles.columnas}>
@@ -142,12 +142,10 @@ async function Ficha({ params }: Pick<PageProps<"/fichas/[area]/[subarea]/[tecni
             <dt>Prácticas con IA</dt>
             <dd className={styles.cifra}>{practicas.length}</dd>
             <dd className={styles.gris}>de {d.nFuentes} fuentes</dd>
-            {nEntrevistas > 0 && (
-              <dd className={styles.gris}>
-                {nEntrevistas} {nEntrevistas === 1 ? "es de una entrevista a docente" : "son de entrevistas a docentes"}
-                <Ayuda texto={AYUDAS.entrevista} etiqueta="Entrevistas a docentes" />
-              </dd>
-            )}
+            <dd className={styles.gris}>
+              {porOrigen.map(([o, n]) => `${n} ${n === 1 ? ORIGENES[o].nombre.toLowerCase() : ORIGENES[o].plural.toLowerCase()}`).join(" · ")}
+              <Ayuda texto={AYUDAS.origen} etiqueta="De dónde viene la práctica" />
+            </dd>
           </div>
           <div className={styles.resumenComp}>
             <dt>

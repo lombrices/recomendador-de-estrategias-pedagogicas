@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { Ayuda } from "@/components/Ayuda";
 import { Cargando } from "@/components/Cargando";
-import { ComoLeerPractica, EtiquetaEntrevista, PillCompletitud, PracticaContenido } from "@/components/Practica";
+import { ComoLeerPractica, EtiquetaOrigen, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge } from "@/components/RoleIcon";
 import { AYUDAS, MOTIVOS_SIN_CLASIFICAR, NIVELES, nombreNivel, ROLES, rolesDePractica, rutaArea, rutaTecnica } from "@/lib/catalogo";
 import { getPracticaSinFicha, getPracticaSinFichaIds } from "@/lib/data";
@@ -62,12 +62,10 @@ async function Practica({ params }: Pick<PageProps<"/practicas/[id]">, "params">
           </p>
           <h1 className={styles.h1}>{p.nombre}</h1>
           <ul className={styles.etiquetas} aria-label="Clasificación">
-            {p.entrevista && (
-              <li className={styles.etiquetaEntrevista}>
-                <EtiquetaEntrevista grande />
-                <Ayuda texto={AYUDAS.entrevista} etiqueta="Entrevistas a docentes" />
-              </li>
-            )}
+            <li className={styles.etiquetaOrigen}>
+              <EtiquetaOrigen origen={p.origen} grande />
+              <Ayuda texto={AYUDAS.origen} etiqueta="De dónde viene la práctica" />
+            </li>
             {motivos.map((m) => (
               <li key={m.titulo} className={styles.etiqueta}>
                 {m.titulo}

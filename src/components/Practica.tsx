@@ -1,7 +1,7 @@
 import { PuntoCompletitud } from "@/components/BarraCompletitud";
 import { RoleIcon } from "@/components/RoleIcon";
-import { COMPLETITUD, COMPLETITUD_ORDEN, LETRAS_RACI, LETRAS_RACI_CORTO, ROLES } from "@/lib/catalogo";
-import type { Completitud, LetraRaci, Practica } from "@/lib/types";
+import { COMPLETITUD, COMPLETITUD_ORDEN, LETRAS_RACI, LETRAS_RACI_CORTO, ORIGENES, ROLES } from "@/lib/catalogo";
+import type { Completitud, LetraRaci, Origen, Practica } from "@/lib/types";
 
 import styles from "./Practica.module.css";
 
@@ -29,11 +29,11 @@ export function PillCompletitud({ comp }: { comp: Completitud }) {
   );
 }
 
-/** Distingue las prácticas de las entrevistas a académicos de las de la literatura. */
-export function EtiquetaEntrevista({ grande = false }: { grande?: boolean }) {
+/** De dónde viene la práctica: revisión sistemática, estudio primario o entrevista a docente. */
+export function EtiquetaOrigen({ origen, grande = false }: { origen: Origen; grande?: boolean }) {
   return (
-    <span className={styles.entrevista} data-grande={grande}>
-      Entrevista a docente
+    <span className={styles.origen} data-origen={origen} data-grande={grande}>
+      {ORIGENES[origen].nombre}
     </span>
   );
 }

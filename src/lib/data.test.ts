@@ -79,12 +79,14 @@ describe("mapa", () => {
     expect(cruces).toHaveLength(140);
     expect(areas).toHaveLength(15);
     expect(cruces.reduce((x, c) => x + c.n, 0)).toBe(386);
-    expect(cruces.reduce((x, c) => x + c.nEntrevistas, 0)).toBe(7);
+    const suma = (c: [number, number, number]) => c[0] + c[1] + c[2];
+    expect(cruces.reduce((x, c) => x + suma(c.porOrigen.entrevista), 0)).toBe(7);
     for (const c of cruces) {
-      expect(c.comp[0] + c.comp[1] + c.comp[2]).toBe(c.n);
-      expect(c.compEntrevistas[0] + c.compEntrevistas[1] + c.compEntrevistas[2]).toBe(c.nEntrevistas);
+      expect(suma(c.comp)).toBe(c.n);
+      // Los conteos por origen suman los de la guía, completitud por completitud.
+      for (const i of [0, 1, 2]) expect(c.porOrigen.revision[i] + c.porOrigen.primario[i] + c.porOrigen.entrevista[i]).toBe(c.comp[i]);
       // Sin las entrevistas, toda guía conserva prácticas de la literatura.
-      expect(c.n - c.nEntrevistas).toBeGreaterThan(0);
+      expect(c.n - suma(c.porOrigen.entrevista)).toBeGreaterThan(0);
     }
   });
 });
@@ -179,7 +181,7 @@ describe("prácticas sin ficha", () => {
 
 describe("conteoCompletitud", () => {
   it("cuenta completas, parciales y mínimas", () => {
-    const base = { nombre: "", desc: "", hallazgos: [], contra: false, advertencias: [], ref: "", pasos: [], entrevista: false };
+    const base = { nombre: "", desc: "", hallazgos: [], contra: false, advertencias: [], ref: "", pasos: [], origen: "revision" as const };
     expect(
       conteoCompletitud([
         { ...base, comp: "completa" },
@@ -263,8 +265,8 @@ describe("prácticas de entrevistas", () => {
     expect(ids).toHaveLength(14);
     const visibles = [...enFichas, ...sinFicha];
     for (const id of ids) expect(visibles.filter((p) => p.id === id), id).toHaveLength(1);
-    expect(visibles.filter((p) => p.entrevista).map((p) => p.id).sort()).toEqual([...ids].sort());
-    expect(enFichas.filter((p) => p.entrevista)).toHaveLength(7);
+    expect(visibles.filter((p) => p.origen === "entrevista").map((p) => p.id).sort()).toEqual([...ids].sort());
+    expect(enFichas.filter((p) => p.origen === "entrevista")).toHaveLength(7);
     // La práctica fusionada no aparece aparte.
     expect(visibles.some((p) => p.id === "EN-S11-P18-03")).toBe(false);
   });
@@ -280,7 +282,26 @@ describe("prácticas de entrevistas", () => {
       }
       const mostradas = d.practicas.map((p) => p.id);
       expect(mostradas.slice(0, literatura.length), f.id).toEqual(literatura);
-      for (const p of d.practicas.slice(literatura.length)) expect(p.entrevista, p.id).toBe(true);
+      for (const p of d.practicas.slice(literatura.length)) expect(p.origen, p.id).toBe("entrevista");
     }
+  });
+});
+
+describe("origen de las prácticas", () => {
+  const visibles = [
+    ...getFichaRefs().flatMap((ref) => getFichaDetalle(ref)!.practicas),
+    ...getPracticaSinFichaIds().map((id) => getPracticaSinFicha(id)!.practica),
+  ];
+  const porId = new Map(PRACTICAS_FUENTE.map((p) => [p.id, p]));
+
+  it("cada práctica visible tiene el origen de su archivo: 259 de revisiones, 214 de estudios primarios y 14 de entrevistas", () => {
+    for (const p of visibles) expect(p.origen, p.id).toBe(porId.get(p.id)!.origen.tipo_fuente);
+    const cuenta = (o: string) => visibles.filter((p) => p.origen === o).length;
+    expect([cuenta("revision"), cuenta("primario"), cuenta("entrevista")]).toEqual([259, 214, 14]);
+  });
+
+  it("la hoja de la planilla coincide con el tipo de fuente", () => {
+    const hoja = { revision: "Revisiones", primario: "Snowballing", entrevista: "Entrevistas" } as const;
+    for (const p of PRACTICAS_FUENTE) expect((p.origen as { hoja?: string }).hoja, p.id).toBe(hoja[p.origen.tipo_fuente]);
   });
 });

@@ -219,21 +219,27 @@
   font-weight: 600;
 }
 
-/* Etiqueta de las prácticas que vienen de entrevistas a académicos. */
-.entrevista {
+/* Etiqueta del origen de la práctica: gris para la literatura, lila para las entrevistas. */
+.origen {
   display: inline-block;
   padding: 1px 8px;
-  border: 1px solid #d9cfee;
+  border: 1px solid var(--line-control);
   border-radius: 999px;
-  background: #f3effa;
+  background: var(--surface);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
-  color: #4b3a78;
+  color: var(--text-2);
   white-space: nowrap;
 }
 
-.entrevista[data-grande="true"] {
+.origen[data-origen="entrevista"] {
+  border-color: #d9cfee;
+  background: #f3effa;
+  color: #4b3a78;
+}
+
+.origen[data-grande="true"] {
   padding: 2px 12px;
   font-size: 14px;
 }

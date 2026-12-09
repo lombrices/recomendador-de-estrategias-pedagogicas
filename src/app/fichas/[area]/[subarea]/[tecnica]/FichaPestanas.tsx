@@ -1,18 +1,47 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { PuntoCompletitud } from "@/components/BarraCompletitud";
 import { Ayuda } from "@/components/Ayuda";
-import { ComoLeerPractica, EtiquetaEntrevista, PillCompletitud, PracticaContenido } from "@/components/Practica";
+import { ComoLeerPractica, EtiquetaOrigen, PillCompletitud, PracticaContenido } from "@/components/Practica";
 import { RoleBadge, RoleIcon } from "@/components/RoleIcon";
-import { AYUDAS, COMPLETITUD, COMPLETITUD_ORDEN, ROL_ORDEN, ROLES, rolesDePractica as rolesDe } from "@/lib/catalogo";
+import {
+  AYUDAS,
+  COMPLETITUD,
+  COMPLETITUD_ORDEN,
+  ORIGEN_ORDEN,
+  ORIGENES,
+  origenesDeTexto,
+  ROL_ORDEN,
+  ROLES,
+  rolesDePractica as rolesDe,
+} from "@/lib/catalogo";
 import type { PracticaFicha } from "@/lib/data";
-import type { Completitud, RolIA } from "@/lib/types";
+import type { Completitud, Origen, RolIA } from "@/lib/types";
 
 import styles from "./ficha.module.css";
 
 type Pestana = "resumen" | "tecnica" | "practicas";
+
+/*
+ * El mapa enlaza a la guía con ?origen=revision,primario cuando hay un filtro de
+ * origen. Se lee en el navegador (en el servidor no hay filtro), para que la
+ * página siga siendo estática.
+ */
+function suscribirUrl(aviso: () => void) {
+  window.addEventListener("popstate", aviso);
+  return () => window.removeEventListener("popstate", aviso);
+}
+
+function useOrigenesDeUrl(): Origen[] {
+  const busqueda = useSyncExternalStore(
+    suscribirUrl,
+    () => window.location.search,
+    () => "",
+  );
+  return origenesDeTexto(new URLSearchParams(busqueda).get("origen"));
+}
 
 interface Resumen {
   apr: string;
@@ -23,7 +52,12 @@ interface Resumen {
 }
 
 export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas: PracticaFicha[]; resumen: Resumen; panelTecnica: ReactNode }) {
-  const [pestana, setPestana] = useState<Pestana>("resumen");
+  const origenesUrl = useOrigenesDeUrl();
+  /** null mientras la persona no elija: entonces valen lo que venga en la URL. */
+  const [pestanaElegida, setPestana] = useState<Pestana | null>(null);
+  const [origenesElegidos, setOrigenes] = useState<Origen[] | null>(null);
+  const pestana = pestanaElegida ?? (origenesUrl.length > 0 ? "practicas" : "resumen");
+  const origenes = origenesElegidos ?? origenesUrl;
   const [rol, setRol] = useState<RolIA | null>(null);
   const [comp, setComp] = useState<Completitud | null>(null);
   const [abiertas, setAbiertas] = useState<Record<number, boolean>>({ 1: true });
@@ -33,7 +67,14 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
   const maxRol = Math.max(1, ...conteoRoles.values());
   const roles = ROL_ORDEN.filter((r) => conteoRoles.has(r));
 
-  const visibles = practicas.filter((p) => (!rol || rolesDe(p).includes(rol)) && (!comp || p.comp === comp));
+  const origenesGuia = ORIGEN_ORDEN.filter((o) => practicas.some((p) => p.origen === o));
+  const visibles = practicas.filter(
+    (p) => (!rol || rolesDe(p).includes(rol)) && (!comp || p.comp === comp) && (origenes.length === 0 || origenes.includes(p.origen)),
+  );
+
+  function alternarOrigen(o: Origen) {
+    setOrigenes(origenes.includes(o) ? origenes.filter((x) => x !== o) : [...origenes, o]);
+  }
 
   const pestanas: { id: Pestana; label: string }[] = [
     { id: "resumen", label: "Resumen" },
@@ -147,6 +188,24 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
                   })}
                 </div>
               </div>
+              {origenesGuia.length > 1 && (
+                <div className={styles.filtro}>
+                  <span className={styles.filtroLabel}>
+                    <span id="lbl-origen">De dónde viene</span>
+                    <Ayuda texto={AYUDAS.origen} etiqueta="De dónde viene la práctica" />
+                  </span>
+                  <div role="group" aria-labelledby="lbl-origen" className={styles.chipsRol}>
+                    <button type="button" aria-pressed={origenes.length === 0} onClick={() => setOrigenes([])} className={`${styles.chip} ${styles.chipTodas}`}>
+                      Todas
+                    </button>
+                    {origenesGuia.map((o) => (
+                      <button key={o} type="button" aria-pressed={origenes.includes(o)} onClick={() => alternarOrigen(o)} className={`${styles.chip} ${styles.chipOrigen}`}>
+                        {ORIGENES[o].plural}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className={styles.filtro}>
                 <span id="lbl-comp" className={styles.filtroLabel}>
                   Completitud
@@ -190,7 +249,7 @@ export function FichaPestanas({ practicas, resumen, panelTecnica }: { practicas:
                             <RoleBadge key={r} rol={r} box={24} size={14} title={ROLES[r].nombre} />
                           ))}
                         </span>
-                        {p.entrevista && <EtiquetaEntrevista />}
+                        <EtiquetaOrigen origen={p.origen} />
                         {p.contra && <span className={styles.evitar}>Uso a evitar</span>}
                       </span>
                       <span className={styles.compCelda}>

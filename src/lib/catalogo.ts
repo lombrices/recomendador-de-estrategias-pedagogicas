@@ -1,4 +1,4 @@
-import type { Completitud, FichaRef, LetraRaci, Nivel, Practica, RolIA } from "./types";
+import type { Completitud, FichaRef, LetraRaci, Nivel, Origen, Practica, RolIA } from "./types";
 
 export const NIVELES = ["Recordar", "Explicar", "Aplicar", "Analizar", "Sintetizar", "Construir"] as const;
 
@@ -62,9 +62,25 @@ export const AYUDAS = {
     "Qué tan detallada está la práctica en la fuente. Completa: se puede aplicar tal cual. Parcial: faltan detalles. Mínima: la fuente solo la menciona.",
   rolesIA: "El papel que cumple la IA en la práctica, por ejemplo explicar, evaluar o producir contenido. Cada ícono es un rol.",
   marca: "La celda incluye prácticas que no corresponden a ninguna técnica del catálogo. Aparecen al final del panel.",
-  entrevista:
-    "Prácticas que relataron académicos de ingeniería de software de universidades chilenas en las entrevistas del proyecto. Se identifican solo con códigos, para resguardar el anonimato.",
+  origen:
+    "Revisión sistemática: la práctica la describe una revisión de la literatura, citando el estudio original. Estudio primario: la práctica viene del estudio que la aplicó, encontrado siguiendo las referencias de las revisiones. Entrevista a docente: la relató un académico de ingeniería de software de una universidad chilena en las entrevistas del proyecto; se identifica solo con códigos, para resguardar el anonimato.",
 } as const;
+
+/** Nombres de cada origen de las prácticas, en el orden en que se muestran. */
+export const ORIGENES: Record<Origen, { nombre: string; plural: string }> = {
+  revision: { nombre: "Revisión sistemática", plural: "Revisiones sistemáticas" },
+  primario: { nombre: "Estudio primario", plural: "Estudios primarios" },
+  entrevista: { nombre: "Entrevista a docente", plural: "Entrevistas a docentes" },
+};
+
+export const ORIGEN_ORDEN: readonly Origen[] = ["revision", "primario", "entrevista"];
+
+/** Lee una lista de orígenes de la URL (p. ej. "revision,primario"); ignora valores desconocidos. */
+export function origenesDeTexto(texto: string | null): Origen[] {
+  if (!texto) return [];
+  const pedidos = texto.split(",");
+  return ORIGEN_ORDEN.filter((o) => pedidos.includes(o));
+}
 
 /** Por qué una práctica no tiene técnica o subárea (valores de calidad.sin_clasificar). */
 export const MOTIVOS_SIN_CLASIFICAR: Record<string, string> = {

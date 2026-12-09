@@ -391,6 +391,9 @@
 }
 
 .filtroLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -419,6 +422,7 @@
   padding-left: 12px;
 }
 
+.chipOrigen[aria-pressed="true"],
 .chipTodas[aria-pressed="true"] {
   border-color: var(--brand);
   background: var(--brand);

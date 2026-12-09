@@ -3,7 +3,7 @@ import "server-only";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import type { Completitud, LetraRaci, Nivel, RolIA } from "./types";
+import type { Completitud, LetraRaci, Nivel, Origen, RolIA } from "./types";
 
 /*
  * Lectura de los archivos originales del proyecto, tal como se exportan de la
@@ -105,7 +105,7 @@ export interface PracticaFuente {
      */
     referencia: string | null;
     estudio_primario: string | null;
-    tipo_fuente: "primario" | "revision" | "entrevista";
+    tipo_fuente: Origen;
   };
   tecnica: string | null;
   area: string | null;

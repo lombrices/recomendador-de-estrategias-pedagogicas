@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { nombreNivel, normalizar, plural, rutaArea, rutaFicha, rutaTecnica } from "./catalogo";
+import { nombreNivel, normalizar, origenesDeTexto, plural, rutaArea, rutaFicha, rutaTecnica } from "./catalogo";
 
 describe("catálogo", () => {
   it("arma las rutas", () => {
@@ -20,5 +20,11 @@ describe("catálogo", () => {
     expect(nombreNivel(6)).toBe("Construir");
     expect(plural(1, "ficha", "fichas")).toBe("ficha");
     expect(plural(2, "ficha", "fichas")).toBe("fichas");
+  });
+
+  it("lee los orígenes de la URL en orden e ignora valores desconocidos", () => {
+    expect(origenesDeTexto("entrevista,revision")).toEqual(["revision", "entrevista"]);
+    expect(origenesDeTexto("x,primario")).toEqual(["primario"]);
+    expect(origenesDeTexto(null)).toEqual([]);
   });
 });

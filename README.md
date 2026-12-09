@@ -72,9 +72,10 @@ Las pruebas (`npm test`) verifican esas cifras, que fichas y prácticas se apunt
 tipo de hallazgo y motivo de `sin_clasificar` tenga texto y que los roles y niveles coincidan con los
 archivos. Las planillas Excel de origen no están en el repositorio: el sitio solo lee los JSON.
 
-Las prácticas de entrevistas (`origen.tipo_fuente: "entrevista"`) llevan la etiqueta «Entrevista a
-docente» en todo el sitio, y su fuente se muestra solo con los códigos de la entrevista. El mapa tiene
-un interruptor para incluirlas o no.
+Cada práctica lleva una etiqueta con su origen (`origen.tipo_fuente`): «Revisión sistemática»,
+«Estudio primario» (snowballing) o «Entrevista a docente». La fuente de las entrevistas se muestra solo
+con sus códigos. El mapa y la pestaña Prácticas de cada guía filtran por origen, práctica por práctica;
+el mapa abre la guía con el mismo filtro (`?origen=revision,primario`).
 
 Las subáreas se identifican por **área + subárea**, porque SWEBOK repite identificadores entre áreas
 (por ejemplo, `practical-considerations` existe en Construcción y en Economía).

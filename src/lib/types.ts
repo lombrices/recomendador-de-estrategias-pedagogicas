@@ -14,6 +14,9 @@ export type RolIA =
   | "simulador"
   | "no_reportado";
 
+/** De dónde viene una práctica (origen.tipo_fuente de los archivos). */
+export type Origen = "revision" | "primario" | "entrevista";
+
 /** Letra de responsabilidad (matriz RACI) de un participante en un paso. */
 export type LetraRaci = "A/R" | "A" | "R" | "C" | "I";
 
@@ -75,8 +78,7 @@ export interface Practica {
   ref: string;
   comp: Completitud;
   pasos: PasoPractica[];
-  /** true si viene de las entrevistas a académicos y no de la literatura. */
-  entrevista: boolean;
+  origen: Origen;
 }
 
 /** Una técnica aplicada a una subárea de SWEBOK, con sus prácticas con IA. */

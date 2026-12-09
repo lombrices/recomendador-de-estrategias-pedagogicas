@@ -5,10 +5,10 @@ import { useMemo, useState } from "react";
 
 import { BarraCompletitud, LeyendaCompletitud } from "@/components/BarraCompletitud";
 import { Ayuda } from "@/components/Ayuda";
-import { EtiquetaEntrevista, PillCompletitud } from "@/components/Practica";
-import { AYUDAS, NIVELES, plural, rutaFicha, rutaPractica } from "@/lib/catalogo";
+import { EtiquetaOrigen, PillCompletitud } from "@/components/Practica";
+import { AYUDAS, NIVELES, ORIGEN_ORDEN, ORIGENES, plural, rutaFicha, rutaPractica } from "@/lib/catalogo";
 import type { AreaMapa, CruceMapa, PracticaMapa } from "@/lib/data";
-import type { ConteoCompletitud, Nivel } from "@/lib/types";
+import type { ConteoCompletitud, Nivel, Origen } from "@/lib/types";
 
 import styles from "./mapa.module.css";
 
@@ -33,6 +33,24 @@ function practicaEnFila(p: PracticaMapa, f: Fila): boolean {
   return p.area === f.area && (f.tipo === "area" || (f.tipo === "sub" ? p.subarea === f.sub : p.subarea === null));
 }
 
+function total(c: ConteoCompletitud): number {
+  return c[0] + c[1] + c[2];
+}
+
+/** Cada guía con solo sus prácticas de los orígenes elegidos (vacío: todas); sin las que se quedan sin prácticas. */
+function crucesDeOrigenes(cruces: CruceMapa[], origenes: Origen[]): CruceMapa[] {
+  if (origenes.length === 0) return cruces;
+  return cruces
+    .map((c) => {
+      const comp = origenes.reduce<ConteoCompletitud>(
+        (x, o) => [x[0] + c.porOrigen[o][0], x[1] + c.porOrigen[o][1], x[2] + c.porOrigen[o][2]],
+        [0, 0, 0],
+      );
+      return { ...c, comp, n: total(comp) };
+    })
+    .filter((c) => c.n > 0);
+}
+
 function mismaFila(a: Fila, b: Fila): boolean {
   return a.area === b.area && a.tipo === b.tipo && (a.tipo !== "sub" || (b.tipo === "sub" && a.sub === b.sub));
 }
@@ -52,32 +70,24 @@ export function MapaPracticas({
   const [selFila, setSelFila] = useState<Fila | null>(null);
   const [selNivel, setSelNivel] = useState<Nivel | null>(null);
   const [incluir, setIncluir] = useState(true);
-  const [incluirEntrevistas, setIncluirEntrevistas] = useState(true);
+  /** Filtro de origen; vacío equivale a "todas". Se aplica práctica por práctica. */
+  const [filtroOrigenes, setFiltroOrigenes] = useState<Origen[]>([]);
   /** Filtros de arriba del mapa; vacíos equivalen a "todas" o "todos". */
   const [filtroAreas, setFiltroAreas] = useState<string[]>([]);
   const [filtroNiveles, setFiltroNiveles] = useState<Nivel[]>([]);
 
   const areaPorId = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
-  const nEntrevistas = todosCruces.reduce((x, c) => x + c.nEntrevistas, 0) + todasSinFicha.filter((p) => p.entrevista).length;
-
-  /** Guías y prácticas sin guía según el interruptor de entrevistas: sin ellas, se descuentan de cada guía. */
-  const cruces = useMemo(
-    () =>
-      incluirEntrevistas
-        ? todosCruces
-        : todosCruces
-            .map((c) => ({
-              ...c,
-              n: c.n - c.nEntrevistas,
-              comp: c.comp.map((v, i) => v - c.compEntrevistas[i]) as ConteoCompletitud,
-              nEntrevistas: 0,
-            }))
-            .filter((c) => c.n > 0),
-    [todosCruces, incluirEntrevistas],
-  );
+  /**
+   * Guías y prácticas sin guía según el filtro de origen: cada guía cuenta solo
+   * sus prácticas de los orígenes elegidos, y desaparece si no le queda ninguna.
+   */
+  const cruces = useMemo(() => crucesDeOrigenes(todosCruces, filtroOrigenes), [todosCruces, filtroOrigenes]);
   const sinFicha = useMemo(
-    () => (incluirEntrevistas ? todasSinFicha : todasSinFicha.filter((p) => !p.entrevista)),
-    [todasSinFicha, incluirEntrevistas],
+    () => (filtroOrigenes.length === 0 ? todasSinFicha : todasSinFicha.filter((p) => filtroOrigenes.includes(p.origen))),
+    [todasSinFicha, filtroOrigenes],
+  );
+  const origenesPresentes = ORIGEN_ORDEN.filter(
+    (o) => todosCruces.some((c) => total(c.porOrigen[o]) > 0) || todasSinFicha.some((p) => p.origen === o),
   );
   /** Prácticas sin ficha que cuentan en el mapa según el interruptor. */
   const sueltas = incluir ? sinFicha : [];
@@ -125,13 +135,14 @@ export function MapaPracticas({
 
   const conSueltas = useMemo(() => new Set(sinFicha.map((p) => `${p.area}/${p.subarea ?? ""}`)), [sinFicha]);
 
-  function cambiarIncluirEntrevistas(valor: boolean) {
-    setIncluirEntrevistas(valor);
-    // Si la fila elegida solo tenía prácticas de entrevistas, el panel vuelve al área.
-    if (!valor && selFila?.tipo !== "area" && selFila) {
+  /** Un clic activa el origen; otro lo quita. Si la subárea elegida se queda sin prácticas, el panel vuelve al área. */
+  function alternarOrigen(o: Origen) {
+    const nuevos = filtroOrigenes.includes(o) ? filtroOrigenes.filter((x) => x !== o) : [...filtroOrigenes, o];
+    setFiltroOrigenes(nuevos);
+    if (selFila && selFila.tipo !== "area") {
       const quedan =
-        todosCruces.some((c) => c.n > c.nEntrevistas && cruceEnFila(c, selFila)) ||
-        todasSinFicha.some((p) => !p.entrevista && practicaEnFila(p, selFila));
+        crucesDeOrigenes(todosCruces, nuevos).some((c) => cruceEnFila(c, selFila)) ||
+        todasSinFicha.some((p) => (nuevos.length === 0 || nuevos.includes(p.origen)) && practicaEnFila(p, selFila));
       if (!quedan) setSelFila({ area: selFila.area, tipo: "area" });
     }
   }
@@ -255,13 +266,31 @@ export function MapaPracticas({
             ))}
           </div>
         </div>
-        {(filtroAreas.length > 0 || filtroNiveles.length > 0) && (
+        <div className={styles.filtro}>
+          <span className={styles.filtroLabel}>
+            <span id="filtro-origen">¿De dónde viene la práctica?</span>
+            <Ayuda texto={AYUDAS.origen} etiqueta="De dónde viene la práctica" />
+            <span className={styles.filtroNota}>Puedes elegir más de uno</span>
+          </span>
+          <div role="group" aria-labelledby="filtro-origen" className={styles.chips}>
+            <button type="button" className={styles.chip} aria-pressed={filtroOrigenes.length === 0} onClick={() => setFiltroOrigenes([])}>
+              Todas
+            </button>
+            {origenesPresentes.map((o) => (
+              <button key={o} type="button" className={styles.chip} aria-pressed={filtroOrigenes.includes(o)} onClick={() => alternarOrigen(o)}>
+                {ORIGENES[o].plural}
+              </button>
+            ))}
+          </div>
+        </div>
+        {(filtroAreas.length > 0 || filtroNiveles.length > 0 || filtroOrigenes.length > 0) && (
           <button
             type="button"
             className={styles.quitar}
             onClick={() => {
               setFiltroAreas([]);
               setFiltroNiveles([]);
+              setFiltroOrigenes([]);
               setSelFila(null);
               setSelNivel(null);
             }}
@@ -283,13 +312,6 @@ export function MapaPracticas({
                 <input type="checkbox" checked={incluir} onChange={(e) => cambiarIncluir(e.target.checked)} />
                 Incluir las {sinFicha.length} prácticas que no están en una guía
               </label>
-              <span className={styles.interruptorFila}>
-                <label className={styles.interruptor}>
-                  <input type="checkbox" checked={incluirEntrevistas} onChange={(e) => cambiarIncluirEntrevistas(e.target.checked)} />
-                  Incluir las {nEntrevistas} prácticas de entrevistas a docentes
-                </label>
-                <Ayuda texto={AYUDAS.entrevista} etiqueta="Entrevistas a docentes" />
-              </span>
             </div>
             <div className={styles.escala}>
               <span>Menos</span>
@@ -409,7 +431,8 @@ export function MapaPracticas({
           {selFila && selNivel && (lista.length > 0 || listaSueltas.length === 0) && (
             <ul className={styles.items}>
               {lista.map((c) => {
-                const href = rutaFicha(c);
+                // La guía se abre con el mismo filtro de origen, en la pestaña de prácticas.
+                const href = filtroOrigenes.length > 0 ? `${rutaFicha(c)}?origen=${filtroOrigenes.join(",")}` : rutaFicha(c);
                 return (
                   <li key={`${c.area}/${c.subarea}/${c.tecnica}`} className={styles.item}>
                     <div className={styles.itemFila}>
@@ -422,7 +445,6 @@ export function MapaPracticas({
                     </div>
                     <span className={styles.itemSub}>
                       {c.subNombre} · <span>{NIVELES[c.nivel - 1]}</span>
-                      {c.nEntrevistas > 0 && ` · ${c.nEntrevistas} de ${plural(c.nEntrevistas, "entrevista", "entrevistas")}`}
                     </span>
                     <div className={styles.itemBarra}>
                       <BarraCompletitud conteo={c.comp} className={styles.barra} />
@@ -456,7 +478,7 @@ export function MapaPracticas({
                     </span>
                     <div className={styles.itemBarra}>
                       <span className={styles.etiquetas}>
-                        {p.entrevista && <EtiquetaEntrevista />}
+                        <EtiquetaOrigen origen={p.origen} />
                         {p.sinTecnica ? <span className={styles.etiqueta}>Sin técnica del catálogo</span> : p.tecnicaNombre && <span className={styles.etiqueta}>{p.tecnicaNombre}</span>}
                         {!p.subarea && <span className={styles.etiqueta}>Sin subárea</span>}
                       </span>
