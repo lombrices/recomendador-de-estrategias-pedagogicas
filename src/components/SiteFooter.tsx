@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer className={styles.pie}>
       <p>
-        ¿Tienes comentarios sobre el sitio? <Observacion discreto texto="Escríbenos" pagina="Comentario general sobre el sitio" ruta="/" />
+        ¿Tienes comentarios sobre el sitio? <Observacion discreto tipo="sitio" texto="Escríbenos" pagina="Comentario general sobre el sitio" ruta="/" />
       </p>
     </footer>
   );

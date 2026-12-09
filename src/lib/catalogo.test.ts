@@ -34,5 +34,11 @@ describe("catálogo", () => {
     expect(url.searchParams.get("usp")).toBe("pp_url");
     expect(url.searchParams.get("entry.1567973116")).toBe("Guía: Taller en Pruebas (T056)");
     expect(url.searchParams.get("entry.637385836")).toBe("https://ejemplo.cl/fichas/a/b/T056");
+    expect(url.searchParams.get("entry.337816610")).toBe("Una guía o práctica");
+  });
+
+  it("marca el comentario general sobre el sitio", () => {
+    const url = new URL(enlaceObservacion("Comentario general sobre el sitio", "https://ejemplo.cl/", "sitio"));
+    expect(url.searchParams.get("entry.337816610")).toBe("El sitio en general");
   });
 });

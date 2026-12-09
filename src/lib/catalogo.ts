@@ -72,13 +72,30 @@ export const AYUDAS = {
  */
 const FORMULARIO = {
   url: "https://docs.google.com/forms/d/e/1FAIpQLSecbjThH-rKKgo8Pq0RKYcCfNVIq7sAKUYfeLjPM3bWiPvxCA/viewform",
+  tipo: "entry.337816610",
   pagina: "entry.1567973116",
   enlace: "entry.637385836",
 };
 
-/** Enlace al formulario de observaciones con la página y su dirección ya completadas. */
-export function enlaceObservacion(pagina: string, direccion: string): string {
-  const q = new URLSearchParams({ usp: "pp_url", [FORMULARIO.pagina]: pagina, [FORMULARIO.enlace]: direccion });
+/**
+ * Respuestas de "¿Qué quieres comentar?". Deben coincidir letra por letra con
+ * las opciones del formulario, que llevan a secciones distintas.
+ */
+export const TIPO_OBSERVACION = {
+  guia: "Una guía o práctica",
+  sitio: "El sitio en general",
+} as const;
+
+export type TipoObservacion = keyof typeof TIPO_OBSERVACION;
+
+/** Enlace al formulario de observaciones con el tipo, la página y su dirección ya completados. */
+export function enlaceObservacion(pagina: string, direccion: string, tipo: TipoObservacion = "guia"): string {
+  const q = new URLSearchParams({
+    usp: "pp_url",
+    [FORMULARIO.tipo]: TIPO_OBSERVACION[tipo],
+    [FORMULARIO.pagina]: pagina,
+    [FORMULARIO.enlace]: direccion,
+  });
   return `${FORMULARIO.url}?${q}`;
 }
 

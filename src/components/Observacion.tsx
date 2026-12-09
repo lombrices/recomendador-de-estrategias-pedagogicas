@@ -1,6 +1,6 @@
 "use client";
 
-import { enlaceObservacion } from "@/lib/catalogo";
+import { enlaceObservacion, type TipoObservacion } from "@/lib/catalogo";
 
 import styles from "./Observacion.module.css";
 
@@ -9,15 +9,27 @@ import styles from "./Observacion.module.css";
  * indicada. Al hacer clic completa la dirección exacta de la página (sirve igual
  * en Vercel y en el servidor de la carrera); sin JavaScript, envía solo la ruta.
  */
-export function Observacion({ pagina, ruta, texto = "Dejar una observación", discreto = false }: { pagina: string; ruta: string; texto?: string; discreto?: boolean }) {
+export function Observacion({
+  pagina,
+  ruta,
+  tipo = "guia",
+  texto = "Dejar una observación",
+  discreto = false,
+}: {
+  pagina: string;
+  ruta: string;
+  tipo?: TipoObservacion;
+  texto?: string;
+  discreto?: boolean;
+}) {
   return (
     <a
-      href={enlaceObservacion(pagina, ruta)}
+      href={enlaceObservacion(pagina, ruta, tipo)}
       target="_blank"
       rel="noopener noreferrer"
       className={discreto ? styles.discreto : styles.boton}
       onClick={(e) => {
-        e.currentTarget.href = enlaceObservacion(pagina, new URL(ruta, window.location.origin).href);
+        e.currentTarget.href = enlaceObservacion(pagina, new URL(ruta, window.location.origin).href, tipo);
       }}
     >
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
