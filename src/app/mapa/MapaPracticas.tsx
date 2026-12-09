@@ -48,9 +48,9 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
   const [abiertas, setAbiertas] = useState<Record<string, boolean>>({ [SELECCION_INICIAL.fila.area]: true });
   const [sel, setSel] = useState<Seleccion>(SELECCION_INICIAL);
   const [incluir, setIncluir] = useState(true);
-  /** Filtros de arriba del mapa: null es "todas" o "todos". */
-  const [filtroArea, setFiltroArea] = useState<string | null>(null);
-  const [filtroNivel, setFiltroNivel] = useState<Nivel | null>(null);
+  /** Filtros de arriba del mapa; vacíos equivalen a "todas" o "todos". */
+  const [filtroAreas, setFiltroAreas] = useState<string[]>([]);
+  const [filtroNiveles, setFiltroNiveles] = useState<Nivel[]>([]);
 
   const areaPorId = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
   /** Prácticas sin ficha que cuentan en el mapa según el interruptor. */
@@ -69,7 +69,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
       const k = pasoEscala(v);
       const activa = sel.nivel === nivel && mismaFila(sel.fila, f);
       return (
-        <td key={nivel} className={styles.celdaTd} data-atenuada={filtroNivel !== null && filtroNivel !== nivel}>
+        <td key={nivel} className={styles.celdaTd} data-atenuada={atenuado(nivel)}>
           {v === 0 ? (
             <span className={styles.celda} style={{ background: ESCALA[0] }} />
           ) : (
@@ -80,8 +80,8 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
               aria-label={`${v} ${plural(v, "práctica", "prácticas")}${sinTecnica ? `, ${sinTecnica} sin técnica del catálogo` : ""}, nivel ${NIVELES[nivel - 1]}`}
               onClick={() => {
                 setSel({ fila: f, nivel });
-                // Si hay un nivel filtrado, el resaltado sigue a la celda elegida.
-                if (filtroNivel !== null) setFiltroNivel(nivel);
+                // Si hay niveles filtrados, el nivel de la celda elegida se suma al resaltado.
+                if (atenuado(nivel)) setFiltroNiveles((x) => [...x, nivel]);
               }}
               style={{ background: ESCALA[k], color: ESCALA_TEXTO[k] }}
             >
@@ -104,21 +104,37 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
     if (!valor && sel.fila.tipo === "sinSub") setSel({ ...sel, fila: { area: sel.fila.area, tipo: "area" } });
   }
 
-  function elegirArea(id: string | null) {
-    setFiltroArea(id);
-    if (id) {
+  /** Un clic activa el área; otro clic la quita. El panel pasa a la última área activada. */
+  function alternarArea(id: string) {
+    if (filtroAreas.includes(id)) {
+      const resto = filtroAreas.filter((x) => x !== id);
+      setFiltroAreas(resto);
+      if (sel.fila.area === id && resto.length > 0) setSel({ ...sel, fila: { area: resto[resto.length - 1], tipo: "area" } });
+    } else {
+      setFiltroAreas([...filtroAreas, id]);
       setAbiertas((o) => ({ ...o, [id]: true }));
-      setSel((x) => ({ ...x, fila: { area: id, tipo: "area" } }));
+      setSel({ ...sel, fila: { area: id, tipo: "area" } });
     }
   }
 
-  function elegirNivel(nivel: Nivel | null) {
-    setFiltroNivel(nivel);
-    if (nivel) setSel((x) => ({ ...x, nivel }));
+  /** Igual que las áreas: el panel pasa al último nivel activado. */
+  function alternarNivel(nivel: Nivel) {
+    if (filtroNiveles.includes(nivel)) {
+      const resto = filtroNiveles.filter((x) => x !== nivel);
+      setFiltroNiveles(resto);
+      if (sel.nivel === nivel && resto.length > 0) setSel({ ...sel, nivel: resto[resto.length - 1] });
+    } else {
+      setFiltroNiveles([...filtroNiveles, nivel]);
+      setSel({ ...sel, nivel });
+    }
+  }
+
+  function atenuado(nivel: Nivel): boolean {
+    return filtroNiveles.length > 0 && !filtroNiveles.includes(nivel);
   }
 
   const areasConPracticas = areas.filter((a) => cruces.some((c) => c.area === a.id) || sueltas.some((p) => p.area === a.id));
-  const areasVisibles = filtroArea ? areas.filter((a) => a.id === filtroArea) : areas;
+  const areasVisibles = filtroAreas.length > 0 ? areas.filter((a) => filtroAreas.includes(a.id)) : areas;
 
   const f = sel.fila;
   let lista = cruces.filter((c) => c.nivel === sel.nivel && cruceEnFila(c, f));
@@ -145,13 +161,14 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
         <div className={styles.filtro}>
           <span id="filtro-area" className={styles.filtroLabel}>
             ¿Qué área enseñas?
+            <span className={styles.filtroNota}>Puedes elegir más de una</span>
           </span>
           <div role="group" aria-labelledby="filtro-area" className={styles.chips}>
-            <button type="button" className={styles.chip} aria-pressed={filtroArea === null} onClick={() => elegirArea(null)}>
+            <button type="button" className={styles.chip} aria-pressed={filtroAreas.length === 0} onClick={() => setFiltroAreas([])}>
               Todas
             </button>
             {areasConPracticas.map((a) => (
-              <button key={a.id} type="button" className={styles.chip} aria-pressed={filtroArea === a.id} onClick={() => elegirArea(a.id)}>
+              <button key={a.id} type="button" className={styles.chip} aria-pressed={filtroAreas.includes(a.id)} onClick={() => alternarArea(a.id)}>
                 {a.nombre}
               </button>
             ))}
@@ -161,26 +178,27 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
           <span className={styles.filtroLabel}>
             <span id="filtro-nivel">¿Qué quieres que logren tus estudiantes?</span>
             <Ayuda texto={AYUDAS.nivel} etiqueta="Nivel de aprendizaje" />
+            <span className={styles.filtroNota}>Puedes elegir más de uno</span>
           </span>
           <div role="group" aria-labelledby="filtro-nivel" className={styles.chips}>
-            <button type="button" className={styles.chip} aria-pressed={filtroNivel === null} onClick={() => elegirNivel(null)}>
+            <button type="button" className={styles.chip} aria-pressed={filtroNiveles.length === 0} onClick={() => setFiltroNiveles([])}>
               Todos los niveles
             </button>
             {NIVELES_NUM.map((nv) => (
-              <button key={nv} type="button" className={styles.chip} aria-pressed={filtroNivel === nv} onClick={() => elegirNivel(nv)}>
+              <button key={nv} type="button" className={styles.chip} aria-pressed={filtroNiveles.includes(nv)} onClick={() => alternarNivel(nv)}>
                 <span className={styles.chipNum}>{nv}</span>
                 {NIVELES[nv - 1]}
               </button>
             ))}
           </div>
         </div>
-        {(filtroArea !== null || filtroNivel !== null) && (
+        {(filtroAreas.length > 0 || filtroNiveles.length > 0) && (
           <button
             type="button"
             className={styles.quitar}
             onClick={() => {
-              setFiltroArea(null);
-              setFiltroNivel(null);
+              setFiltroAreas([]);
+              setFiltroNiveles([]);
             }}
           >
             Quitar filtros
@@ -234,7 +252,7 @@ export function MapaPracticas({ areas, cruces, sinFicha }: { areas: AreaMapa[]; 
                     Área de SWEBOK
                   </th>
                   {NIVELES_NUM.map((n) => (
-                    <th key={n} scope="col" className={styles.thNivel} data-atenuada={filtroNivel !== null && filtroNivel !== n}>
+                    <th key={n} scope="col" className={styles.thNivel} data-atenuada={atenuado(n)}>
                       <span className={styles.thNum}>{n}</span>
                       <span className={styles.thNombre}>{NIVELES[n - 1]}</span>
                     </th>

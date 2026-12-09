@@ -48,6 +48,13 @@
   color: var(--ink);
 }
 
+.filtroNota {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
